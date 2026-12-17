@@ -1,0 +1,257 @@
+{
+  "name": "淮海中路重庆路口人行天桥及南北高架桥底",
+  "kind": "source-referenced-reconstruction",
+  "sourceDateOSM": "2026-11-29",
+  "originWgs84": [
+    121.46683237372324,
+    31.22385770043617
+  ],
+  "modelWorldOriginXZ": [
+    -2773.43525,
+    238.213
+  ],
+  "raceStationM": 715.26,
+  "worldTransform": "根节点已含世界米平移；额外偏移为零。+X向东，+Z向南，Y为米。",
+  "mappedPedestrianWays": [
+    761486031,
+    467614292,
+    761486032
+  ],
+  "upperRoadWays": [
+    8756689,
+    10725667,
+    39839093,
+    439836132,
+    513087669,
+    1368740247
+  ],
+  "existingCityRoadRows": {
+    "motorDeckSurfaces": [
+      0,
+      23,
+      83,
+      380,
+      631,
+      1327
+    ],
+    "southPedestrianSurface": 847
+  },
+  "geometry": {
+    "maximumSingleSpanPublishedM": 55,
+    "southOriginalFootwayAxisM": 59.34,
+    "estimatedDeckWidthM": 3.65,
+    "mappedSouthWalkingElevationGameM": 5.5,
+    "crossRaceWalkingElevationGameM": 5.96,
+    "existingUpperRoadGameM": 10.95,
+    "upperSoffitGameM": 9.875,
+    "registeredCornersWorldXZ": {
+      "SW": [
+        -2785.55,
+        274.94
+      ],
+      "SE": [
+        -2731.98,
+        249.41
+      ],
+      "NE": [
+        -2756.44,
+        197.92
+      ],
+      "NW": [
+        -2810.95,
+        225.76
+      ]
+    },
+    "northCornerRegistration": "北端由航片露出的跨路桥头方位与同处两个摄影方向约束，西北端部分被高架遮挡；约3–6米不确定度。南侧span及两端固定楼梯直接使用PBF way。",
+    "stairs": [
+      {
+        "corner": "西南角",
+        "osmFixedStair": 467614292,
+        "bottomWorld": [
+          -2781.97,
+          290.24
+        ],
+        "topWorld": [
+          -2785.55,
+          274.94
+        ],
+        "renderedTreads": 32,
+        "escalatorRepresentativeAxisWorld": [
+          [
+            -2784.3,
+            289.65
+          ],
+          [
+            -2787.62,
+            275.43
+          ]
+        ]
+      },
+      {
+        "corner": "东南角",
+        "osmFixedStair": 761486032,
+        "bottomWorld": [
+          -2726.36,
+          269.58
+        ],
+        "topWorld": [
+          -2731.98,
+          249.41
+        ],
+        "renderedTreads": 32,
+        "escalatorRepresentativeAxisWorld": [
+          [
+            -2724.6,
+            267.95
+          ],
+          [
+            -2729.93,
+            248.84
+          ]
+        ]
+      }
+    ],
+    "piers": [
+      {
+        "type": "concrete",
+        "world": [
+          -2803.85,
+          180.73
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2788.13,
+          173.03
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2787.96,
+          208.58
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2773.6,
+          201.54
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2761.99,
+          261.56
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2749.86,
+          254.5
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "concrete",
+        "world": [
+          -2748.83,
+          295.2
+        ],
+        "datum": "估计，照片构造/车道净距约束"
+      },
+      {
+        "type": "pedestrian-stainless",
+        "world": [
+          -2787.88,
+          276.09
+        ],
+        "datum": "角部合照片位置估计"
+      },
+      {
+        "type": "pedestrian-stainless",
+        "world": [
+          -2734.32,
+          250.55
+        ],
+        "datum": "角部合照片位置估计"
+      },
+      {
+        "type": "pedestrian-stainless",
+        "world": [
+          -2730.82,
+          248.84
+        ],
+        "datum": "角部合照片位置估计"
+      },
+      {
+        "type": "pedestrian-stainless",
+        "world": [
+          -2758.77,
+          199.06
+        ],
+        "datum": "角部合照片位置估计"
+      },
+      {
+        "type": "pedestrian-stainless",
+        "world": [
+          -2755.27,
+          197.34
+        ],
+        "datum": "角部合照片位置估计"
+      }
+    ],
+    "triangles": 14381,
+    "drawCalls": 18
+  },
+  "verification": {
+    "overlapExistingUpperTopM2": 0.0,
+    "overlapExistingSouthTopM2": 0.0,
+    "lowStructureAsphaltOverlapM2": 0.0,
+    "minimumActualNewOverheadClearanceAboveRacingAsphaltM": 4.859
+  },
+  "sources": [
+    {
+      "title": "© OpenStreetMap contributors，OSM ODbL 1.0；2026-11-29上海PBF",
+      "url": "https://download.openstreetmap.fr/extracts/asia/china/shanghai.osm.pbf"
+    },
+    {
+      "title": "そらみみ，2018-09-25，面向西南的实景，道路、圆角金属饰板、钢栏和浅色高架桥墩",
+      "url": "https://commons.wikimedia.org/wiki/File:Crossroads_of_Chongqing_Middle_Road_and_Huaihai_Middle_Road_2.jpg"
+    },
+    {
+      "title": "そらみみ，2018-09-25，同路口第二朝向的护栏、边梁及圆柱细部",
+      "url": "https://commons.wikimedia.org/wiki/File:Crossroads_of_Chongqing_Middle_Road_and_Huaihai_Middle_Road.jpg"
+    },
+    {
+      "title": "上海市测绘院，2024上海航空影像；仅作位置分析，无像素入模",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2024/MapServer"
+    },
+    {
+      "title": "解放日报1996-12-26开桥报道回顾，主桥最大单跨55米",
+      "url": "https://www.shobserver.cn/wx/detail.do?id=15248"
+    },
+    {
+      "title": "新民晚报 徐驰，2025-11-24现场核查，有东南、西南台阶/扶梯实照，西北垂直电梯在相连商务楼内",
+      "url": "https://paper.xinmin.cn/html/xmwb/2025-11-24/8/225578.html"
+    },
+    {
+      "title": "解放日报上观，2024-09-02记者现场记录，四处出入口中三处有扶梯并拍摄东侧扶梯及扶手",
+      "url": "https://www.jfdaily.com/wx/detail.do?id=789163"
+    },
+    {
+      "title": "上海黄浦区道路管理服务清单，区分本路口淮海中路天桥与重庆南路227号二医大天桥",
+      "url": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/a55cbdf6-0092-4e8b-b2a7-cc71fb05c3dd.pdf#page=22"
+    }
+  ],
+  "rights": "原作几何由本项目按公开照片结构和来源道路位置独立制作。照片仅用于观察，无像素作为材质。道路位置 © OpenStreetMap contributors，ODbL 1.0。",
+  "limitations": "南侧实测路径以外的桥身形态、栏杆分格、孔距、桥宽/净高、扶梯轴偏移和支承坐标均为近似；东南与西南各做一列具定位参考的扶梯。东北扶梯和建筑内部电梯缺少可定位轴线，未重复猜作四角对称设施。设施开闭、限时临时广告和节庆标识不作永久结构。"
+}

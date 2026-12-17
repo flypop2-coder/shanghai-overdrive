@@ -1,0 +1,3181 @@
+{
+  "sf90": {
+    "cylinders": 8,
+    "seed": 811,
+    "scatter": 0.8,
+    "breath": 0.29,
+    "raspLow": 360,
+    "raspHigh": 4100,
+    "pipeDelayMs": 2.74,
+    "creditInfo": {
+      "credit": "依据 Top Gear Japan 发布的 SF90 XX Stradale 专属录音测量音色，按转速合成，并叠加双涡轮与电驱声。 按进气导声管加强车内中转谐波，高负载升挡时单独表现短促的排气重音。",
+      "referenceUrl": "https://topgear.tokyo/wp-content/uploads/2023/06/SF90XXStradale_sound.wav",
+      "sourcePage": "https://topgear.tokyo/2023/06/61029",
+      "sourceTitle": "Ferrari SF90 XX Stradale – launch sound",
+      "method": "Measured engine-order resynthesis; independently generated audio.",
+      "technicalSource": "https://cdn.ferrari.com/cms/network/media/pdf/CS_SF90XXStradale_SF90XXSpider_gbr.pdf",
+      "rpmNote": "V8 最高 8,000 rpm，峰值功率 7,900 rpm",
+      "extraLinks": [
+        {
+          "title": "原厂发动机声学说明",
+          "url": "https://cdn.ferrari.com/cms/network/media/pdf/CS_SF90XXStradale_SF90XXSpider_gbr.pdf#page=3"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 2912,
+        "seconds": [
+          1.07,
+          1.5
+        ],
+        "db": {
+          "1": -23.7,
+          "2": -23.3,
+          "3": -18.9,
+          "4": 0.0,
+          "5": -28.9,
+          "6": -34.1,
+          "7": -24.9,
+          "8": -28.5,
+          "9": -35.9,
+          "10": -30.4,
+          "11": -38.8,
+          "12": -31.4,
+          "13": -36.4,
+          "14": -29.8,
+          "15": -41.8,
+          "16": -36.0,
+          "20": -41.7,
+          "24": -42.8,
+          "28": -44.5,
+          "32": -42.8
+        }
+      },
+      {
+        "rpm": 6603,
+        "seconds": [
+          3.37,
+          3.6
+        ],
+        "db": {
+          "1": -16.6,
+          "2": -2.4,
+          "3": -3.9,
+          "4": 0.0,
+          "5": -11.0,
+          "6": -3.5,
+          "7": -15.0,
+          "8": -8.1,
+          "9": -8.3,
+          "10": -13.6,
+          "11": -12.8,
+          "12": -12.7,
+          "13": -11.4,
+          "14": -9.2,
+          "15": -11.8,
+          "16": -11.4,
+          "20": -13.7,
+          "24": -14.2,
+          "28": -15.5,
+          "32": -14.5
+        }
+      },
+      {
+        "rpm": 7503,
+        "seconds": [
+          5.27,
+          5.58
+        ],
+        "db": {
+          "1": -18.0,
+          "2": -13.5,
+          "3": -10.0,
+          "4": 0.0,
+          "5": -14.9,
+          "6": -17.2,
+          "7": -23.8,
+          "8": -12.6,
+          "9": -15.3,
+          "10": -20.8,
+          "11": -16.6,
+          "12": -15.7,
+          "13": -18.3,
+          "14": -10.5,
+          "15": -19.0,
+          "16": -13.7,
+          "20": -19.8,
+          "24": -17.3,
+          "28": -17.8,
+          "32": -20.7
+        }
+      }
+    ],
+    "overrun": {
+      "rpm": 5520,
+      "seconds": [
+        7.5,
+        7.75
+      ],
+      "db": {
+        "1": -15.8,
+        "2": -11.0,
+        "3": -23.8,
+        "4": 0.0,
+        "5": -22.0,
+        "6": -20.8,
+        "7": -23.5,
+        "8": -24.3,
+        "9": -22.9,
+        "10": -21.5,
+        "11": -26.0,
+        "12": -24.7,
+        "13": -28.6,
+        "14": -23.8,
+        "15": -28.9,
+        "16": -22.9,
+        "20": -21.7,
+        "24": -24.5,
+        "28": -23.3,
+        "32": -25.2
+      }
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 1050
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2912
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4560
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 6603
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 7503
+      },
+      {
+        "name": "overrun",
+        "kind": "synthesized",
+        "rpm": 5520,
+        "role": "coast"
+      }
+    ],
+    "measurement": "72-ms Hann windows, 20-ms hop, median crank-order levels relative to order four. RPM inferred from the firing tone."
+  },
+  "jesko": {
+    "cylinders": 8,
+    "seed": 287,
+    "scatter": 1.19,
+    "breath": 0.37,
+    "raspLow": 270,
+    "raspHigh": 3350,
+    "pipeDelayMs": 4.85,
+    "creditInfo": {
+      "credit": "高转采用 Ricky Blackwell 与 Developed Films 的 Jesko Attack 实车加速录音，经滤波、校音和循环处理。低转依据科尼赛克原厂车载实录合成。 两只滚珠涡轮分别产生进气声，游戏在 LST 带油升挡时保留大部分增压。",
+      "referenceUrl": "https://www.youtube.com/watch?v=Pf6mSlzcq3A",
+      "sourcePage": "https://www.youtube.com/watch?v=Pf6mSlzcq3A",
+      "sourceTitle": "Koenigsegg Jesko Attack – Gotland Ring",
+      "method": "CC BY exterior recording for the high-load band. Low, mid and overrun engine-order synthesis, with light-speed transmission cuts and turbo release.",
+      "technicalSource": "https://www.koenigsegg.com/technical-specifications-jesko-attack",
+      "idleReference": "https://www.youtube.com/watch?v=PpJlGzM2PAc",
+      "recordingUrl": "https://www.youtube.com/watch?v=PxSSCIdmEZ8",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Koenigsegg Jesko Attack | USA Delivery by Ricky Blackwell with Developed Films (B-camera operator Hunter James). Creative Commons Attribution (CC BY). Mono downmix, recorded engine orders isolated using spectral filtering; time-warped to a stable reference pitch, gently levelled, high-pass filtered and crossfaded to loop.",
+      "rpmNote": "V8 行驶红线 8,500 rpm",
+      "extraLinks": [
+        {
+          "title": "Jesko Attack 原厂动力总成",
+          "url": "https://www.koenigsegg.com/model/jesko-attack"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 887,
+        "seconds": [
+          1.12,
+          2.45
+        ],
+        "db": {
+          "0.5": -23.9,
+          "1": -13.3,
+          "1.5": -20.0,
+          "2": -19.4,
+          "2.5": -28.4,
+          "3": -27.3,
+          "3.5": -10.0,
+          "4": 0.0,
+          "4.5": -10.7,
+          "5": -21.2,
+          "5.5": -22.1,
+          "6": -20.3,
+          "6.5": -22.5,
+          "7": -26.4,
+          "7.5": -16.0,
+          "8": -5.9,
+          "8.5": -8.7,
+          "9": -23.3,
+          "9.5": -27.6,
+          "10": -27.2,
+          "10.5": -29.1,
+          "11": -25.0,
+          "11.5": -19.4,
+          "12": -17.0,
+          "12.5": -17.0,
+          "13": -19.5,
+          "13.5": -21.3,
+          "14": -18.1,
+          "14.5": -19.7,
+          "15": -26.4,
+          "15.5": -24.3,
+          "16": -25.7,
+          "16.5": -30.7,
+          "17": -24.5,
+          "17.5": -22.7,
+          "18": -30.5,
+          "18.5": -32.8,
+          "19": -31.6,
+          "19.5": -33.7,
+          "20": -31.7,
+          "20.5": -28.0,
+          "21": -24.8,
+          "21.5": -28.5,
+          "22": -33.4,
+          "22.5": -35.7,
+          "23": -35.1,
+          "23.5": -32.4,
+          "24": -32.4
+        },
+        "condition": "idle"
+      },
+      {
+        "rpm": 4981,
+        "seconds": [
+          39.95,
+          40.35
+        ],
+        "db": {
+          "0.5": -18.5,
+          "1": -16.0,
+          "1.5": -23.5,
+          "2": 0.0,
+          "2.5": -17.5,
+          "3": -29.9,
+          "3.5": -13.9,
+          "4": -4.0,
+          "4.5": -23.4,
+          "5": -29.9,
+          "5.5": -28.0,
+          "6": -25.8,
+          "6.5": -26.5,
+          "7": -26.2,
+          "7.5": -32.7,
+          "8": -29.2,
+          "8.5": -41.1,
+          "9": -36.5,
+          "9.5": -28.7,
+          "10": -34.5,
+          "10.5": -40.7,
+          "11": -38.6,
+          "11.5": -33.3,
+          "12": -31.8,
+          "12.5": -28.9,
+          "13": -33.6,
+          "13.5": -30.6,
+          "14": -32.5,
+          "14.5": -37.3,
+          "15": -35.3,
+          "15.5": -40.4,
+          "16": -35.3,
+          "16.5": -41.5,
+          "17": -45.7,
+          "17.5": -39.5,
+          "18": -43.1,
+          "18.5": -44.3,
+          "19": -49.1,
+          "19.5": -46.6,
+          "20": -49.1,
+          "20.5": -50.2,
+          "21": -48.6,
+          "21.5": -44.0,
+          "22": -44.0,
+          "22.5": -45.0,
+          "23": -49.6,
+          "23.5": -49.1,
+          "24": -47.7
+        }
+      },
+      {
+        "rpm": 7507,
+        "seconds": [
+          7.77,
+          8.045
+        ],
+        "db": {
+          "0.5": -21.7,
+          "1": -1.5,
+          "1.5": -13.7,
+          "2": -10.5,
+          "2.5": -16.0,
+          "3": -20.4,
+          "3.5": -16.5,
+          "4": 0.0,
+          "4.5": -27.3,
+          "5": -21.8,
+          "5.5": -24.3,
+          "6": -18.4,
+          "6.5": -27.4,
+          "7": -30.7,
+          "7.5": -28.9,
+          "8": -8.7,
+          "8.5": -21.9,
+          "9": -32.9,
+          "9.5": -25.4,
+          "10": -20.0,
+          "10.5": -31.8,
+          "11": -38.2,
+          "11.5": -27.4,
+          "12": -31.6,
+          "12.5": -20.8,
+          "13": -31.8,
+          "13.5": -31.3,
+          "14": -32.7,
+          "14.5": -36.1,
+          "15": -35.2,
+          "15.5": -37.2,
+          "16": -39.5,
+          "16.5": -33.1,
+          "17": -48.4,
+          "17.5": -37.0,
+          "18": -44.3,
+          "18.5": -35.4,
+          "19": -37.5,
+          "19.5": -46.0,
+          "20": -43.2,
+          "20.5": -37.9,
+          "21": -38.6,
+          "21.5": -40.9,
+          "22": -39.3,
+          "22.5": -35.8,
+          "23": -36.5,
+          "23.5": -46.2,
+          "24": -46.9
+        }
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 887
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2520
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4981
+      },
+      {
+        "name": "high",
+        "kind": "recorded",
+        "rpm": 6660,
+        "sourceSeconds": [
+          42.8369,
+          44.06
+        ]
+      },
+      {
+        "name": "overrun",
+        "kind": "synthesized",
+        "rpm": 4270,
+        "role": "coast"
+      }
+    ],
+    "measurement": "175-ms Hann windows tracked at the local engine firing frequency. Crank orders are relative to crankshaft revolutions; inferred RPM depends on the microphone and driving conditions."
+  },
+  "revuelto": {
+    "cylinders": 12,
+    "seed": 412,
+    "scatter": 0.73,
+    "breath": 0.255,
+    "raspLow": 380,
+    "raspHigh": 4750,
+    "pipeDelayMs": 2.06,
+    "creditInfo": {
+      "credit": "低转用 Hungarian Supercar Spotters 的 Revuelto 冷启动实录，经剪辑和交叉淡化。加速与收油按兰博基尼原厂录音的频谱合成。",
+      "referenceUrl": "https://www.lamborghini.com/original/DAM/lamborghini/0_facelift_2025/model_details/revuelto/LB744_Exhaust_MIX8D_230303.m4a",
+      "sourcePage": "https://www.lamborghini.com/en-en/models/revuelto",
+      "sourceTitle": "Lamborghini Revuelto – Feel the Engine",
+      "method": "CC BY field-recorded low band; independently synthesized mid, high and overrun bands.",
+      "technicalSource": "https://www.lamborghini.com/en-en/models/revuelto",
+      "recordingUrl": "https://www.youtube.com/watch?v=JkFYF3Uh0-4",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "LAMBORGHINI REVUELTO START UP, SOUND (OWNER SZOBOSZLAI DOMINIK) by Hungarian Supercar Spotters. Creative Commons Attribution (CC BY). Trim, mono downmix, 31 Hz low cut, normalization and a 105 ms phase-matched overlap for looping.",
+      "rpmNote": "V12 最高 9,500 rpm，峰值功率 9,250 rpm"
+    },
+    "spectra": [
+      {
+        "rpm": 3014,
+        "seconds": [
+          4.78,
+          5.02
+        ],
+        "db": {
+          "0.5": -50.5,
+          "1": -50.5,
+          "1.5": -40.6,
+          "2": -44.6,
+          "2.5": -46.9,
+          "3": -41.7,
+          "3.5": -46.4,
+          "4": -33.9,
+          "4.5": -16.2,
+          "5": -31.9,
+          "5.5": -21.3,
+          "6": 0.0,
+          "6.5": -22.5,
+          "7": -25.6,
+          "7.5": -23.6,
+          "8": -40.1,
+          "8.5": -46.7,
+          "9": -41.4,
+          "9.5": -46.0,
+          "10": -46.9,
+          "10.5": -24.2,
+          "11": -42.0,
+          "11.5": -33.2,
+          "12": -19.3,
+          "12.5": -33.2,
+          "13": -40.9,
+          "13.5": -34.7,
+          "14": -50.5,
+          "14.5": -43.6,
+          "15": -42.6,
+          "15.5": -50.5,
+          "16": -47.5,
+          "16.5": -40.5,
+          "17": -50.5,
+          "17.5": -50.5,
+          "18": -43.0,
+          "18.5": -50.2,
+          "19": -50.5,
+          "19.5": -50.5,
+          "20": -50.5,
+          "20.5": -50.5,
+          "21": -50.5,
+          "21.5": -50.5,
+          "22": -50.5,
+          "22.5": -47.3,
+          "23": -50.5,
+          "23.5": -50.5,
+          "24": -46.2
+        }
+      },
+      {
+        "rpm": 8723,
+        "seconds": [
+          10.2,
+          10.97
+        ],
+        "db": {
+          "0.5": -30.3,
+          "1": -22.3,
+          "1.5": -4.7,
+          "2": -15.9,
+          "2.5": -21.0,
+          "3": -18.4,
+          "3.5": -31.3,
+          "4": -19.7,
+          "4.5": -17.3,
+          "5": -17.5,
+          "5.5": -12.5,
+          "6": 0.0,
+          "6.5": -17.8,
+          "7": -21.9,
+          "7.5": -5.7,
+          "8": -19.3,
+          "8.5": -18.1,
+          "9": -20.1,
+          "9.5": -23.7,
+          "10": -21.2,
+          "10.5": -12.1,
+          "11": -28.6,
+          "11.5": -20.5,
+          "12": -17.3,
+          "12.5": -24.9,
+          "13": -25.6,
+          "13.5": -14.6,
+          "14": -20.3,
+          "14.5": -23.7,
+          "15": -22.7,
+          "15.5": -20.2,
+          "16": -22.3,
+          "16.5": -20.2,
+          "17": -25.3,
+          "17.5": -19.2,
+          "18": -22.8,
+          "18.5": -24.7,
+          "19": -20.8,
+          "19.5": -26.1,
+          "20": -29.1,
+          "20.5": -22.5,
+          "21": -28.1,
+          "21.5": -28.6,
+          "22": -21.5,
+          "22.5": -29.8,
+          "23": -26.7,
+          "23.5": -31.6,
+          "24": -23.5
+        }
+      }
+    ],
+    "overrun": {
+      "rpm": 8158,
+      "seconds": [
+        16.3,
+        16.8
+      ],
+      "db": {
+        "0.5": -36.0,
+        "1": -29.8,
+        "1.5": 0.0,
+        "2": -8.5,
+        "2.5": -23.8,
+        "3": -11.1,
+        "3.5": -28.5,
+        "4": -30.9,
+        "4.5": -11.0,
+        "5": -34.3,
+        "5.5": -22.5,
+        "6": -24.7,
+        "6.5": -34.8,
+        "7": -32.9,
+        "7.5": -33.4,
+        "8": -33.6,
+        "8.5": -37.9,
+        "9": -31.3,
+        "9.5": -32.9,
+        "10": -44.9,
+        "10.5": -29.4,
+        "11": -41.1,
+        "11.5": -43.1,
+        "12": -28.0,
+        "12.5": -31.6,
+        "13": -29.8,
+        "13.5": -28.1,
+        "14": -35.8,
+        "14.5": -35.3,
+        "15": -35.5,
+        "15.5": -33.3,
+        "16": -38.4,
+        "16.5": -38.6,
+        "17": -30.9,
+        "17.5": -26.8,
+        "18": -31.0,
+        "18.5": -38.9,
+        "19": -43.2,
+        "19.5": -40.9,
+        "20": -45.0,
+        "20.5": -44.7,
+        "21": -42.7,
+        "21.5": -42.3,
+        "22": -39.7,
+        "22.5": -46.0,
+        "23": -44.0,
+        "23.5": -40.1,
+        "24": -48.6
+      }
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "recorded",
+        "rpm": 1560,
+        "sourceSeconds": [
+          49.3,
+          51.364
+        ],
+        "note": "Cold-start high idle; pitched down at lower game idle speed."
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 3014
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 5400
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 8723
+      },
+      {
+        "name": "overrun",
+        "kind": "synthesized",
+        "rpm": 3950,
+        "role": "coast"
+      }
+    ],
+    "measurement": "175-ms Hann windows tracked at the local engine firing frequency. Crank orders are relative to crankshaft revolutions; inferred RPM depends on the microphone and driving conditions."
+  },
+  "812": {
+    "creditInfo": {
+      "technicalSource": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cs_ferrari_812_superfast_gbr.pdf",
+      "rpmNote": "V12 最高 8,900 rpm，峰值功率 8,500 rpm",
+      "referenceUrl": "https://www.youtube.com/watch?v=1VvvpB2ghUY",
+      "credit": "812 Superfast 怠速、低转与低转收油由 V12 点火阶次合成。中高转采用 Olivier ParisSupercars 的车内录音。",
+      "method": "Synthesized low bands and edited CC BY 3.0 onboard loops.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Onboard Ferrari 812 Superfast recording by Olivier ParisSupercars, THE MONSTER!! 812 SUPERFAST !! DEMONIAC SOUND ON FRENCH ROAD!! (2019), CC BY 3.0. Cropped, folded to mono, order-filtered to reduce wind, retimed to reference RPM and crossfaded into seamless loops for the game.",
+      "extraLinks": [
+        {
+          "title": "车内加速与降转实录 · Olivier ParisSupercars",
+          "url": "https://www.youtube.com/watch?v=1VvvpB2ghUY"
+        },
+        {
+          "title": "车内录音 CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
+        }
+      ]
+    },
+    "cylinders": 12,
+    "seed": 812,
+    "scatter": 0.74,
+    "breath": 0.22,
+    "raspLow": 315,
+    "raspHigh": 4200,
+    "pipeDelayMs": 2.34,
+    "spectra": [
+      {
+        "rpm": 950,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "3": -3,
+          "6": 0,
+          "9.0": -12,
+          "12": -12,
+          "18": -19,
+          "24": -23
+        }
+      },
+      {
+        "rpm": 3050,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "3": -6,
+          "6": 0,
+          "9.0": -12,
+          "12": -9,
+          "18": -16,
+          "24": -20
+        }
+      },
+      {
+        "rpm": 7950,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "3": -13,
+          "6": 0,
+          "9.0": -12,
+          "12": -5,
+          "18": -9,
+          "24": -13
+        }
+      }
+    ],
+    "overrun": {
+      "db": {
+        "0.5": -22,
+        "1": -16,
+        "3": -4,
+        "6": 0,
+        "9.0": -12,
+        "12": -13,
+        "18": -22,
+        "24": -26
+      }
+    },
+    "coastMeasurements": {
+      "coastcrawl": {
+        "flow": 0.17
+      },
+      "coastroad": {
+        "flow": 0.17
+      }
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "rpm": 945,
+        "kind": "synthesized"
+      },
+      {
+        "name": "low",
+        "rpm": 1640,
+        "kind": "synthesized"
+      },
+      {
+        "name": "mid",
+        "kind": "recorded",
+        "rpm": 3260,
+        "take": "olivier",
+        "sourceSeconds": [
+          0.51576,
+          1.01585
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 160.57,
+        "crossfadeMs": 51
+      },
+      {
+        "name": "upper",
+        "kind": "recorded",
+        "rpm": 4420,
+        "take": "olivier",
+        "sourceSeconds": [
+          13.61914,
+          14.54293
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 221.16,
+        "crossfadeMs": 64
+      },
+      {
+        "name": "bridge",
+        "kind": "recorded",
+        "rpm": 5370,
+        "take": "olivier",
+        "sourceSeconds": [
+          14.54,
+          15.23826
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 265.38,
+        "crossfadeMs": 60
+      },
+      {
+        "name": "high",
+        "kind": "recorded",
+        "rpm": 6520,
+        "take": "olivier",
+        "sourceSeconds": [
+          15.22308,
+          15.96579
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 328.88,
+        "crossfadeMs": 64
+      },
+      {
+        "name": "top",
+        "kind": "recorded",
+        "rpm": 8120,
+        "take": "olivier",
+        "sourceSeconds": [
+          16.14534,
+          16.93622
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 407.91,
+        "crossfadeMs": 62
+      },
+      {
+        "name": "coast",
+        "kind": "recorded",
+        "role": "coast",
+        "rpm": 4710,
+        "take": "olivier",
+        "sourceSeconds": [
+          11.32462,
+          12.45503
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 490.16,
+        "crossfadeMs": 92
+      },
+      {
+        "name": "coastmid",
+        "kind": "recorded",
+        "role": "coast",
+        "rpm": 5770,
+        "take": "olivier",
+        "sourceSeconds": [
+          7.7192,
+          8.9454
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 556.64,
+        "crossfadeMs": 96
+      },
+      {
+        "name": "coasthigh",
+        "kind": "recorded",
+        "role": "coast",
+        "rpm": 7240,
+        "take": "olivier",
+        "sourceSeconds": [
+          18.91606,
+          20.00234
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 728.39,
+        "crossfadeMs": 93
+      },
+      {
+        "name": "coastcrawl",
+        "rpm": 1450,
+        "role": "coast",
+        "kind": "synthesized",
+        "steadyOrders": true,
+        "periodSearch": 0.01
+      },
+      {
+        "name": "coastroad",
+        "rpm": 2520,
+        "role": "coast",
+        "kind": "synthesized",
+        "steadyOrders": true,
+        "periodSearch": 0.01
+      }
+    ]
+  },
+  "f488": {
+    "creditInfo": {
+      "technicalSource": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
+      "rpmNote": "V8 峰值功率 8,000 rpm",
+      "referenceUrl": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
+      "credit": "488 GTB 使用按 V8 点火阶次合成的七段循环。",
+      "method": "Procedural engine-order synthesis."
+    },
+    "cylinders": 8,
+    "seed": 488,
+    "scatter": 0.74,
+    "breath": 0.22,
+    "raspLow": 315,
+    "raspHigh": 4200,
+    "pipeDelayMs": 2.34,
+    "spectra": [
+      {
+        "rpm": 950,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "2": -3,
+          "4": 0,
+          "6.0": -12,
+          "8": -12,
+          "12": -19,
+          "16": -23
+        }
+      },
+      {
+        "rpm": 3050,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "2": -6,
+          "4": 0,
+          "6.0": -12,
+          "8": -9,
+          "12": -16,
+          "16": -20
+        }
+      },
+      {
+        "rpm": 7950,
+        "db": {
+          "0.5": -22,
+          "1": -16,
+          "2": -13,
+          "4": 0,
+          "6.0": -12,
+          "8": -5,
+          "12": -9,
+          "16": -13
+        }
+      }
+    ],
+    "overrun": {
+      "db": {
+        "0.5": -22,
+        "1": -16,
+        "2": -4,
+        "4": 0,
+        "6.0": -12,
+        "8": -13,
+        "12": -22,
+        "16": -26
+      }
+    },
+    "coastMeasurements": {},
+    "bands": [
+      {
+        "name": "idle",
+        "rpm": 950,
+        "kind": "synthesized"
+      },
+      {
+        "name": "lower",
+        "rpm": 2020,
+        "kind": "synthesized"
+      },
+      {
+        "name": "low",
+        "rpm": 3060,
+        "kind": "synthesized"
+      },
+      {
+        "name": "mid",
+        "rpm": 4570,
+        "kind": "synthesized"
+      },
+      {
+        "name": "high",
+        "rpm": 6280,
+        "kind": "synthesized"
+      },
+      {
+        "name": "top",
+        "rpm": 7610,
+        "kind": "synthesized"
+      },
+      {
+        "name": "coast",
+        "rpm": 5050,
+        "role": "coast",
+        "kind": "synthesized"
+      }
+    ]
+  },
+  "gt3": {
+    "cylinders": 6,
+    "seed": 913,
+    "scatter": 0.68,
+    "breath": 0.32,
+    "raspLow": 510,
+    "raspHigh": 5850,
+    "pipeDelayMs": 1.63,
+    "creditInfo": {
+      "credit": "游戏按 992 GT3 RS 的自然吸气进气声和 9,000 rpm 红线播放，合成声库采用同系 991.1 GT3 实录的阶次参考。低转收油取自 Marchettino 行驶录音（约 2,500 rpm），高转加速参考 David Mazary 的赛道录音。",
+      "referenceUrl": "https://www.youtube.com/watch?v=WGC6YrLCkQI",
+      "technicalSource": "https://newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf",
+      "rpmNote": "525 PS，最高 9,000 rpm",
+      "recordingUrl": "https://www.youtube.com/watch?v=s-dIYJ-fqd8",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "High-RPM harmonic levels measured from Jefferson Circuit in Porsche 911 GT3 by David Mazary (CC BY 3.0). Game loops use independently generated waveforms. The low-RPM coast uses measured steady firing-order levels from Marchettino’s earlier-generation GT3 road recording (referenceUrl, 16.79–18.16 s). Only the order magnitudes were used. The source waveform, voices and microphone noise are not included."
+    },
+    "spectra": [
+      {
+        "rpm": 796,
+        "seconds": [
+          4.68,
+          5.4
+        ],
+        "trackedOrder": 3,
+        "db": {
+          "1.5": -34.4,
+          "2": -27.7,
+          "2.5": -9.6,
+          "3": -5.4,
+          "3.5": -9.8,
+          "4": -28.5,
+          "4.5": -34.4,
+          "5": -26.1,
+          "5.5": -8.6,
+          "6": -4.5,
+          "6.5": -8.6,
+          "7": -22.3,
+          "7.5": -19.3,
+          "8": -25.0,
+          "8.5": -4.5,
+          "9": 0.0,
+          "9.5": -4.1,
+          "10": -19.9,
+          "10.5": -25.4,
+          "11": -28.5,
+          "11.5": -15.9,
+          "12": -11.6,
+          "12.5": -15.8,
+          "13": -26.8,
+          "13.5": -27.5,
+          "14": -30.5,
+          "14.5": -25.8,
+          "15": -20.7,
+          "15.5": -24.2,
+          "16": -32.0,
+          "16.5": -27.8,
+          "17": -31.0,
+          "17.5": -23.6,
+          "18": -20.0,
+          "20": -38.1,
+          "22": -38.7,
+          "24": -30.4
+        },
+        "reference": "gt3"
+      },
+      {
+        "rpm": 4735,
+        "seconds": [
+          45.83,
+          46.23
+        ],
+        "trackedOrder": 3,
+        "db": {
+          "0.5": -29.0,
+          "1": -19.0,
+          "1.5": -25.7,
+          "2": -20.5,
+          "2.5": -32.1,
+          "3": 0.0,
+          "3.5": -34.6,
+          "4": -26.2,
+          "4.5": -25.5,
+          "5": -27.1,
+          "6": -17.9,
+          "6.5": -33.9,
+          "7": -25.6,
+          "7.5": -28.1,
+          "8": -29.0,
+          "8.5": -33.2,
+          "9": -30.3,
+          "9.5": -34.3,
+          "10": -33.6,
+          "10.5": -13.4,
+          "11": -27.1,
+          "11.5": -22.7,
+          "12": -21.1,
+          "12.5": -23.9,
+          "13": -21.1,
+          "13.5": -15.5,
+          "14": -30.6,
+          "14.5": -28.0,
+          "15": -26.6,
+          "15.5": -26.0,
+          "16": -25.9,
+          "16.5": -20.5,
+          "17": -27.9,
+          "17.5": -32.3,
+          "18": -37.6,
+          "22": -36.9,
+          "24": -38.9
+        },
+        "reference": "gt3"
+      },
+      {
+        "rpm": 6740,
+        "seconds": [
+          140.72936,
+          141.52047
+        ],
+        "trackedOrder": 3,
+        "reference": "David Mazary",
+        "db": {
+          "0.5": -48.0,
+          "1": -48.0,
+          "1.5": -43.5,
+          "2": -31.3,
+          "2.5": -16.0,
+          "3": 0.0,
+          "3.5": -23.2,
+          "4": -2.8,
+          "4.5": -14.2,
+          "5": -15.9,
+          "5.5": -38.7,
+          "6": -5.6,
+          "6.5": -32.0,
+          "7": -27.6,
+          "7.5": -16.9,
+          "8": -37.2,
+          "8.5": -43.2,
+          "9": -19.6,
+          "9.5": -22.0,
+          "10": -21.3,
+          "10.5": -25.7,
+          "11": -33.6,
+          "11.5": -38.1,
+          "12": -20.5,
+          "12.5": -40.9,
+          "13": -48.0,
+          "13.5": -15.9,
+          "14": -34.4,
+          "14.5": -48.0,
+          "15": -20.0,
+          "15.5": -48.0,
+          "16": -37.6,
+          "16.5": -26.0,
+          "17": -40.1,
+          "17.5": -48.0,
+          "18": -22.9,
+          "20": -48.0,
+          "22": -48.0,
+          "24": -27.2
+        }
+      },
+      {
+        "rpm": 7540,
+        "seconds": [
+          141.60645,
+          142.23426
+        ],
+        "trackedOrder": 3,
+        "reference": "David Mazary",
+        "db": {
+          "0.5": -48.0,
+          "1": -48.0,
+          "1.5": -33.3,
+          "2": -32.1,
+          "2.5": -27.8,
+          "3": 0.0,
+          "3.5": -19.3,
+          "4": -22.4,
+          "4.5": -25.3,
+          "5": -27.1,
+          "5.5": -35.5,
+          "6": -11.2,
+          "6.5": -28.2,
+          "7": -33.9,
+          "7.5": -20.3,
+          "8": -25.2,
+          "8.5": -26.7,
+          "9": -19.3,
+          "9.5": -33.0,
+          "10": -38.1,
+          "10.5": -22.9,
+          "11": -44.8,
+          "11.5": -28.9,
+          "12": -23.5,
+          "12.5": -48.0,
+          "13": -45.4,
+          "13.5": -36.5,
+          "14": -48.0,
+          "14.5": -44.7,
+          "15": -28.9,
+          "15.5": -48.0,
+          "16": -38.6,
+          "16.5": -33.4,
+          "17": -48.0,
+          "17.5": -48.0,
+          "18": -34.8,
+          "20": -45.3,
+          "22": -48.0,
+          "24": -42.5
+        }
+      },
+      {
+        "rpm": 8134,
+        "seconds": [
+          54.69,
+          55.04
+        ],
+        "trackedOrder": 3,
+        "db": {
+          "0.5": -26.0,
+          "1": -19.6,
+          "1.5": -12.7,
+          "2": -23.2,
+          "2.5": -28.6,
+          "3": 0.0,
+          "3.5": -23.5,
+          "4": -13.9,
+          "4.5": -14.7,
+          "5": -21.6,
+          "5.5": -29.2,
+          "6": -15.3,
+          "6.5": -18.9,
+          "7": -20.9,
+          "7.5": -9.3,
+          "8": -16.2,
+          "8.5": -20.4,
+          "9": -17.8,
+          "9.5": -24.1,
+          "10": -25.9,
+          "10.5": -18.3,
+          "11": -26.7,
+          "11.5": -22.7,
+          "12": -28.3,
+          "12.5": -28.3,
+          "13": -29.2,
+          "13.5": -15.1,
+          "14": -31.4,
+          "14.5": -21.2,
+          "15": -24.2,
+          "15.5": -32.3,
+          "16": -23.3,
+          "16.5": -23.6,
+          "17": -32.0,
+          "17.5": -26.9,
+          "18": -32.1,
+          "20": -34.7,
+          "24": -30.0
+        },
+        "reference": "gt3"
+      },
+      {
+        "rpm": 8490,
+        "seconds": [
+          142.27001,
+          142.89069
+        ],
+        "trackedOrder": 3,
+        "reference": "David Mazary",
+        "db": {
+          "0.5": -48.0,
+          "1": -48.0,
+          "1.5": -31.8,
+          "2": -18.7,
+          "2.5": -44.2,
+          "3": 0.0,
+          "3.5": -39.7,
+          "4": -15.2,
+          "4.5": -17.5,
+          "5": -20.9,
+          "5.5": -30.2,
+          "6": -18.5,
+          "6.5": -30.2,
+          "7": -34.7,
+          "7.5": -21.1,
+          "8": -29.3,
+          "8.5": -28.9,
+          "9": -22.7,
+          "9.5": -32.6,
+          "10": -44.0,
+          "10.5": -32.7,
+          "11": -40.0,
+          "11.5": -30.5,
+          "12": -24.0,
+          "12.5": -48.0,
+          "13": -22.6,
+          "13.5": -27.0,
+          "14": -36.4,
+          "14.5": -47.4,
+          "15": -24.4,
+          "15.5": -45.1,
+          "16": -48.0,
+          "16.5": -48.0,
+          "17": -47.1,
+          "17.5": -48.0,
+          "18": -33.5,
+          "20": -48.0,
+          "22": -48.0,
+          "24": -39.1
+        }
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 800
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2950
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4735
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 6740
+      },
+      {
+        "name": "track",
+        "kind": "synthesized",
+        "rpm": 7540
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 2500,
+        "steadyOrders": true,
+        "trackedOrder": 3,
+        "sourceSeconds": [
+          16.79,
+          18.16
+        ]
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 6200
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 8490
+      }
+    ],
+    "measurement": "High-load anchors at 6740, 7540 and 8490 rpm use static median crank-order magnitudes from each speed-stabilized excerpt (six four-stroke cycles per Hann window, stepped by one cycle). Levels are relative to the strongest order. Synthesis uses independent phase and turbulence, with no source waveform or time-varying envelope. RPM is estimated acoustically.",
+    "overrun": {
+      "rpm": 5397,
+      "seconds": [
+        50.52,
+        51.2
+      ],
+      "trackedOrder": 3,
+      "db": {
+        "0.5": -17.9,
+        "1": -16.2,
+        "1.5": -14.8,
+        "2": -9.1,
+        "2.5": -21.0,
+        "3": 0.0,
+        "3.5": -18.4,
+        "4": -12.3,
+        "4.5": -8.9,
+        "5": -19.1,
+        "5.5": -22.3,
+        "6": -16.1,
+        "6.5": -22.7,
+        "7": -24.3,
+        "7.5": -20.6,
+        "8": -23.1,
+        "8.5": -23.5,
+        "9": -20.4,
+        "9.5": -20.6,
+        "10": -21.3,
+        "10.5": -20.2,
+        "11": -24.1,
+        "11.5": -22.1,
+        "12": -20.4,
+        "12.5": -27.2,
+        "13": -25.6,
+        "13.5": -24.4,
+        "14": -27.8,
+        "14.5": -25.7,
+        "15": -27.5,
+        "15.5": -35.0,
+        "16": -35.7,
+        "16.5": -29.5,
+        "17": -39.0,
+        "17.5": -36.7,
+        "18": -38.3,
+        "20": -34.7,
+        "22": -36.8
+      }
+    },
+    "coastMeasurements": {
+      "overrun1": {
+        "rpm": 2496,
+        "seconds": [
+          16.79,
+          18.16
+        ],
+        "trackedOrder": 3,
+        "source": "Marchettino / referenceUrl, 991.1 GT3. Road deceleration 2694 to 2412 acoustic rpm (95th to 5th percentile); pedal telemetry unavailable. Magnitudes are medians over six four-stroke cycles with the inter-order floor subtracted. Retain persistent engine-synchronous partials. Flow is an authored relative turbulence gain.",
+        "flow": 0.3,
+        "db": {
+          "2": -14.9,
+          "3": 0.0,
+          "4.5": -13.9,
+          "6": -3.7,
+          "9": -12.6,
+          "10.5": -9.0,
+          "12": -13.9,
+          "13.5": -19.6,
+          "15": -23.6,
+          "18": -22.9,
+          "19.5": -15.2,
+          "24": -15.8,
+          "27": -13.8,
+          "30": -25.4
+        }
+      }
+    }
+  },
+  "senna": {
+    "cylinders": 8,
+    "seed": 781,
+    "scatter": 0.72,
+    "breath": 0.48,
+    "raspLow": 710,
+    "raspHigh": 5650,
+    "pipeDelayMs": 1.36,
+    "creditInfo": {
+      "credit": "用 Sweet SFX 近录的 Senna 加速、换挡与收油示范测量点火谐波，重建短排气的干脆音头、进气和涡轮哨音。 低转段取自 CTF Cars 的实车录音，经稳频和循环处理。 中转加速使用 SUPERCAR SPECIFICS 的街头实录。 低惯量双涡管涡轮与车顶进气分别混音，座舱能听见负载增加时的进气共鸣。",
+      "referenceUrl": "https://www.sweetsfx.com/product/mclaren-senna/",
+      "technicalSource": "https://mclaren-web.s3.eu-west-2.amazonaws.com/files/Senna%20-%20Owner%20Manual%20-%20P15%20-%20Europe%20-%20English%20-%2015QA035CP.pdf#page=250",
+      "rpmNote": "欧洲版车主手册最高 8,415 rpm",
+      "recordingUrl": "https://www.youtube.com/watch?v=LiC9QnoKGA8",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Loud Supercars Leaving Show! SVJ, Senna, 918 Spyder, Carrera GT, and More! — CTF Cars, CC BY 3.0. Mono mixdown; followed the changing engine tone in the original recording, pitch-stabilized and isolated its harmonics, level compensated for pass-by, crossfaded into a loop. No other sound added. From Being Stuck In A Elevator 🤬 To My Buddy \"FULL SENDING\" His 1 OF 1 McLaren SENNA !!! Crazy Vlog🤪 by SUPERCAR SPECIFICS ♿, CC BY 3.0. Mono mixdown; followed the changing engine tone in the original recording, pitch-stabilized and isolated its harmonics, level compensated for pass-by, crossfaded into a loop. No other sound added.",
+      "calibration": "Engine speed estimated from the cyclic exhaust tones and the four-stroke V8 firing rate. No synchronized tachometer. Exterior mic and Doppler limit accuracy.",
+      "extraLinks": [
+        {
+          "title": "中转加速实录",
+          "url": "https://www.youtube.com/watch?v=bHEGfbsrIRE"
+        },
+        {
+          "title": "Senna 原厂产品指南",
+          "url": "https://images-stag.jazelc.com/uploads/mclarenlongisland-m2e/McLaren_Senna_Product_Guide_V3_March_2018.pdf#page=54"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 1046,
+        "seconds": [
+          2.24,
+          2.7
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "0.5": -28.6,
+          "1": -29.7,
+          "1.5": -32.5,
+          "2": -24.8,
+          "2.5": -15.4,
+          "3": -9.3,
+          "3.5": -5.5,
+          "4": 0.0,
+          "4.5": -3.2,
+          "5": -9.8,
+          "5.5": -12.7,
+          "6": -16.6,
+          "6.5": -14.1,
+          "7": -19.1,
+          "7.5": -16.4,
+          "8": -8.3,
+          "8.5": -14.6,
+          "9": -19.8,
+          "9.5": -20.1,
+          "10": -21.6,
+          "10.5": -28.3,
+          "11": -25.3,
+          "11.5": -19.8,
+          "12": -18.5,
+          "12.5": -21.1,
+          "13": -28.1,
+          "13.5": -34.2,
+          "14": -35.2,
+          "14.5": -28.9,
+          "15": -29.3,
+          "15.5": -32.7,
+          "16": -31.5,
+          "16.5": -30.7,
+          "17": -29.7,
+          "17.5": -34.4,
+          "18": -36.4,
+          "20": -31.5,
+          "22": -36.2,
+          "24": -33.2,
+          "26": -31.1,
+          "28": -32.3,
+          "32": -30.0
+        },
+        "reference": "senna",
+        "condition": "idle"
+      },
+      {
+        "rpm": 4607,
+        "seconds": [
+          6.18,
+          6.47
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "1": -21.8,
+          "1.5": -26.2,
+          "2": -9.8,
+          "2.5": -11.2,
+          "3": -16.6,
+          "3.5": -31.4,
+          "4": -6.9,
+          "4.5": -22.6,
+          "5": -13.0,
+          "5.5": -19.5,
+          "6": -15.6,
+          "6.5": -13.6,
+          "7": -16.8,
+          "7.5": -15.1,
+          "8": -1.2,
+          "8.5": -25.7,
+          "9": -21.0,
+          "9.5": -21.2,
+          "10": -3.9,
+          "10.5": -11.1,
+          "11": -17.4,
+          "11.5": -15.2,
+          "12": 0.0,
+          "12.5": -17.1,
+          "13": -21.3,
+          "13.5": -11.7,
+          "14": -18.8,
+          "14.5": -17.6,
+          "15": -18.4,
+          "15.5": -14.2,
+          "16": -1.8,
+          "16.5": -10.3,
+          "17": -24.6,
+          "17.5": -23.6,
+          "18": -24.4,
+          "20": -9.2,
+          "22": -30.8,
+          "24": -24.6,
+          "26": -29.2,
+          "28": -26.0,
+          "32": -31.5
+        },
+        "reference": "senna"
+      },
+      {
+        "rpm": 6668,
+        "seconds": [
+          11.49,
+          11.98
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "0.5": -38.2,
+          "1": -16.7,
+          "1.5": -20.9,
+          "2": -11.7,
+          "2.5": -17.7,
+          "3": -22.5,
+          "3.5": -27.8,
+          "4": 0.0,
+          "4.5": -25.2,
+          "5": -25.7,
+          "5.5": -23.4,
+          "6": -16.9,
+          "6.5": -13.8,
+          "7": -15.0,
+          "7.5": -21.9,
+          "8": -3.2,
+          "8.5": -25.1,
+          "9": -19.2,
+          "9.5": -20.7,
+          "10": -29.8,
+          "10.5": -25.3,
+          "11": -31.2,
+          "11.5": -38.1,
+          "12": -30.9,
+          "13.5": -37.6,
+          "14": -34.6,
+          "14.5": -32.5,
+          "15": -34.4,
+          "16": -37.9,
+          "16.5": -37.7,
+          "17": -34.3,
+          "18": -39.0
+        },
+        "reference": "senna"
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 1046
+      },
+      {
+        "name": "street",
+        "kind": "recorded",
+        "rpm": 1440,
+        "sourceSeconds": [
+          168.1304,
+          169.4759
+        ],
+        "trackedOrder": 4,
+        "repairTransients": true
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2700
+      },
+      {
+        "name": "loaded",
+        "kind": "recorded",
+        "rpm": 4440,
+        "sourceSeconds": [
+          616.6658,
+          618.3118
+        ],
+        "trackedOrder": 4
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 6668
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 8100
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 2700
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 5900
+      }
+    ],
+    "measurement": "Crank-order magnitudes estimated from identified single-car passages; higher/lower RPMs outside those observations are modelled. No original reference phase or PCM is used in synthesized bands.",
+    "overrun": {
+      "rpm": 2111,
+      "seconds": [
+        17.29,
+        17.61
+      ],
+      "trackedOrder": 4,
+      "db": {
+        "1": -31.1,
+        "1.5": -28.3,
+        "2": -34.3,
+        "2.5": -22.1,
+        "3": -16.8,
+        "3.5": -37.1,
+        "4": -26.8,
+        "4.5": -31.7,
+        "5": -24.5,
+        "5.5": 0.0,
+        "6": -13.4,
+        "6.5": -29.0,
+        "7": -27.3,
+        "7.5": -24.4,
+        "8": -26.3,
+        "8.5": -30.8,
+        "9": -31.7,
+        "9.5": -34.6,
+        "10": -34.5,
+        "10.5": -33.9,
+        "11": -36.0,
+        "11.5": -33.0,
+        "12": -33.3,
+        "12.5": -30.7,
+        "13": -37.4,
+        "13.5": -32.6,
+        "14": -34.0,
+        "14.5": -33.2,
+        "15": -35.4,
+        "15.5": -27.4,
+        "16.5": -27.0,
+        "17": -28.5,
+        "17.5": -35.8,
+        "18": -36.9,
+        "20": -36.6,
+        "22": -36.0,
+        "24": -34.5,
+        "26": -34.4,
+        "28": -37.0
+      }
+    }
+  },
+  "p918": {
+    "cylinders": 8,
+    "seed": 918,
+    "scatter": 0.57,
+    "breath": 0.32,
+    "raspLow": 720,
+    "raspHigh": 6800,
+    "pipeDelayMs": 0.87,
+    "creditInfo": {
+      "credit": "按保时捷纽北车载录音重建高位短排气的自然吸气 V8，低速电驱辅助和减速回收分别混音。 低转段取自 SOL - Supercars of London 的实车录音，经稳频和循环处理。 游戏中的排气声源位于座舱后的高位排气口附近。",
+      "referenceUrl": "https://www.youtube.com/watch?v=2Yz8cizr6sI",
+      "technicalSource": "https://newsroom.porsche.com/en/company/porsche-eight-cylinder-engines-history-12690.html",
+      "rpmNote": "自然吸气 V8 最高 9,150 rpm",
+      "recordingUrl": "https://www.youtube.com/watch?v=yvzlDiyxUJ4",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "Dubai Porsche 918 Spyder Sounds in London! — SOL - Supercars of London, CC BY 3.0. Mono mixdown; followed the changing engine tone in the original recording, pitch-stabilized and isolated its harmonics, level compensated for pass-by, crossfaded into a loop. No other sound added.",
+      "calibration": "Engine speed estimated from the cyclic exhaust tones and the four-stroke V8 firing rate. No synchronized tachometer. Exterior mic and Doppler limit accuracy."
+    },
+    "spectra": [
+      {
+        "rpm": 4802,
+        "seconds": [
+          26.9,
+          27.47
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "0.5": -22.0,
+          "1": -11.9,
+          "1.5": -19.4,
+          "2": -3.2,
+          "2.5": -27.9,
+          "3": -17.9,
+          "3.5": -31.4,
+          "4": 0.0,
+          "4.5": -25.8,
+          "5": -12.5,
+          "5.5": -31.0,
+          "6": -22.1,
+          "6.5": -35.8,
+          "7": -30.9,
+          "7.5": -25.8,
+          "8": -8.7,
+          "8.5": -23.6,
+          "9": -18.3,
+          "9.5": -26.6,
+          "10": -29.3,
+          "10.5": -31.0,
+          "11": -34.2,
+          "11.5": -35.4,
+          "12": -32.4,
+          "13.5": -38.5,
+          "17": -38.7,
+          "17.5": -35.4
+        },
+        "reference": "p918"
+      },
+      {
+        "rpm": 7011,
+        "seconds": [
+          428.98,
+          429.33
+        ],
+        "trackedOrder": 3,
+        "db": {
+          "0.5": -24.4,
+          "1": -22.3,
+          "1.5": -17.9,
+          "2": -6.1,
+          "2.5": -6.7,
+          "3": -1.4,
+          "3.5": -18.9,
+          "4": -8.3,
+          "4.5": -14.6,
+          "5": -5.6,
+          "5.5": -8.2,
+          "6": 0.0,
+          "6.5": -12.8,
+          "7": -18.9,
+          "7.5": -30.1,
+          "8": -23.0,
+          "8.5": -36.1,
+          "9": -24.7,
+          "9.5": -35.6,
+          "10": -32.8,
+          "10.5": -32.4,
+          "11": -38.6,
+          "11.5": -28.2,
+          "12": -28.2,
+          "12.5": -37.0,
+          "13": -34.1,
+          "14": -38.4,
+          "14.5": -30.0,
+          "15": -38.3
+        },
+        "reference": "p918"
+      },
+      {
+        "rpm": 7995,
+        "seconds": [
+          451.36,
+          451.91
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "0.5": -18.2,
+          "1": -21.7,
+          "1.5": -11.2,
+          "2": -8.7,
+          "2.5": -6.3,
+          "3": -11.3,
+          "3.5": -26.3,
+          "4": 0.0,
+          "4.5": -6.1,
+          "5": -7.1,
+          "5.5": -8.6,
+          "6": -16.4,
+          "6.5": -23.7,
+          "7": -16.8,
+          "7.5": -30.1,
+          "8": -30.2,
+          "8.5": -30.0,
+          "9": -33.6,
+          "9.5": -35.2,
+          "10": -28.3,
+          "10.5": -29.5,
+          "11": -27.6,
+          "11.5": -37.9,
+          "12": -29.1,
+          "12.5": -33.9,
+          "13": -31.7
+        },
+        "reference": "p918"
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 1070
+      },
+      {
+        "name": "street",
+        "kind": "recorded",
+        "rpm": 2736,
+        "sourceSeconds": [
+          99.3602,
+          100.4072
+        ],
+        "trackedOrder": 4
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4802
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 7011
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 7995
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 2600
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 5450
+      }
+    ],
+    "measurement": "Crank-order magnitudes estimated from identified single-car passages; higher/lower RPMs outside those observations are modelled. No original reference phase or PCM is used in synthesized bands.",
+    "overrun": {
+      "rpm": 4827,
+      "seconds": [
+        37.89,
+        38.24
+      ],
+      "trackedOrder": 4,
+      "db": {
+        "0.5": -16.4,
+        "1": -10.6,
+        "1.5": -16.1,
+        "2": -3.6,
+        "2.5": -25.5,
+        "3": -9.0,
+        "3.5": -20.6,
+        "4": 0.0,
+        "4.5": -22.0,
+        "5": -18.1,
+        "5.5": -22.3,
+        "6": -22.6,
+        "6.5": -27.7,
+        "7": -25.5,
+        "7.5": -20.1,
+        "8": -10.6,
+        "8.5": -21.4,
+        "9": -21.2,
+        "9.5": -23.5,
+        "10": -25.3,
+        "10.5": -29.6,
+        "11": -31.2,
+        "11.5": -34.3,
+        "12": -30.3,
+        "13": -36.8,
+        "13.5": -33.2,
+        "14": -34.1,
+        "14.5": -36.0,
+        "15.5": -38.8,
+        "16.5": -37.3,
+        "17": -35.3,
+        "17.5": -37.2
+      }
+    }
+  },
+  "p1": {
+    "cylinders": 8,
+    "seed": 873,
+    "scatter": 0.94,
+    "breath": 0.41,
+    "raspLow": 475,
+    "raspHigh": 4250,
+    "pipeDelayMs": 2.56,
+    "creditInfo": {
+      "credit": "怠速取自 Alfisti J 拍摄的 P1，经过滤和转速校正。加速使用迪拜赛道实车的谐波数据，另混入增压进气、松油泄压和混动电机。 大负荷收油时进气释放声较低沉，双涡轮的响应与电机辅助分别生成。",
+      "referenceUrl": "https://www.youtube.com/watch?v=a2fpmAsiP2o",
+      "technicalSource": "https://cars.mclaren.com/en/legacy/mclaren-p1",
+      "rpmNote": "V8 最高 8,500 rpm，峰值功率 7,500 rpm",
+      "recordingUrl": "https://commons.wikimedia.org/wiki/File:McLaren_P1_-_engine_and_exhaust_sound_(YouTube_M1xuT1ue10c).opus",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "attribution": "McLaren P1, engine and exhaust sound by Alfisti J (2018), CC BY 3.0. Single-car idle isolated from show-floor ambience, order-tracked, resampled, filtered and crossfaded.",
+      "originalVideo": "https://www.youtube.com/watch?v=M1xuT1ue10c",
+      "extraLinks": [
+        {
+          "title": "迈凯伦 P1 原厂动力说明",
+          "url": "https://www.prnewswire.com/news-releases/mclaren-automotive-announces-powertrain-for-the-mclaren-p1-192043171.html"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 4183,
+        "seconds": [
+          4.54,
+          4.9
+        ],
+        "trackedOrder": 4,
+        "db": {
+          "1": -36.2,
+          "1.5": -35.3,
+          "2": -20.0,
+          "2.5": -32.4,
+          "3": -30.9,
+          "3.5": -28.3,
+          "4": 0.0,
+          "4.5": -23.9,
+          "5": -20.2,
+          "5.5": -24.6,
+          "6": -21.3,
+          "6.5": -24.3,
+          "7": -29.5,
+          "7.5": -27.9,
+          "8": -17.1,
+          "8.5": -28.4,
+          "9": -32.6,
+          "9.5": -37.0,
+          "10": -33.5,
+          "10.5": -36.6,
+          "12": -36.3,
+          "12.5": -35.9,
+          "14": -38.9,
+          "16": -38.3,
+          "16.5": -37.9,
+          "17": -34.4,
+          "20": -38.1,
+          "22": -36.6
+        },
+        "reference": "p1track"
+      },
+      {
+        "rpm": 7359,
+        "seconds": [
+          7.67,
+          7.92
+        ],
+        "trackedOrder": 2.5,
+        "db": {
+          "0.5": -29.5,
+          "1": -18.8,
+          "1.5": -13.8,
+          "2": -8.7,
+          "2.5": 0.0,
+          "3": -10.4,
+          "3.5": -15.1,
+          "4": -8.5,
+          "4.5": -16.9,
+          "5": -3.5,
+          "5.5": -13.2,
+          "6": -11.3,
+          "6.5": -9.3,
+          "7": -27.2,
+          "7.5": -10.2,
+          "8": -21.4,
+          "8.5": -17.6,
+          "9": -22.3,
+          "9.5": -31.6,
+          "10": -30.2,
+          "10.5": -23.6,
+          "11": -17.4,
+          "11.5": -21.4,
+          "12": -8.7,
+          "12.5": -12.0,
+          "13": -17.8,
+          "13.5": -22.4,
+          "14": -25.1,
+          "14.5": -35.7,
+          "15": -22.7,
+          "15.5": -33.6,
+          "16": -29.8,
+          "16.5": -36.7,
+          "17": -27.6,
+          "17.5": -37.8
+        },
+        "reference": "p1track"
+      },
+      {
+        "rpm": 7769,
+        "seconds": [
+          14.46,
+          14.92
+        ],
+        "trackedOrder": 2.5,
+        "db": {
+          "0.5": -26.0,
+          "1": -15.2,
+          "1.5": -4.7,
+          "2": -4.6,
+          "2.5": 0.0,
+          "3": -18.8,
+          "3.5": -21.7,
+          "4": -22.1,
+          "4.5": -20.3,
+          "5": -8.8,
+          "5.5": -7.4,
+          "6": -26.5,
+          "6.5": -21.9,
+          "7": -12.0,
+          "7.5": -10.7,
+          "8": -16.0,
+          "8.5": -26.6,
+          "9": -18.7,
+          "9.5": -27.1,
+          "10": -29.0,
+          "10.5": -12.9,
+          "11": -18.5,
+          "11.5": -4.6,
+          "12": -15.8,
+          "12.5": -14.6,
+          "13": -20.8,
+          "13.5": -24.3,
+          "14": -16.3,
+          "14.5": -20.0,
+          "15": -27.2,
+          "16": -30.0,
+          "16.5": -24.8,
+          "17": -31.2,
+          "17.5": -38.3,
+          "18": -37.9
+        },
+        "reference": "p1track"
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "recorded",
+        "rpm": 1156,
+        "sourceSeconds": [
+          75.35,
+          76.84
+        ]
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2600
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4183
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 6300
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 7769
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 2600
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 5300
+      }
+    ],
+    "measurement": "Crank-order magnitudes estimated from identified single-car passages; higher/lower RPMs outside those observations are modelled. No original reference phase or PCM is used in synthesized bands."
+  },
+  "veyron": {
+    "cylinders": 16,
+    "seed": 164,
+    "scatter": 0.61,
+    "breath": 0.38,
+    "raspLow": 280,
+    "raspHigh": 3200,
+    "pipeDelayMs": 3.25,
+    "creditInfo": {
+      "credit": "怠速按 yd222 的 Vitesse 近录测量，负载音色参考 Jason Cammisa 拍摄的 1,200 马力 Vitesse。用低频脉冲、密集点火与四涡轮进气表现负载变化。 四只涡轮并行建立气流，W16 收油后的进气声随余压逐渐衰减。",
+      "referenceUrl": "https://www.youtube.com/watch?v=caDV9jfjiRU&t=788s",
+      "technicalSource": "https://newsroom.bugatti.com/en/press-releases/european-press-drives-of-the-bugatti-veyron-16-4-grand-sport-vitesse",
+      "rpmNote": "W16 峰值功率 6,400 rpm，游戏上限 6,600 rpm",
+      "idleReference": "https://www.youtube.com/watch?v=n9ja7aweCpU",
+      "extraLinks": [
+        {
+          "title": "近距离怠速参考",
+          "url": "https://www.youtube.com/watch?v=n9ja7aweCpU"
+        },
+        {
+          "title": "Vitesse 原厂技术回顾",
+          "url": "https://newsroom.bugatti.com/en/press-releases/ten-years-of-the-bugatti-veyron-164-grand-sport-vitesse-the-worlds-fastest-roadster"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 847,
+        "seconds": [
+          10.35,
+          11.06
+        ],
+        "trackedOrder": 8,
+        "db": {
+          "2": -38.7,
+          "3": -37.8,
+          "3.5": -28.3,
+          "4": -22.7,
+          "4.5": -18.4,
+          "5": -12.4,
+          "5.5": -12.4,
+          "6": -17.5,
+          "6.5": -21.6,
+          "7": -14.4,
+          "7.5": -7.4,
+          "8": 0.0,
+          "8.5": -1.4,
+          "9": -14.2,
+          "9.5": -17.5,
+          "10": -15.7,
+          "10.5": -13.8,
+          "11": -15.2,
+          "11.5": -18.9,
+          "12": -12.6,
+          "12.5": -11.4,
+          "13": -15.1,
+          "13.5": -21.1,
+          "14": -25.0,
+          "14.5": -19.8,
+          "15": -17.3,
+          "15.5": -15.6,
+          "16": -14.1,
+          "16.5": -18.7,
+          "17": -21.3,
+          "17.5": -23.9,
+          "18": -27.4,
+          "20": -26.5,
+          "22": -27.9,
+          "24": -25.8,
+          "26": -26.2,
+          "28": -35.3,
+          "32": -29.8
+        },
+        "reference": "vitesse",
+        "condition": "idle"
+      },
+      {
+        "rpm": 4271,
+        "seconds": [
+          789.88,
+          790.18
+        ],
+        "trackedOrder": 2.5,
+        "db": {
+          "0.5": -15.7,
+          "1": -13.0,
+          "1.5": -18.8,
+          "2": -22.0,
+          "2.5": 0.0,
+          "3": -15.6,
+          "3.5": -25.3,
+          "4": -24.7,
+          "4.5": -27.7,
+          "5": -24.9,
+          "5.5": -29.2,
+          "6": -34.1,
+          "6.5": -30.9,
+          "7": -30.8,
+          "7.5": -30.6,
+          "8": -32.5,
+          "8.5": -31.4,
+          "9": -36.3,
+          "9.5": -35.9,
+          "10": -30.2,
+          "10.5": -33.2,
+          "11": -36.3,
+          "11.5": -31.4,
+          "12": -26.1,
+          "12.5": -26.9,
+          "13": -26.7,
+          "13.5": -26.9,
+          "14": -29.6,
+          "14.5": -30.0,
+          "15": -27.2,
+          "15.5": -30.9,
+          "16": -38.6,
+          "16.5": -28.7,
+          "17": -36.4,
+          "17.5": -33.0,
+          "18": -29.1,
+          "20": -27.0,
+          "22": -26.0,
+          "26": -36.5,
+          "28": -38.0
+        },
+        "reference": "vitesse-pull"
+      },
+      {
+        "rpm": 4959,
+        "seconds": [
+          791.48,
+          791.78
+        ],
+        "trackedOrder": 2.5,
+        "db": {
+          "0.5": -16.5,
+          "1": -16.9,
+          "1.5": -19.0,
+          "2": -8.4,
+          "2.5": 0.0,
+          "3": -16.6,
+          "3.5": -19.3,
+          "4": -14.0,
+          "4.5": -20.0,
+          "5": -31.8,
+          "5.5": -29.6,
+          "6": -32.6,
+          "6.5": -24.2,
+          "7": -31.9,
+          "7.5": -33.0,
+          "8": -34.9,
+          "8.5": -38.7,
+          "9": -33.2,
+          "9.5": -33.2,
+          "10": -32.5,
+          "10.5": -31.2,
+          "11": -32.8,
+          "11.5": -36.3,
+          "12": -34.0,
+          "12.5": -37.9,
+          "13.5": -35.4,
+          "14.5": -36.7,
+          "15.5": -37.8,
+          "16": -36.0,
+          "16.5": -34.3,
+          "17.5": -37.5,
+          "18": -38.5,
+          "26": -38.5,
+          "28": -38.3
+        },
+        "reference": "vitesse-pull"
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 847
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2200
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 3400
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 4850
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 6050
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 2300
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 4750
+      }
+    ],
+    "measurement": "Crank-order magnitudes estimated from identified single-car passages; higher/lower RPMs outside those observations are modelled. No original reference phase or PCM is used in synthesized bands."
+  },
+  "zonda": {
+    "cylinders": 12,
+    "seed": 2013,
+    "scatter": 0.68,
+    "breath": 0.29,
+    "raspLow": 370,
+    "raspHigh": 5300,
+    "pipeDelayMs": 2.1,
+    "creditInfo": {
+      "credit": "按 Zonda Revolución 在蒙扎赛道的车外录音和美洲赛道的车内录音，分别校准 6.0 升 AMG 赛车 V12 的排气与座舱共鸣。",
+      "referenceUrl": "https://www.youtube.com/watch?v=OZiNXOdyCnw",
+      "referenceLabel": "Revolución 赛道实录",
+      "technicalSource": "https://www.pagani.com/zonda-revolucion/",
+      "rpmNote": "800 CV @ 8,000 rpm，游戏红线 8,200 rpm",
+      "extraLinks": [
+        {
+          "title": "Monza 赛道车外录音（NM2255）",
+          "url": "https://www.youtube.com/watch?v=JpKApV-OycQ&t=117s"
+        },
+        {
+          "title": "COTA 驾驶员车内原声（Fastrrr）",
+          "url": "https://www.youtube.com/watch?v=Wd-Jt7wdBIQ&t=427s"
+        }
+      ],
+      "calibration": "Loaded order powers are relative to the sixth crank order. NM2255’s Monza recording at 117.35–117.80 s and 136.82–137.66 s supplies the exterior spectra around 5400 and 6800 rpm. Trackside frequencies include Doppler. The 12th order near 6800 rpm is intermediate between Monza and 19Bozzy92’s Goodwood pass at 21.7–22.1 s. The exterior top blends that register with two front-approach recordings at Monza (340.63–341.06 s and 418.20–418.51 s; received firing rate 783–816 Hz). This limits how much the approach direction and Doppler colour the following camera. Fastrrr’s COTA onboard at 353.56–354.48, 359.84–360.24, 427.51–427.80 and 228.95–229.23 s supplies the cabin spectra. The last two pre-shift windows around 7600–7700 rpm are averaged and extended to the game limiter. No third-party PCM is distributed for this car. The three synthesized high-speed anchors use a 1.9% crank-period search to keep adjacent 17th and 19th order leakage out of their spectra."
+    },
+    "spectra": [
+      {
+        "rpm": 1100,
+        "db": {
+          "0.5": -16,
+          "1": -11,
+          "2": -12,
+          "3": -5,
+          "6": 0,
+          "9": -14,
+          "12": -9,
+          "15": -20,
+          "18": -15,
+          "24": -23
+        },
+        "condition": "idle"
+      },
+      {
+        "rpm": 4200,
+        "db": {
+          "0.5": -22,
+          "1": -17,
+          "2": -14,
+          "3": -8,
+          "6": 0,
+          "9": -10,
+          "12": -4,
+          "15": -18,
+          "18": -8,
+          "24": -17
+        },
+        "condition": "load"
+      },
+      {
+        "rpm": 5400,
+        "db": {
+          "0.5": -24,
+          "1": -20,
+          "2": -18,
+          "3": -18,
+          "6": 0,
+          "9": -9,
+          "12": -2,
+          "15": -4,
+          "18": -5,
+          "24": -17
+        },
+        "condition": "load"
+      },
+      {
+        "rpm": 6800,
+        "db": {
+          "0.5": -24,
+          "1": -20,
+          "2": -18,
+          "3": -12,
+          "6": 0,
+          "9": -7,
+          "12": -7,
+          "15": -8,
+          "18": -7,
+          "24": -16
+        },
+        "condition": "load"
+      },
+      {
+        "rpm": 8050,
+        "db": {
+          "0.5": -24,
+          "1": -20,
+          "2": -18,
+          "3": -19,
+          "6": 0,
+          "9": -9,
+          "12": -6.5,
+          "15": -11,
+          "18": -13,
+          "24": -20
+        },
+        "condition": "load"
+      }
+    ],
+    "overrun": {
+      "db": {
+        "0.5": -13,
+        "1": -10,
+        "2": -17,
+        "3": -3,
+        "6": 0,
+        "9": -12,
+        "12": -15,
+        "18": -20
+      }
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 1100
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2400
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 4050
+      },
+      {
+        "name": "upper",
+        "kind": "synthesized",
+        "rpm": 5400,
+        "exteriorOrdersDb": {
+          "1.5": -22.4,
+          "3": -18,
+          "4.5": -37,
+          "6": 0,
+          "9": -9,
+          "10.5": -16.8,
+          "12": -2,
+          "15": -4,
+          "18": -5,
+          "24": -17
+        },
+        "cabinOrdersDb": {
+          "1.5": -2,
+          "3": -2,
+          "4.5": -8,
+          "6": 0,
+          "9": -9,
+          "10.5": -8.7,
+          "12": -10,
+          "15": -13,
+          "18": -19,
+          "24": -20
+        },
+        "periodSearch": 0.019
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 6800,
+        "exteriorOrdersDb": {
+          "1.5": -26.1,
+          "3": -12,
+          "4.5": -27.6,
+          "6": 0,
+          "9": -7,
+          "10.5": -24.8,
+          "12": -7,
+          "15": -8,
+          "18": -7,
+          "24": -16
+        },
+        "cabinOrdersDb": {
+          "1.5": 6,
+          "3": -8,
+          "4.5": 2,
+          "6": 0,
+          "9": -3,
+          "10.5": -6,
+          "12": -2,
+          "15": -10,
+          "18": -5,
+          "24": -10
+        },
+        "periodSearch": 0.019
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 8050,
+        "exteriorOrdersDb": {
+          "1.5": -26.1,
+          "3": -19,
+          "4.5": -27.6,
+          "6": 0,
+          "9": -9,
+          "10.5": -24.8,
+          "12": -6.5,
+          "15": -11,
+          "18": -13,
+          "24": -20
+        },
+        "cabinOrdersDb": {
+          "1.5": -3,
+          "3": -3,
+          "4.5": -2,
+          "6": 0,
+          "9": 2,
+          "10.5": 3.5,
+          "12": -2,
+          "15": -1.5,
+          "18": -6,
+          "24": -9.5
+        },
+        "periodSearch": 0.019
+      },
+      {
+        "name": "lift-low",
+        "kind": "synthesized",
+        "rpm": 2650,
+        "role": "coast"
+      },
+      {
+        "name": "lift-high",
+        "kind": "synthesized",
+        "rpm": 6150,
+        "role": "coast"
+      }
+    ]
+  },
+  "zx820rr": {
+    "cylinders": 3,
+    "seed": 820,
+    "scatter": 0.53,
+    "imbalance": 0.33,
+    "breath": 0.24,
+    "raspLow": 720,
+    "raspHigh": 5700,
+    "pipeDelayMs": 1.41,
+    "creditInfo": {
+      "credit": "参考 Igniflux 的原厂排气启动和 Okruháři cz 的斯洛伐克赛道车载频谱，合成公路版三缸怠速与高转排气。游戏按转速和负载模拟排气阀开度。",
+      "referenceUrl": "https://www.youtube.com/watch?v=TFLWKI2Hs4A",
+      "technicalSource": "https://global.zxmoto.com/index.php?c=show&id=65",
+      "rpmNote": "标准版功率峰值 12,000 rpm，游戏上限 14,000 rpm",
+      "idleReference": "https://www.youtube.com/watch?v=9HT0qdPG1PA",
+      "extraLinks": [
+        {
+          "title": "原厂排气启动",
+          "url": "https://www.youtube.com/watch?v=9HT0qdPG1PA&t=31s"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 1765,
+        "condition": "idle",
+        "seconds": [
+          31.0,
+          34.6
+        ],
+        "db": {
+          "1.5": -15.4,
+          "3": -5.5,
+          "4.5": 0.0,
+          "6": -17.3,
+          "7.5": -20.4,
+          "9": -22.5,
+          "10.5": -6.8,
+          "12": -16.6,
+          "13.5": -18.6,
+          "15": -21.2,
+          "16.5": -30.3,
+          "18": -33.2
+        }
+      },
+      {
+        "rpm": 9198,
+        "seconds": [
+          403.91,
+          404.52
+        ],
+        "db": {
+          "1.5": 0.0,
+          "3": -9.3,
+          "4.5": -16.9,
+          "6": -19.1,
+          "7.5": -16.4,
+          "9": -14.3,
+          "10.5": -23.2,
+          "12": -18.1,
+          "13.5": -23.5,
+          "15": -28.2,
+          "16.5": -24.8,
+          "18": -29.1
+        }
+      },
+      {
+        "rpm": 10915,
+        "seconds": [
+          405.85,
+          406.3
+        ],
+        "db": {
+          "1.5": 0.0,
+          "3": -23.0,
+          "4.5": -19.3,
+          "6": -27.8,
+          "7.5": -21.3,
+          "9": -33.8,
+          "10.5": -25.6,
+          "12": -31.6,
+          "13.5": -35.1,
+          "15": -38.9,
+          "16.5": -43.1,
+          "18": -43.6
+        }
+      },
+      {
+        "rpm": 13168,
+        "seconds": [
+          254.15,
+          254.59
+        ],
+        "db": {
+          "1.5": 0.0,
+          "3": -10.5,
+          "4.5": -24.7,
+          "6": -15.8,
+          "7.5": -25.8,
+          "9": -23.9,
+          "10.5": -22.9,
+          "12": -27.4,
+          "13.5": -32.4,
+          "15": -29.3,
+          "16.5": -32.4,
+          "18": -37.4
+        }
+      }
+    ],
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 1765
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 4100
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 7400
+      },
+      {
+        "name": "torque",
+        "kind": "synthesized",
+        "rpm": 9198
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 10915
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 13168
+      },
+      {
+        "name": "overrun1",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 4100
+      },
+      {
+        "name": "overrun2",
+        "role": "coast",
+        "kind": "synthesized",
+        "rpm": 9800
+      }
+    ],
+    "measurement": "Crank-order magnitudes estimated from identified single-car passages; higher/lower RPMs outside those observations are modelled. No original reference phase or PCM is used in synthesized bands."
+  },
+  "su7": {
+    "creditInfo": {
+      "credit": "参考 MilesPerHr 对初代 SU7 Max 的车内起步、弹射和收电实录，分别合成双电机、减速机构和座舱低频。",
+      "referenceUrl": "https://www.youtube.com/watch?v=7gZCdkeQnwc&t=886s",
+      "referenceLabel": "实车车内录音",
+      "technicalSource": "https://ir.mi.com/system/files-encrypted/nasdaq_kms/assets/2024/04/25/5-36-08/2023%20Annual%20Report.pdf#page=117",
+      "rpmNote": "初代电驱平台最高 21,000 rpm",
+      "method": "Original procedural electric motor, reduction and regenerative-drive audio; no external programme audio.",
+      "extraLinks": [
+        {
+          "title": "初代 Max 车型资料",
+          "url": "https://ir.mi.com/static-files/d1d6eaa5-b6de-4d57-bbf3-72143db0b107#page=13"
+        }
+      ]
+    }
+  },
+  "visiongt": {
+    "creditInfo": {
+      "credit": "参考官方《Gran Turismo》概念演示设计电驱和空气声。电机阶次、音色和转速上限均为本游戏设计。",
+      "referenceUrl": "https://www.youtube.com/watch?v=RWuKgN5fm1c&t=20s",
+      "referenceLabel": "官方概念演示",
+      "technicalSource": "https://www.xiaomiauto.com/global/xiaomivgt",
+      "rpmNote": "概念车设定 27,200 rpm",
+      "method": "Original procedural electric motor, reduction and regenerative-drive audio; no external programme audio."
+    }
+  },
+  "yadea": {
+    "creditInfo": {
+      "credit": "按欧洲 45 km/h 版 G5 的轮胎尺寸与无刷轮毂电机调音，参考实车骑行的起步低鸣和随速增加的风声。",
+      "referenceUrl": "https://www.youtube.com/watch?v=s0S495lB10U",
+      "referenceLabel": "实车骑行参考",
+      "technicalSource": "https://yadea-benelux.com/wp-content/uploads/2022/02/G5G5S-user-manual.pdf#page=16",
+      "rpmNote": "轮毂电机额定 530 ± 10 rpm",
+      "method": "Original procedural electric motor, reduction and regenerative-drive audio; no external programme audio."
+    }
+  },
+  "ninebot": {
+    "creditInfo": {
+      "credit": "按 C80 的永磁轮毂电机和 EABS 制动调音，参考实骑录音中随车速上移的窄带电鸣，回收时有独立音色。",
+      "referenceUrl": "https://www.youtube.com/watch?v=OzGWkXGElVM",
+      "referenceLabel": "实车骑行参考",
+      "technicalSource": "https://store.segway.com/media/wysiwyg/warranty/C80-user-manual-final-version.pdf#page=12",
+      "rpmNote": "轮毂电机额定 350 rpm，极速轮速估算约 450 rpm",
+      "method": "Original procedural electric motor, reduction and regenerative-drive audio; no external programme audio."
+    }
+  },
+  "laferrari": {
+    "creditInfo": {
+      "referenceUrl": "https://www.youtube.com/watch?v=03chjoxgb1Y",
+      "recordingUrl": "https://www.youtube.com/watch?v=miX50gTQndk",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Ferrari_LaFerrari_-_engine_and_exhaust_sound_(YouTube_miX50gTQndk).opus",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "technicalSource": "https://www.prnewswire.com/news-releases/the-laferrari-unveiled-at-geneva-195229671.html",
+      "sourceUrls": {
+        "laf": "https://www.youtube.com/watch?v=miX50gTQndk",
+        "sol": "https://www.youtube.com/watch?v=uAIWC9vskVs",
+        "sollap": "https://www.youtube.com/watch?v=03chjoxgb1Y"
+      },
+      "originalTakes": {
+        "laf": "Ferrari LaFerrari Exhaust Sound (2016) — Erwin Lindsen, exterior at Château Neercanne, Maastricht.",
+        "sol": "INCREDIBLE LaFerrari: Loud Revs & Acceleration (2014) — SOL / Supercars of London (Paul Wallace), outside the UK LaFerrari.",
+        "sollap": "I DRIVE A LAFERRARI!!! (2015) — SOL / Supercars of London (Paul Wallace), original in-car recording.",
+        "solride": "MY FIRST RIDE IN A LAFERRARI!"
+      },
+      "attribution": "Excerpts from Ferrari LaFerrari Exhaust Sound by Erwin Lindsen, INCREDIBLE LaFerrari: Loud Revs & Acceleration and I DRIVE A LAFERRARI!!! by SOL / Supercars of London (Paul Wallace). All three original upload pages specify the YouTube Creative Commons Attribution license; original uploads in 2014–2016 were made available under CC BY 3.0. Adapted to mono, filtered to isolate engine orders from surroundings, pitch-stabilised and crossfaded for this game. Full-load band: MY FIRST RIDE IN A LAFERRARI! by SOL - Supercars of London (Paul Wallace), CC BY 3.0; order-stabilised, mixed to mono and crossfaded.",
+      "calibration": "RPM acoustically estimated; not ECU telemetry. The LaFerrari in-car second-gear sweep (sollap 105.8–108.1 s) shows approximately 4600–6800 rpm on the visible tachometer and a 229–346 Hz third engine order, supporting 20 RPM per Hz of single-bank firing frequency. An independent warm-idle tachometer shot in Saabkyle04, https://www.youtube.com/watch?v=eFzV4hrVfuk&t=1544s, indicates about 700–750 rpm and the full V12 firing rate is about 72 Hz. Private reference only; separate recordings credited above furnish all game audio. Highest stationary recorded short rev peaks around 7400 rpm. Playback pitch for the remaining range is extrapolated, not a measured 9250-rpm prolonged take. Exterior relative levels of crank orders 3, 6, 9, 12, 18 and 24 are estimated from SOL’s exterior drive-away (119.67–119.94 s, median 4875 rpm) and two segments of a rear throttle sweep (54.320–54.404 s, 6291 rpm; 54.408–54.561 s, 7246 rpm). Background-subtracted order powers are trimmed across windows and normalized to order 6. The upper exterior range extrapolates the last measured timbre, without implying a sustained full-load take. Other partials and the cabin perspective retain the original bank. The pitch-stabilized 2640 and 4110 rpm exterior takes use a 2.5% period search so neighboring single-bank firings cannot be mistaken for a complete four-stroke cycle. For a loaded launch, the exterior low, 3200 and mid RPM timbres use SOL drive-away measurements at 117.12–117.52 and 118.04–118.385 s, 118.35–118.494 s and 119.15–119.474 s respectively. The side-on exhaust null was excluded from calibration. The corresponding interior order ratios reference the onboard standing start from Motorsport Magazine at 23.99–24.09, 25.10–25.65 and 25.924–26.068 s. Its engaged-clutch window measures about 3100 rpm. These are estimates from microphone recordings. The cockpit reference supplies relative harmonic levels only.",
+      "credit": "LaFerrari 声音取自 Erwin Lindsen 和 Supercars of London 的实车录音。低速大油门使用驶离时的排气实录，车内与车外分别按对应机位的声音校准。超过实录转速后随发动机转速延伸。",
+      "rpmNote": "V12 最高 9,250 rpm，峰值功率 9,000 rpm",
+      "extraLinks": [
+        {
+          "title": "车外加速实录",
+          "url": "https://www.youtube.com/watch?v=uAIWC9vskVs"
+        },
+        {
+          "title": "高负载车内实录",
+          "url": "https://www.youtube.com/watch?v=YNATcKdN7Bk"
+        },
+        {
+          "title": "座舱一挡起步实录 · Motorsport Magazine",
+          "url": "https://www.youtube.com/watch?v=L2eraoIUCms&t=23s"
+        }
+      ]
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "recorded",
+        "rpm": 720,
+        "take": "laf",
+        "sourceSeconds": [
+          51.78698,
+          53.21703
+        ],
+        "trackedOrder": 12,
+        "measuredHz": 145.13,
+        "crossfadeMs": 96,
+        "repairTransients": true
+      },
+      {
+        "name": "lower",
+        "kind": "recorded",
+        "rpm": 1250,
+        "take": "laf",
+        "sourceSeconds": [
+          73.33332,
+          74.31945
+        ],
+        "trackedOrder": 9,
+        "measuredHz": 187.5,
+        "crossfadeMs": 78,
+        "repairTransients": true
+      },
+      {
+        "name": "low",
+        "kind": "recorded",
+        "rpm": 2640,
+        "take": "sol",
+        "sourceSeconds": [
+          117.09175,
+          117.65668
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 269.28,
+        "crossfadeMs": 50,
+        "periodSearch": 0.025,
+        "loadedFloor": true,
+        "exteriorOrdersDb": {
+          "3": 6.1,
+          "6": 0,
+          "9": -12.3,
+          "12": -14.7
+        },
+        "cabinOrdersDb": {
+          "3": 7.0,
+          "6": 0,
+          "9": -9.3,
+          "12": -14.4
+        }
+      },
+      {
+        "name": "clutch-pull",
+        "kind": "recorded",
+        "rpm": 3200,
+        "take": "sol",
+        "sourceSeconds": [
+          118.26843,
+          118.63991
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 153.06,
+        "crossfadeMs": 35,
+        "periodSearch": 0.025,
+        "exteriorOrdersDb": {
+          "3": 12.2,
+          "6": 0,
+          "9": -10.9,
+          "12": -4.3,
+          "15": -12.6
+        },
+        "cabinOrdersDb": {
+          "3": -7.2,
+          "6": 0,
+          "9": -17.9,
+          "12": -13.9
+        }
+      },
+      {
+        "name": "mid",
+        "kind": "recorded",
+        "rpm": 4110,
+        "take": "sol",
+        "sourceSeconds": [
+          119.14567,
+          119.4778
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 410.72,
+        "crossfadeMs": 48,
+        "periodSearch": 0.025,
+        "exteriorOrdersDb": {
+          "3": 8.3,
+          "6": 0,
+          "9": -10.3,
+          "12": -12,
+          "15": -27.4,
+          "18": -23.4
+        },
+        "cabinOrdersDb": {
+          "3": 1,
+          "6": 0,
+          "9": -14.6,
+          "12": -9.5
+        }
+      },
+      {
+        "name": "upper",
+        "kind": "recorded",
+        "rpm": 4720,
+        "take": "sollap",
+        "sourceSeconds": [
+          105.48705,
+          106.53135
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 230.75,
+        "crossfadeMs": 68,
+        "exteriorOrdersDb": {
+          "3": 10.4,
+          "6": 0.0,
+          "9": 2.6,
+          "12": -9.9,
+          "18": -18.0,
+          "24": -22.6
+        }
+      },
+      {
+        "name": "high",
+        "kind": "recorded",
+        "rpm": 6240,
+        "take": "sollap",
+        "sourceSeconds": [
+          107.27963,
+          107.86313
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 312.31,
+        "crossfadeMs": 58,
+        "exteriorOrdersDb": {
+          "3": -1.8,
+          "6": 0.0,
+          "9": 0.2,
+          "12": -10.6,
+          "18": -17.0,
+          "24": -27.9
+        }
+      },
+      {
+        "name": "full-load",
+        "kind": "recorded",
+        "rpm": 7720,
+        "take": "solride",
+        "sourceSeconds": [
+          399.72729,
+          400.90447
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 384.76,
+        "crossfadeMs": 75,
+        "exteriorOrdersDb": {
+          "3": -0.7,
+          "6": 0.0,
+          "9": -6.0,
+          "12": -3.0,
+          "18": -22.1,
+          "24": -24.4
+        }
+      },
+      {
+        "name": "coast",
+        "kind": "recorded",
+        "rpm": 4780,
+        "take": "sollap",
+        "sourceSeconds": [
+          64.99457,
+          66.32375
+        ],
+        "trackedOrder": 3,
+        "measuredHz": 236.45,
+        "crossfadeMs": 70,
+        "role": "coast"
+      }
+    ]
+  },
+  "xpeng-x2": {
+    "creditInfo": {
+      "credit": "旋翼声参考中国新闻社广州起飞实录与美联社迪拜实飞录音。游戏分别按八副桨的转速合成桨叶声，前飞、下降和近地悬停时的气流声随速度和离地高度变化。广州录音用于校准中频音色。",
+      "referenceUrl": "https://www.youtube.com/watch?v=38IsSShjgQA&t=5s",
+      "referenceLabel": "X2 实飞原声 · AP 迪拜现场",
+      "technicalSource": "https://www.xpeng.com/news/0183c70e409582358aaf2c9e2324117a",
+      "rpmNote": "四轴八桨，游戏桨速上限 2,050 rpm",
+      "attribution": "中国新闻社（China News Service），《亚洲最大！看这家公司把汽车送上天》，2024-05-15。参考片段经过背景扣减与滤波，用于测量桨叶通过频率和各次谐波的相对强度。",
+      "license": "CC BY（原视频授权）",
+      "licenseUrl": "https://www.youtube.com/t/creative_commons",
+      "fieldTake": {
+        "file": "xpeng-x2-guangzhou.wav",
+        "revision": "368ed1951dd8",
+        "bladePassHz": 59.6,
+        "sampleRate": 24000,
+        "sourceSeconds": [
+          15.366,
+          16.863
+        ],
+        "passbandHz": [
+          160,
+          1230
+        ]
+      },
+      "recordingUrl": "https://www.youtube.com/watch?v=eihRmlx7M_s&t=15s"
+    }
+  },
+  "chiron": {
+    "cylinders": 16,
+    "seed": 500,
+    "scatter": 0.56,
+    "breath": 0.23,
+    "raspLow": 310,
+    "raspHigh": 2850,
+    "pipeDelayMs": 2.8,
+    "creditInfo": {
+      "credit": "以四冲程 W16 每转八次点火为基础合成，按负载混入低转排气脉冲、增压进气和收油回响。 按原厂分段增压结构，低转由两只涡轮供气，约 3,800 rpm 时另一对逐步接入。",
+      "referenceUrl": "https://www.youtube.com/watch?v=PkkV1vLHUvQ",
+      "referenceLabel": "Chiron 0–400–0 km/h 原厂影片",
+      "technicalSource": "https://bugatti-newsroom.imgix.net/66703700d9bf8f4b7ce9211c/211122_BU_Chiron%20ENG.pdf",
+      "rpmNote": "1,500 PS，W16 峰值功率转速 6,700 rpm",
+      "extraLinks": [
+        {
+          "title": "Chiron 原厂分段增压说明",
+          "url": "https://newsroom.bugatti.com/press-releases/geneva-international-motor-show-2016"
+        }
+      ]
+    },
+    "spectra": [
+      {
+        "rpm": 850,
+        "db": {
+          "0.5": -19,
+          "1": -15,
+          "2": -10,
+          "4": -5,
+          "6": -14,
+          "8": 0,
+          "12": -13,
+          "16": -11,
+          "24": -23
+        },
+        "condition": "idle"
+      },
+      {
+        "rpm": 2850,
+        "db": {
+          "0.5": -26,
+          "1": -18,
+          "2": -11,
+          "4": -4,
+          "6": -12,
+          "8": 0,
+          "12": -10,
+          "16": -12,
+          "24": -21
+        },
+        "condition": "load"
+      },
+      {
+        "rpm": 6800,
+        "db": {
+          "0.5": -24,
+          "1": -15,
+          "2": -8,
+          "4": -2,
+          "6": -12,
+          "8": 0,
+          "12": -12,
+          "16": -15,
+          "24": -26
+        },
+        "condition": "load"
+      }
+    ],
+    "overrun": {
+      "db": {
+        "1": -12,
+        "2": -8,
+        "4": 0,
+        "6": -14,
+        "8": -2,
+        "16": -18
+      }
+    },
+    "bands": [
+      {
+        "name": "idle",
+        "kind": "synthesized",
+        "rpm": 850
+      },
+      {
+        "name": "low",
+        "kind": "synthesized",
+        "rpm": 2000
+      },
+      {
+        "name": "mid",
+        "kind": "synthesized",
+        "rpm": 3650
+      },
+      {
+        "name": "high",
+        "kind": "synthesized",
+        "rpm": 5200
+      },
+      {
+        "name": "top",
+        "kind": "synthesized",
+        "rpm": 6950
+      },
+      {
+        "name": "lift-low",
+        "kind": "synthesized",
+        "rpm": 2350,
+        "role": "coast"
+      },
+      {
+        "name": "lift-high",
+        "kind": "synthesized",
+        "rpm": 5400,
+        "role": "coast"
+      }
+    ]
+  },
+  "iron-man": {
+    "creditInfo": {
+      "credit": "装甲步音把实录的地面脚步、金属护甲拟音和伺服电机动作按左右靴着地时刻分层混合。掌心与战靴的电离推进声由游戏实时合成，随推力和爬升变化。",
+      "referenceUrl": "https://www.audiotechnology.com/features/iron-man",
+      "referenceLabel": "钢铁侠声音设计师访谈",
+      "technicalSource": "https://www.gamerevolution.com/originals/517711-iron-man-vr-interview",
+      "rpmNote": "步行、跑步与掌靴电离推进",
+      "license": "拟音原始采样 CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "extraLinks": [
+        {
+          "title": "电影飞行画面参考 · ILM",
+          "url": "https://www.ilm.com/vfx/iron-man/"
+        },
+        {
+          "title": "Vrymaa · 护甲步伐拟音",
+          "url": "https://freesound.org/people/Vrymaa/sounds/770065/"
+        },
+        {
+          "title": "gpag1 · 近距离伺服电机",
+          "url": "https://freesound.org/people/gpag1/sounds/520514/"
+        },
+        {
+          "title": "装甲脚步的地面录音与署名",
+          "url": "assets/audio/armor-steps.json"
+        }
+      ]
+    }
+  }
+}

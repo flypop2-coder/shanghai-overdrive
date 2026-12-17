@@ -1,0 +1,11 @@
+{
+  "title": "步行背包游戏道具",
+  "license": "CC0 1.0 Universal",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "sources": [
+    {"author":"byzmod3d","pack":"Low Poly Weapon Pack","page":"https://opengameart.org/content/low-poly-weapon-pack","models":{"pistol":"colt_1911.obj","rifle":"ak47.obj","launcher":"rpg7_1.obj"}},
+    {"author":"Quaternius","pack":"Low Poly Animated Guns","page":"https://opengameart.org/content/low-poly-animated-guns","models":{"smg":"FPS Pack/OBJ/P90.obj","sniper":"FPS Pack/OBJ/SniperRifle.obj"}},
+    {"author":"Wiggilytuff (aaronw)","pack":"WW1 MG05/15 Portable LP","page":"https://opengameart.org/content/ww1-mg0515-portable-lp","models":{"machinegun":"German_MG08_15_port_.obj"}}
+  ],
+  "adaptation":"External display meshes only. Converted the authors' static OBJ files to meshopt-compressed glTF, oriented and scaled each for the game avatar, assigned display materials, removed the MG presentation plane and rendered the inventory portraits. AWP is a game-style model. Game sound effects are synthesized."
+}

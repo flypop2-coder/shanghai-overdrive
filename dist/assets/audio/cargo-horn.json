@@ -1,0 +1,20 @@
+{
+  "file": "cargo-horn.mp3",
+  "revision": "0651725d1ba1",
+  "sampleRate": 32000,
+  "channels": 1,
+  "durationSeconds": 5.525,
+  "sources": [
+    {
+      "name": "ship horn very close",
+      "author": "tierrafilm@gmail.com",
+      "vessel": "M/S Lubie",
+      "place": "大西洋，近距离录音",
+      "page": "https://freesound.org/people/tierrafilm%40gmail.com/sounds/420716/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "fleet": "https://polsteam.com/en/polish-steamship-company/our-fleet/"
+    }
+  ],
+  "processing": "保留一次约 4.8 秒的鸣笛及自然收尾，将近场实录等比混为单声道，削弱 36 Hz 以下的风噪，淡化切口，留出混音余量。"
+}

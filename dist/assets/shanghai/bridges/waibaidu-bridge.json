@@ -1,0 +1,131 @@
+{
+  "id": "waibaidu-bridge",
+  "name": "外白渡桥",
+  "file": "waibaidu-bridge.glb",
+  "geoId": "osm/way/815631996",
+  "course": "waibaidu",
+  "roadIds": [
+    27498117
+  ],
+  "axis": [
+    [
+      -959.632385,
+      -2199.38186
+    ],
+    [
+      -990.73527,
+      -2094.35747
+    ]
+  ],
+  "position": [
+    -975.183828,
+    0,
+    -2146.869665
+  ],
+  "bounds": [
+    -1000.996,
+    -2204.011,
+    -949.372,
+    -2089.729
+  ],
+  "carriagewayWidth": 11.2,
+  "trussCentreSpacing": 12.192,
+  "mainSpans": [
+    52.178,
+    52.178
+  ],
+  "panelsPerSpan": 11,
+  "upperChordHeights": [
+    0,
+    6.15,
+    7.72,
+    8.46,
+    8.91,
+    9.144,
+    9.144,
+    8.91,
+    8.46,
+    7.72,
+    6.15,
+    0
+  ],
+  "deckTop": 1.2,
+  "roadSurface": 1.235,
+  "midPier": "Taikonaut 原模型子网格434/436/438/440，归一化、扶正、按现有河面标高配准。",
+  "sourceMeshTriangles": 258,
+  "rootReplacement": {
+    "url": "assets/routes/north-suzhou/site.glb",
+    "root": 4,
+    "oldOffsetY": -0.8
+  },
+  "sources": [
+    {
+      "name": "Taikonaut (中国太空人), The Bund Waibaidu Bridge (外白渡桥), 2007",
+      "url": "https://3dwarehouse.sketchup.com/model/588db9c61f38344590f8475808b5503/The-Bund-Waibaidu-Bridge",
+      "assetSha256": "fb56259df01fc6614379d7b81e1119e900a0964c2b01198028f0916b663d48fd",
+      "terms": "https://3dwarehouse.sketchup.com/tos/",
+      "use": "河中墩原始三维形体。用于含新钢桁架、步道和构件的组合游戏场景。"
+    },
+    {
+      "name": "上海市档案馆，外白渡桥1905设计图、1977大修图、1907通车及2008年移桥照片",
+      "url": "https://www.shda.gov.cn/archives/gdxw/202601/t20260120_76430.html",
+      "use": "两跨桥身，不等高上弦、每孔11节、端斜杆、非全跨X腹杆及层级。"
+    },
+    {
+      "name": "岳贵平、黄慷、张春雷、陈诚，上海市政工程设计研究总院，外白渡桥船移大修保护工程设计（上），2009",
+      "url": "https://doc.xuehai.net/b1ddf795ae8994a953c8c2695.html",
+      "use": "维修设计确定两孔各52.178米、机动车道宽11.2米。"
+    },
+    {
+      "name": "亚太地区世界遗产培训与研究中心，上海外白渡桥保护性重建",
+      "url": "https://www.whitr-ap.org/index.php?classid=1536&newsid=2291&t=show",
+      "use": "修复后的弧形托架、两侧3.6米人行道、木铺板、花岗岩桥名牌。"
+    },
+    {
+      "name": "上海路政，2017年钢桁架损伤修复构件图及节点对照",
+      "url": "https://m.thepaper.cn/newsDetail_forward_1699577",
+      "use": "核对桥跨端部的单斜杆、内侧双斜杆、竖杆和连接方式。"
+    },
+    {
+      "name": "上海发布、上海交警，2020年12月现场正反方向照片",
+      "url": "https://sghexport.shobserver.com/html/toutiao/2020/12/19/317208.html",
+      "use": "银灰漆、桥门拱托、门楣及车道屏的相对位置、花岗石碑和路缘。"
+    },
+    {
+      "name": "上海罗曼科技，外白渡桥景观照明工程实景",
+      "url": "https://www.shluoman.cn/api/cases_des.html?id=12&si=0",
+      "use": "外侧上弦琥珀色，内侧横向钢构暖白，局部灯光的亮度层次。"
+    },
+    {
+      "name": "上海市绿化和市容管理局，苏州河沿岸景观照明总体方案，桥梁章节",
+      "url": "https://lhsr.sh.gov.cn/cmsres/63/636d378a0a1c4fef8055404d6de146b5/175809662d8b869d9659d520bb429e7b.pdf",
+      "use": "普通夜景的桥腹、上弦与步道照明。"
+    },
+    {
+      "name": "《新民晚报》方毓强，徐家基题写的桥名铭牌（采访与近照，2009-04-02）",
+      "url": "https://news.sina.cn/sa/2009-04-02/detail-ikknscsk4645397.d.html",
+      "use": "桥名位于右列，建造年份一九〇七年位于左列，两列间为附柱；本资产用替代字形重排。"
+    },
+    {
+      "name": "上海交通大学建筑文化遗产保护国际研究中心 · 2009修缮横断面",
+      "url": "https://ahc.sjtu.edu.cn/show.aspx?flag=3&info_id=431&info_lb=62",
+      "use": "纵梁、横梁与外挑人行道支托关系。"
+    },
+    {
+      "name": "静安区融媒体中心 · 现场夜景航拍",
+      "url": "https://www.jingan.gov.cn/rmtzx/003008/003008003/20231215/ff13f554-60bd-4443-9e8f-8e3706215995.html",
+      "use": "可变色钢桁架与不变的道路照明；色序时长为游戏近似。"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/815631996",
+      "license": "ODbL 1.0",
+      "use": "项目既有桥板与车道轴线配准。"
+    }
+  ],
+  "limitations": "全桥钢构横向定位沿用既有赛道。非顶部节点高、板厚、灯位、花岗石碑侧面和铆钉间距按档案图与照片估读。未获完整现状竣工BIM或逐件实测。游戏水位和道路标高控制露出水面的墩高。",
+  "sha256": "7761021c9e5b38553a8a0caec4edae5f3f134532346035521230cc5592aeab9c",
+  "triangles": 54634,
+  "draws": 16,
+  "bytes": 1533876
+}

@@ -1,0 +1,451 @@
+{
+  "source": {
+    "orthophoto": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "nichengRoad": "https://www.pudong.gov.cn/zwgk/ghjh-ncz/2026/12/349515.html",
+    "nichengLandmark": "https://www.lingang.gov.cn/html/website/lg/index/government/gonggaogongshi/guihuagongshi/2102651694649212930.html",
+    "bridgeInventory": "https://sh-gov-open-doc.oss-cn-shanghai.aliyuncs.com/1108QZ/6cba212a-f7e7-4f06-bb18-14972d814aa8.pdf#page=27",
+    "xizangBridge": "https://www.meet-in-shanghai.net/cn/news/take-a-look-at-the-30-bridges-on-the-suzhou-creek-247316/"
+  },
+  "method": "Each approach row gives the mapped adjoining ground way, shared OSM abutment node and maximum graded metres measured outwards from that node. Distances stop before the next public road connection. The compiler rechecks both travel directions, footprints, pavement, water and grade-separated crossings.",
+  "bridges": {
+    "360163026": {
+      "place": "泥城镇人民路机耕桥",
+      "crossing": "大芦线及两岸支路",
+      "source": [
+        "orthophoto",
+        "nichengRoad",
+        "nichengLandmark",
+        "bridgeInventory"
+      ],
+      "structureWidthM": 10,
+      "approaches": [
+        [
+          360163034,
+          3647683499,
+          14
+        ]
+      ]
+    },
+    "89348526": {
+      "place": "凌白公路",
+      "crossing": "G1503上海绕城高速及环庆东路",
+      "source": [
+        "orthophoto"
+      ],
+      "approaches": [
+        [
+          1111062048,
+          1036411107,
+          71
+        ]
+      ]
+    },
+    "74784407": {
+      "place": "高东二路",
+      "crossing": "S20外环高速及海徐路",
+      "source": [
+        "orthophoto"
+      ],
+      "approaches": [
+        [
+          47277960,
+          883432160,
+          84
+        ],
+        [
+          1081835746,
+          883432162,
+          84
+        ]
+      ]
+    },
+    "1117538718": {
+      "place": "惠南镇拱亮路",
+      "crossing": "北门路及浦东运河",
+      "source": [
+        "orthophoto"
+      ],
+      "structureWidthM": 28,
+      "approaches": [
+        [
+          1213514683,
+          10220959769,
+          84
+        ]
+      ]
+    },
+    "243658196": {
+      "place": "长清路",
+      "crossing": "西林街及三林塘港",
+      "source": [
+        "orthophoto"
+      ],
+      "structureWidthM": 37.4,
+      "approaches": [
+        [
+          243658199,
+          2510381529,
+          111
+        ],
+        [
+          243658194,
+          2510381507,
+          75
+        ]
+      ]
+    },
+    "727093384": {
+      "place": "乐昌路",
+      "crossing": "上安路及沿河通行道路",
+      "source": [
+        "orthophoto"
+      ],
+      "structureWidthM": 35,
+      "approaches": [
+        [
+          1078536772,
+          6814085206,
+          59
+        ]
+      ]
+    },
+    "1092900684": {
+      "place": "永春南路",
+      "crossing": "沿河通行道路",
+      "source": [
+        "orthophoto"
+      ],
+      "approaches": [
+        [
+          1092900685,
+          10009104822,
+          81
+        ],
+        [
+          1206789184,
+          10009104823,
+          110
+        ]
+      ]
+    },
+    "39959340": {
+      "place": "西藏路桥北行",
+      "crossing": "南苏州路、苏州河及北苏州路",
+      "source": [
+        "orthophoto",
+        "xizangBridge"
+      ],
+      "structureWidthM": 29.5,
+      "widthNote": "整座桥约40米，两幅中心线相距约11.2至12.5米。每幅对称29.5米仅界定下方净空核查包络。",
+      "approachNames": [
+        "西藏中路"
+      ],
+      "approaches": [
+        [
+          39960670,
+          156253209,
+          92
+        ],
+        [
+          1064340569,
+          156253025,
+          85
+        ]
+      ]
+    },
+    "47157276": {
+      "place": "西藏路桥南行",
+      "crossing": "南苏州路、苏州河及北苏州路",
+      "source": [
+        "orthophoto",
+        "xizangBridge"
+      ],
+      "structureWidthM": 29.5,
+      "widthNote": "整座桥约40米，两幅中心线相距约11.2至12.5米。每幅对称29.5米仅界定下方净空核查包络。",
+      "approachNames": [
+        "西藏中路"
+      ],
+      "approaches": [
+        [
+          1064340565,
+          601145291,
+          92
+        ],
+        [
+          50323382,
+          601145308,
+          92
+        ]
+      ]
+    }
+  },
+  "walks": {
+    "1064340569": {
+      "tile": "-3_-2",
+      "corners": [
+        [
+          7038,
+          3074
+        ],
+        [
+          6884,
+          2448
+        ],
+        [
+          6834,
+          2461
+        ],
+        [
+          6994,
+          3085
+        ]
+      ],
+      "place": "西藏路桥北岸、北向车行道东侧约32米的路缘铺面"
+    }
+  },
+  "crossSectionSource": {
+    "orthophoto": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "secondOrtho": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "gongliangProject": "https://www.shbtpm.com/info/detail/48886",
+    "gongliangOpening": "https://p1.itc.cn/q_70/images03/20220120/c24e637a36c34d7496c88b18e01ff585.jpeg",
+    "changqingLocation": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1108QZ/253d7933-a6eb-449e-a9e7-548adf3cd06f.pdf#page=34",
+    "method": "Three normal transects in each of two georeferenced imagery sets. Bed and margin values approximate the vehicle pavement and painted edges, in metres along the signed normal of the original OSM axis. Sidewalks and separated cycleways lie outside the bed. Structural clearance uses a conservative centred envelope including the full deck, rail edges and the horizontal registration uncertainty. Each adjoining road tapers from the abutment back to its own existing section before the next motor junction."
+  },
+  "crossSections": {
+    "39959340": {
+      "bed":[-9.35,1.55],"margins":[0.25,0.3],"lanes":[3,0],"widthErrorM":1.0,
+      "deckRows":[[0,-7.75,3.45],[28,-8.55,2.35],[67,-9.35,1.55],[98,-8,3.0],[132.8,-5.45,5.85]],
+      "approaches":[[39960670,1,1,124,85],[1064340569,0,1,105,65]],
+      "approachRows":{"39960670":[[0,-7.75,3.45],[30,-6.1,4.9],[65,-5.8,5.2],[85,-5.65,5.45]],"1064340569":[[0,-5.45,5.85],[18,-6.7,4.6],[43,-8.0,3.2],[65,-8.1,3.1]]},
+      "note":"北行。上海2026正射与Esri图上跨河圆弧全段三条车道，单幅约11米。北岸桥头仍为三车道，下桥约65至105米向曲阜路口渐宽；新增车道不在桥台。引道站距从桥头量起。北堍登记步道单独渲染。"
+    },
+    "47157276": {
+      "bed":[-2.95,7.95],"margins":[0.25,0.3],"lanes":[3,0],"widthErrorM":1.0,
+      "deckRows":[[0,-6.4,4.9],[34,-4.1,6.9],[66,-2.95,7.95],[106,-2.65,8.25],[134.2,-3.15,8.05]],
+      "approaches":[[50323382,1,1,156,98],[1064340565,0,1,164,106]],
+      "approachRows":{"50323382":[[0,-6.4,4.9],[35,-5.9,5.4],[65,-5.1,6.1],[98,-5.0,6.2]],"1064340565":[[0,-3.15,8.05],[30,-2.75,8.45],[66,-3.65,7.65],[106,-4.6,6.6]]},
+      "note":"南行。两期影像桥面及紧邻南北引道均可辨连续三车道、约11至12米。东侧为对向车行道，西侧为既有人行道。树冠与高层投影遮挡处按相邻可见路缘收敛。"
+    },
+    "243658196": {
+      "bed": [
+        -8.8,
+        7.2
+      ],
+      "margins": [
+        0.65,
+        0.65
+      ],
+      "lanes": [
+        2,
+        2
+      ],
+      "samplesM": [
+        15.6,
+        26.1,
+        36.5
+      ],
+      "widthErrorM": 0.8,
+      "walk": [
+        4.0,
+        4.0
+      ],
+      "cycle": [
+        4.5,
+        4.5
+      ],
+      "approaches": [
+        [
+          243658194,
+          1,
+          1,
+          48
+        ],
+        [
+          243658199,
+          0,
+          1,
+          52
+        ]
+      ],
+      "note": "三林路以南三林塘港桥，约16米为两侧实体机非分隔设施之间的机动车道，分隔外的非机道和步道另外计宽。"
+    },
+    "1117538718": {
+      "bed": [
+        -7.5,
+        6.5
+      ],
+      "margins": [
+        3.3,
+        3.3
+      ],
+      "lanes": [
+        1,
+        1
+      ],
+      "samplesM": [
+        79.2,
+        109.9,
+        140.7
+      ],
+      "widthErrorM": 0.8,
+      "walk": [
+        2.5,
+        2.5
+      ],
+      "cycle": [
+        0,
+        0
+      ],
+      "approaches": [
+        [
+          1213514683,
+          1,
+          1,
+          45
+        ],
+        [
+          1117538719,
+          0,
+          1,
+          45
+        ]
+      ],
+      "note": "竣工开放现场照片可见中央单黄线，两侧机非白色实线。14米连续车行铺装包含两侧边带；设计招标的24米是道路红线。每个影像的中心登记误差约1至2米。"
+    },
+    "727093384": {
+      "bed": [
+        -12.7,
+        3.5
+      ],
+      "margins": [
+        3.6,
+        3.6
+      ],
+      "lanes": [
+        1,
+        1
+      ],
+      "samplesM": [
+        47.4,
+        78.9,
+        110.5
+      ],
+      "widthErrorM": 1.0,
+      "walk": [
+        2.8,
+        2.8
+      ],
+      "cycle": [
+        0,
+        0
+      ],
+      "approaches": [
+        [
+          1078536772,
+          0,
+          -1,
+          56
+        ],
+        [
+          1072041516,
+          0,
+          1,
+          62
+        ]
+      ],
+      "note": "两幅独立影像的路缘均偏向同一侧，铺面约16米。中心线与原OSM数据相差约4至5米。中心车道磨损，按每方向一条连续机动车空间建模。"
+    },
+    "1229490503": {
+      "bed": [
+        -14,
+        14
+      ],
+      "margins": [
+        2.8,
+        2.8
+      ],
+      "lanes": [
+        3,
+        3
+      ],
+      "samplesM": [
+        4.95,
+        9.95,
+        14.95,
+        19.95,
+        25.95
+      ],
+      "widthErrorM": 0.7,
+      "walk": [
+        3,
+        3
+      ],
+      "cycle": [
+        0,
+        0
+      ],
+      "approaches": [
+        [
+          1338068672,
+          1,
+          1,
+          12
+        ],
+        [
+          1229490502,
+          0,
+          1,
+          9.89,
+          4.94
+        ]
+      ],
+      "note": "江山路正嘉路东侧。两期正射均可见中央黄线及每半幅两根白色虚线；28米内计入两侧约2.8米边带。桥外浅色铺面到护栏各约3米。东引道只延至场站门卫前。",
+      "approachCrossings": {
+        "1338068672": {
+          "station": 19.6,
+          "depth": 5,
+          "skew": 0.055,
+          "reach": 13.65,
+          "pitch": 1.0,
+          "longitudinalFrom": 23.8
+        }
+      }
+    }
+  },
+  "flatApproachAxes": {
+    "1117538719": [
+      122271,
+      93220,
+      666,
+      -10
+    ],
+    "1072041516": [
+      85038,
+      -12103,
+      47,
+      155,
+      119,
+      390,
+      147,
+      441
+    ],
+    "1338068672": [
+      128303,
+      195458,
+      121,
+      33
+    ],
+    "1229490503": [
+      128424,
+      195491,
+      164,
+      44
+    ],
+    "1229490502": [
+      128588,
+      195535,
+      172,
+      42
+    ]
+  }
+}

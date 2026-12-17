@@ -1,0 +1,385 @@
+{
+  "file": "armor-steps.flac",
+  "sampleRate": 32000,
+  "clips": [
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 0,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 11904,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 23808,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 35712,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 47616,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 59520,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 71424,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 83328,
+      "frames": 11520
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 95232,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 105376,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 115520,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 125664,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 135808,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 145952,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 156096,
+      "frames": 9760
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 166240,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 176384,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 188288,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 200192,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 212096,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 224000,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 235904,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 247808,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 259712,
+      "frames": 11520
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 271616,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 281760,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 291904,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 302048,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 312192,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 322336,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 332480,
+      "frames": 9760
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 342624,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 352768,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 364672,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 376576,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 388480,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 400384,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 412288,
+      "frames": 11520
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 424192,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 434336,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 444480,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 454624,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 464768,
+      "frames": 9760
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 474912,
+      "frames": 9760
+    }
+  ],
+  "revision": "07fb00ead844",
+  "sources": [
+    {
+      "title": "Footstep Armor - Knight",
+      "author": "Vrymaa",
+      "url": "https://freesound.org/people/Vrymaa/sounds/770065/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "title": "Small servo (arduino)",
+      "author": "gpag1",
+      "url": "https://freesound.org/people/gpag1/sounds/520514/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "title": "Footsteps",
+      "author": "artemditkovsky",
+      "url": "https://freesound.org/people/artemditkovsky/sounds/856942/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "title": "running on the street",
+      "author": "launemax",
+      "url": "https://freesound.org/people/launemax/sounds/249923/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "title": "paving_11a_sneakers_walk.wav",
+      "author": "sturmankin",
+      "url": "https://freesound.org/people/sturmankin/sounds/273077/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "title": "paving_11c_sneakers_run.wav",
+      "author": "sturmankin",
+      "url": "https://freesound.org/people/sturmankin/sounds/273115/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "title": "walk grass.wav",
+      "author": "taure",
+      "url": "https://freesound.org/people/taure/sounds/575320/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "title": "run grass.wav",
+      "author": "taure",
+      "url": "https://freesound.org/people/taure/sounds/575317/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

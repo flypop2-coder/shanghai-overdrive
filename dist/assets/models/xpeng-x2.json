@@ -1,0 +1,136 @@
+{
+  "id": "xpeng-x2",
+  "vehicle": "小鹏汇天 旅航者 X2",
+  "variant": "双座电动垂直起降飞行器",
+  "title": "XPENG AEROHT Voyager X2",
+  "author": "沪上狂飙",
+  "creator": "Shanghai Overdrive",
+  "modelOrigin": "original",
+  "source": "https://www.xiaopeng.com/news/company_news/4775.html",
+  "license": "本游戏原创建模",
+  "attribution": "机体与旋翼为沪上狂飙依据小鹏汇天实机照片独立制作的游戏模型。参考图未嵌入模型。",
+  "additionalSources": [
+    {
+      "author": "广州市政府 · 附录表 A 旅航者 X2 整机展开尺寸与载员",
+      "source": "https://kgw.gz.gov.cn/attachment/7/7792/7792477/10195110.pdf#page=53"
+    },
+    {
+      "author": "小鹏汽车 · 2021 年早期型号尺寸及桨径",
+      "source": "https://www.xpeng.com/news/017f633e11eb7f4f58e62c9e206e0149"
+    },
+    {
+      "author": "小鹏汇天 · 迪拜测试机正前与座舱近照",
+      "source": "https://www.xiaopeng.com/news/company_news/4484.html"
+    },
+    {
+      "author": "小鹏汇天 · 迪拜首飞实机照片",
+      "source": "https://www.xiaopeng.com/news/company_news/4499.html"
+    },
+    {
+      "author": "广州车展 · X2 闭门侧面与滑橇结构",
+      "source": "https://commons.wikimedia.org/wiki/File:XPeng_X2_at_Auto_Guangzhou_2023_20231126-B.jpg"
+    },
+    {
+      "author": "重庆智博会 · 双仪表及中央控制屏",
+      "source": "https://commons.wikimedia.org/wiki/File:XPeng_X2_at_Smart_China_Expo_2023-D.png"
+    }
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 5.172,
+    "width": 5.124,
+    "height": 1.362
+  },
+  "paintMaterials": [
+    "X2_Pearl_Silver"
+  ],
+  "headlightMaterials": [
+    "X2_Front_Position_Lights"
+  ],
+  "taillightMaterials": [
+    "X2_Aft_Position_Lights"
+  ],
+  "windowMaterials": [
+    "X2_Smoked_Canopy"
+  ],
+  "bladeMaterials": [
+    "X2_Propeller_Carbon"
+  ],
+  "wheelNodes": [],
+  "steeringNodes": [],
+  "rotorNodes": [
+    "Rotor_FL_Upper",
+    "Rotor_FL_Lower",
+    "Rotor_FR_Upper",
+    "Rotor_FR_Lower",
+    "Rotor_RL_Upper",
+    "Rotor_RL_Lower",
+    "Rotor_RR_Upper",
+    "Rotor_RR_Lower"
+  ],
+  "rotorDiameterMeters": 1.83,
+  "cabinSeats": [
+    {
+      "hip": [
+        -0.336,
+        0.5141,
+        0.275
+      ],
+      "eye": [
+        -0.336,
+        1.1441,
+        0.365
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "cushion": [
+        -0.336,
+        0.4526,
+        0.275
+      ],
+      "innerRoofY": 1.2807,
+      "floorY": 0.321,
+      "kneeRoomFrontZ": -0.6716
+    },
+    {
+      "hip": [
+        0.336,
+        0.5141,
+        0.275
+      ],
+      "eye": [
+        0.336,
+        1.1441,
+        0.365
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "cushion": [
+        0.336,
+        0.4526,
+        0.275
+      ],
+      "innerRoofY": 1.2806,
+      "floorY": 0.321,
+      "kneeRoomFrontZ": -0.6716
+    }
+  ],
+  "driverEye": [
+    -0.336,
+    1.1441,
+    0.365
+  ],
+  "dimensionNote": "展开版外廓按广州规范附表 A 标定。2021 年发布的早期型号为 4.97 × 4.78 × 1.36 米；本模型采用附表的 5.172 × 5.124 × 1.362 米。",
+  "triangles": 53750,
+  "materials": 14,
+  "embeddedTextures": 0,
+  "bytes": 1107532
+}

@@ -1,0 +1,151 @@
+{
+  "route": "yuyuan-changle-huashan",
+  "name": "愚园路·长乐路·华山路",
+  "coordinateSystem": "WGS84 → 本地米制坐标（东、向南）；GLB Y 向上；glTF 根位置需平移 track.siteOrigin。",
+  "geometry": {
+    "attribution": "© OpenStreetMap contributors",
+    "surveyDate": "2026-11-29",
+    "license": "Open Database License 1.0",
+    "copyright": "https://www.openstreetmap.org/copyright",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "roadWayIds": [
+      986834722,
+      1322939166,
+      1322939162,
+      70662723,
+      40246921,
+      10683639,
+      448934516,
+      1074722383,
+      1064349213,
+      1074722382,
+      1074722381,
+      441792045,
+      482569921,
+      1068486065,
+      13866212,
+      1068144843,
+      1118804251,
+      1068144849,
+      1068144844,
+      1068144848,
+      1068144847
+    ],
+    "buildingWayIds": [
+      206349164,
+      442103696,
+      488962064,
+      1199510399,
+      1246090668,
+      1246090669,
+      1246090670,
+      1246090671,
+      1246090672,
+      1246090673,
+      1246090674,
+      1246090675,
+      1246090676,
+      1246090677,
+      1246090678,
+      1246090679,
+      1246090680,
+      1246090681,
+      1246090682,
+      1246090683,
+      1246090684,
+      1246090685,
+      1246090686,
+      1246090687,
+      1246090688,
+      1246090689,
+      1264845153
+    ],
+    "buildingSourcePattern": "https://www.openstreetmap.org/way/{id}"
+  },
+  "landmarkTreatment": "地标模型依照 WGS84 实际建筑轮廓与街道朝向重建。比例、墙身结构、屋顶、立面光照及重复门窗为适应移动端有简化。实拍纹理仅用于下列建模所列范围。百乐门弧形转角、两翼、竖向 PARAMOUNT 灯箱及分层灯塔依 2017 年修缮后的街景重新建模。王伯群住宅位于弄内，三组山墙与烟囱采用照片参照。华山路校区重建红楼、实验剧院及 630 号门楼。华懋公寓依实际楼座与公开的 57 米高度生成。静安寺与相邻路线共用同一实址、22 处建筑；屋面、装饰和未公开测绘的细部为游戏简化。",
+  "photoTextures": [
+    {
+      "title": "Wang Boqun's Mansion Shanghai.JPG",
+      "author": "Livelikerw",
+      "url": "https://commons.wikimedia.org/wiki/File:Wang_Boqun%27s_Mansion_Shanghai.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "校正并裁切王伯群住宅的红砖、浅色窗框与窗列，贴于主楼。",
+      "glbMaterials": [
+        "wang-bay"
+      ]
+    },
+    {
+      "title": "Gate of Shanghai Theatre Academy-Huashan Campus, 20220723.jpg",
+      "author": "Shwangtianyuan",
+      "url": "https://commons.wikimedia.org/wiki/File:Gate_of_Shanghai_Theatre_Academy-Huashan_Campus,_20220723.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "截取华山路630号校门塔的竖排实拍题字，校正并贴入白色门楼立面。",
+      "glbMaterials": [
+        "academy-sign"
+      ]
+    },
+    {
+      "title": "2014.11.17.120741 Jing'an Temple Shanghai.jpg",
+      "author": "Hermann Luyken",
+      "url": "https://commons.wikimedia.org/wiki/File:2014.11.17.120741_Jing%27an_Temple_Shanghai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "截取静安寺下层坡顶的暗色铜瓦，顺着屋脊方向投影在下檐。",
+      "glbMaterials": [
+        "copper-tiles"
+      ]
+    },
+    {
+      "title": "2014.11.17.120930 Jing'an Temple Shanghai.jpg",
+      "author": "Hermann Luyken",
+      "url": "https://commons.wikimedia.org/wiki/File:2014.11.17.120930_Jing%27an_Temple_Shanghai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "矫正静安寺钟鼓楼实拍的木栏、窗格与挑廊，重复于各殿上层木构。",
+      "glbMaterials": [
+        "wood-screen"
+      ]
+    }
+  ],
+  "architecturalReferences": [
+    {
+      "title": "OpenStreetMap contributors · WGS84 道路中心线、行驶方向与建筑轮廓（ODbL 1.0）",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "title": "上海市文化和旅游局 · 愚园路历史建筑",
+      "url": "https://whlyj.sh.gov.cn/wljzt/kdxysh/content/de9cba6c-2069-4720-846e-e1724dd9ee32.html"
+    },
+    {
+      "title": "上海市长宁区 · 愚园路",
+      "url": "https://www.shcn.gov.cn/col7698/20240102/1251390.html"
+    },
+    {
+      "title": "静安区政府 · 百乐门修复后的外立面及夜景",
+      "url": "https://www.jingan.gov.cn/jagl/006008/20180719/a0205bf2-95ca-4458-9d06-add01bd101b9.html"
+    },
+    {
+      "title": "长宁区规划和自然资源局 · 王伯群住宅",
+      "url": "https://www.shcn.gov.cn/col7698/20240923/1268490.html"
+    },
+    {
+      "title": "上海戏剧学院 · 华山路校区地图（第40页）",
+      "url": "https://iti-apb.sta.edu.cn/_upload/article/files/74/bb/ab066fcb4c50b2700315592971c9/5db7eec8-23a9-4949-b409-dfb85cb8f632.pdf"
+    },
+    {
+      "title": "上海戏剧学院 · 1956年落成的红楼",
+      "url": "https://www.sta.edu.cn/1e/08/c1753a73224/page.htm"
+    },
+    {
+      "title": "上海市国资委 · 华懋公寓高度与立面",
+      "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20231124/b15d2cc62acf40e1856f52a7277b28bf.html"
+    },
+    {
+      "title": "上海文旅 · 静安寺",
+      "url": "https://www.meet-in-shanghai.net/en/jingan-district/jing%E2%80%99an-temple-129056/"
+    }
+  ],
+  "textureAttribution": "纹理署名对应内嵌在 glTF 的 JPEG 贴图。对实拍照片的裁切、透视校正、重复贴图等有标注；所有 CC BY-SA 纹理改编继续使用原署名与相同许可证。"
+}

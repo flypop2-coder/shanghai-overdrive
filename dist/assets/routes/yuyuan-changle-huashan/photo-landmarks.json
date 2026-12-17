@@ -1,0 +1,49 @@
+{
+  "photos": [
+    {
+      "file": "lyceumfull-1.jpg",
+      "title": "Lyceum Theatre, Shanghai (20191114165625).jpg",
+      "author": "N509FZ",
+      "link": "https://commons.wikimedia.org/wiki/File:Lyceum_Theatre,_Shanghai_(20191114165625).jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Lyceum_Theatre%2C_Shanghai_%2820191114165625%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "captured": "2019:11:14 16:56:25",
+      "sha256": "598c0768cc6f0fe65744b8a1378d2e110d8e16816d4054949c83be18a361d225"
+    }
+  ],
+  "osmWay": 449067893,
+  "mappedFootprint": "https://www.openstreetmap.org/way/449067893",
+  "mapData": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+  "title": "兰心大戏院 · 长乐路与茂名南路转角",
+  "address": "茂名南路57号",
+  "credit": "Photograph: N509FZ, CC BY-SA 4.0. Adapted photographic elevation and new geometry: CC BY-SA 4.0. Registered against the building mesh by Rob Li (LiBinZyu), CC BY 4.0, and OpenStreetMap contributors, ODbL 1.0.",
+  "replaces": [],
+  "sighting": {
+    "stationMetres": 5958,
+    "distanceToCourseMetres": 22.7,
+    "target": [
+      -3822.0,
+      8.5,
+      358.6
+    ]
+  },
+  "references": [
+    "https://mzj.sh.gov.cn/lnb-xw/20221010/d4cace6b9eae47f9a3dd6027eab0792f.html",
+    "https://www.sheitc.sh.gov.cn/gydt/20200730/0667f938f9384ccfa1c8ef3e858bf959.html",
+    "https://sketchfab.com/3d-models/1960s-jingan-area-of-shanghai-4a2e5e14ec964a94b40689e8ab5e2bdb"
+  ],
+  "geometry": "The actual 2019 southwest-facing entrance with three arched windows, stone quoins, cornice courses, bronze cantilever canopy and doors was registered to the original theatre model. Photo EXIF gives a 55.3 degree compass bearing towards the building; that is consistent with the mapped southwest-facing chamfer. The photograph is broken into separately cropped, rectified planes, retaining the original doors and Chinese sign. The preserved author shell is 17.73 m high.",
+  "limits": "The original photograph predates restoration completed in 2022, which restored some stonework and lettering. The frame positions, canopy projection and vertical divisions are estimated; the remaining sides use the existing 3D building.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "output": {
+    "triangles": 269,
+    "bytes": 454752,
+    "sha256": "1e8ac0bbdae465f6c9ac39aa40516c21161cb59db1e628134d32a4eea85f6417",
+    "streamCell": [
+      -8,
+      0
+    ]
+  }
+}

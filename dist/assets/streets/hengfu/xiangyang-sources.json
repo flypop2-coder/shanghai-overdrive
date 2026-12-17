@@ -1,0 +1,59 @@
+{
+  "district": "衡复历史文化风貌区",
+  "registration": {
+    "footprints": "上海 OSM 2026-11-29 提取。工具调查表按 way 逐栋保存游戏米制轮廓和门牌。长乐路四幢独立轮廓及其顺序、襄阳南路连排屋脊与丁香花园副楼位置另对照上海市测绘院 2026 正射影像。",
+    "mapAttribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "map": "https://www.openstreetmap.org/copyright",
+    "orthophoto": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "edge": "襄阳南路的奇数门牌位于东侧，偶数门牌位于西侧。对游戏内已有车行面及转弯包络的外缘以1.20米为裁切目标（轮廓简化后最小1.18米），门窗、窗台及外挑线脚在地面通行高度处最大外挑0.15米，招牌与横檐布置在2.35米以上。弄口保留底图上的实际间隔。东西两侧坡屋面的色调分别参考2026航片的非绿色屋顶像素中位RGB(111,99,90)、(124,110,95)，制作材质时对航摄阴影作近似提亮。这个余量是游戏通行处理。",
+    "geometry": "外立面由建筑平面、公布的形态描述及外景照片重建。层高、单窗尺寸、背面开间、店面局部、逐户夜间亮灯为近似表现。网页图片与航片均仅用作研究参考。"
+  },
+  "apartment": {
+    "address": "襄阳南路254号",
+    "osm": "https://www.openstreetmap.org/way/1200711727",
+    "levels": "6层，来自同门牌地图属性，参考现场照片核对外观。按L形内角布置长阳台、浅色厚栏板和竖向壁柱。",
+    "references": [
+      "https://fgj.sh.gov.cn/yxlsjz1/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+      "https://commons.wikimedia.org/wiki/File:襄阳公寓.jpg"
+    ]
+  },
+  "east": {
+    "address": "襄阳南路249、251、253、255、257、259、261、263、265、273号",
+    "levels": "10个独立建筑轮廓均标注3层。参考255号、259号街面实拍：255号的方形横挑小灯箱、259号的条纹布帘，以及底层深色门框、窄门牌、上部住宅窗；历史店铺的商标未固化为现状。",
+    "references": [
+      "https://www.openstreetmap.org/way/1360352460",
+      "https://www.thepaper.cn/newsDetail_forward_16656490",
+      "https://static.zhoudaosh.com/files/cnews/2022/20221010/B30612F66CBDE292BF593370814734B246944D70D49A2286BF1C7B298F4C19D8/2.html"
+    ]
+  },
+  "west": {
+    "address": "襄阳南路280–324号双号、328–334号双号",
+    "levels": "27个沿街轮廓，永太直管公房名单核对门牌。各户层数缺逐户档案。根据街区连排屋脊、CNBH 10米网格13–14米抽样以及敦和里现场记录，以三层表现；栅格缺值邻户沿连续同一屋脊推定，未把栅格当作实测层数。288号依288-2号街面照片加入红砖柱、石灰灰色退进窗带、深色横檐及空调外机。门牌326号未匹配到独立轮廓。",
+    "references": [
+      "https://cgzf.sh.gov.cn/cmsres/e2/e2b1eb1e96d74f03bec2773c941d833f/a9968d3c254bcc7d67795591aaa157a3.pdf#page=19",
+      "https://paper.xinmin.cn/html/xmwb/2023-08-09/15/166676.html",
+      "https://zenodo.org/records/7923866",
+      "https://www.openstreetmap.org/way/1360287822",
+      "https://www.thepaper.cn/newsDetail_forward_16656490"
+    ]
+  },
+  "taofen": {
+    "address": "长乐路325号（陕西南路164号）、327–329、331–333、335–337号",
+    "levels": "市住建委、市历保中心资料记载联立住宅主体为三层；本模型以两层立面及尖山墙内阁楼表现。四对住宅采用各自的建筑轮廓保留分隔花园。实际坡屋顶、烟囱、露木山墙、半圆形阳台与前廊引自现场航拍和保护介绍。325号的细部用作同组其它住宅的估算参考。",
+    "references": [
+      "https://fgj.sh.gov.cn/yxlsjz1/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+      "https://www.thepaper.cn/newsDetail_forward_27996550",
+      "https://www.jfdaily.com/staticsg/res/html/web/newsDetail.html?id=827681"
+    ]
+  },
+  "lilac": {
+    "address": "华山路849号丁香花园3号楼",
+    "levels": "独立登记的两层副楼，1918年。坡瓦屋顶、主山墙的深色露木、多个烟囱、弧形门廊及水刷石/水泥墙依据3号楼外景建模。",
+    "references": [
+      "https://data.library.sh.cn/entity/architecture/sm4repfu8n3ga66j",
+      "https://fgj.sh.gov.cn/yxlsjz1/20200331/e3b99cf457ae48cab87ad5c02aa0fee3.html",
+      "https://www.thepaper.cn/newsDetail_forward_25252084",
+      "https://www.openstreetmap.org/way/495926903"
+    ]
+  }
+}

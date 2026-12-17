@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "additionalSource": {
+    "poi": "n4451279453",
+    "title": "上海市文旅推广网 · 外滩info / 陈毅广场旅游咨询服务中心",
+    "date": "2026-01-03",
+    "url": "https://www.meet-in-shanghai.net/cn/news/shanghai-tourism-public-service-companion-every-journey-the-bund-info-made-a-shining-appearance-415236/",
+    "appearance": "Warm cream two-arched frontage, circular blue badge and blue fascia lettering. Photographs used for factual reference only."
+  },
+  "source": {
+    "name": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "url": "https://download.openstreetmap.fr/extracts/asia/china/shanghai.osm.pbf",
+    "timestamp": "2026-11-29T00:36:18Z",
+    "sha256": "36ac5b44e4ecbd532366e4a7bc9ba1ccf50fef8afc9470810b4c8e8370720db0"
+  },
+  "origin": [
+    121.496,
+    31.226
+  ],
+  "objectsColumns": [
+    "kind",
+    "x",
+    "z",
+    "yaw",
+    "osmId",
+    "label",
+    "flags",
+    "span",
+    "station"
+  ],
+  "flags": {
+    "1": "tagged shelter=yes",
+    "2": "at-grade crossing of driven race carriageway",
+    "4": "bench=yes at platform or bench backrest=yes",
+    "8": "position on the exterior of the matching ground-level rendered building",
+    "16": "motorway exit board at the sourced split, upstream-facing, height relative to route"
+  },
+  "coverage": {
+    "bund-lujiazui": {
+      "count": 156,
+      "kinds": {
+        "address": 20,
+        "bench": 2,
+        "crossing": 38,
+        "entrance": 5,
+        "exit": 1,
+        "frontage": 14,
+        "metro": 8,
+        "postbox": 3,
+        "stop": 65
+      },
+      "paintedRaceCrossings": 1,
+      "signedRoutes": 1,
+      "platformsWithRoutes": 65
+    },
+    "dishu-disney": {
+      "count": 111,
+      "kinds": {
+        "crossing": 49,
+        "exit": 9,
+        "metro": 2,
+        "stop": 51
+      },
+      "paintedRaceCrossings": 12,
+      "signedRoutes": 9,
+      "platformsWithRoutes": 51
+    },
+    "north-suzhou": {
+      "count": 28,
+      "kinds": {
+        "address": 5,
+        "crossing": 4,
+        "frontage": 3,
+        "metro": 4,
+        "stop": 12
+      },
+      "paintedRaceCrossings": 1,
+      "signedRoutes": 0,
+      "platformsWithRoutes": 12
+    },
+    "outer-ring": {
+      "count": 167,
+      "kinds": {
+        "bench": 4,
+        "bollard": 1,
+        "crossing": 16,
+        "exit": 43,
+        "hydrant": 1,
+        "metro": 8,
+        "stop": 94
+      },
+      "paintedRaceCrossings": 0,
+      "signedRoutes": 43,
+      "platformsWithRoutes": 93
+    },
+    "pudong-airport": {
+      "count": 20,
+      "kinds": {
+        "exit": 4,
+        "metro": 2,
+        "stop": 14
+      },
+      "paintedRaceCrossings": 0,
+      "signedRoutes": 4,
+      "platformsWithRoutes": 13
+    },
+    "shanghai-circuit": {
+      "count": 12,
+      "kinds": {
+        "entrance": 12
+      },
+      "paintedRaceCrossings": 0,
+      "signedRoutes": 0,
+      "platformsWithRoutes": 0
+    },
+    "xintiandi-jingan": {
+      "count": 178,
+      "kinds": {
+        "address": 36,
+        "bench": 1,
+        "bikes": 1,
+        "bin": 5,
+        "crossing": 5,
+        "entrance": 4,
+        "frontage": 62,
+        "hydrant": 3,
+        "metro": 29,
+        "postbox": 5,
+        "stop": 27
+      },
+      "paintedRaceCrossings": 1,
+      "signedRoutes": 0,
+      "platformsWithRoutes": 27
+    },
+    "yanan-central": {
+      "count": 256,
+      "kinds": {
+        "address": 31,
+        "bin": 8,
+        "crossing": 18,
+        "entrance": 2,
+        "exit": 11,
+        "frontage": 32,
+        "hydrant": 6,
+        "metro": 12,
+        "postbox": 5,
+        "stop": 131
+      },
+      "paintedRaceCrossings": 0,
+      "signedRoutes": 11,
+      "platformsWithRoutes": 131
+    },
+    "yuyuan-changle-huashan": {
+      "count": 139,
+      "kinds": {
+        "address": 36,
+        "bin": 3,
+        "crossing": 14,
+        "entrance": 3,
+        "frontage": 45,
+        "hydrant": 1,
+        "metro": 12,
+        "postbox": 4,
+        "stop": 21
+      },
+      "paintedRaceCrossings": 5,
+      "signedRoutes": 0,
+      "platformsWithRoutes": 21
+    }
+  },
+  "notes": [
+    "Survey snapshot, not a continuously live inventory. Only explicitly mapped features are represented.",
+    "Doorways/shop frontage panels are positioned on nearby visible building exteriors. Their appearance, widths and exact sign hardware are reconstructions.",
+    "Markings require explicit OSM marking tags, a ground-level vehicular way and a shared OSM intersection. No zebra markings are inferred solely from traffic lights.",
+    "Bus stop_position nodes refer to the carriageway and are never rendered. Shelter geometry is enabled only for shelter=yes on the mapped platform.",
+    "Confirmed motorway exit names are read from junction nodes or linked ramp destination tags. The board sits at the nearest shoulder; its engineering position and panel size are estimated.",
+    "Street numbers use tagged street and house number, matched to the rendered exterior facing that exact named street. Placard size and position beside the threshold are modelled.",
+    "Bus route badges come from direct membership as boarding platform in OSM bus/trolleybus route relations, as at the extracted date.",
+    "Street furniture is ground-level except the motorway exit signs. Lamp, tree and signal layers are already supplied elsewhere."
+  ]
+}

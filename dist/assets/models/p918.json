@@ -1,0 +1,73 @@
+{
+  "id": "p918",
+  "vehicle": "Porsche 918 Spyder",
+  "variant": "918 Spyder plug-in hybrid",
+  "title": "Porshe 918 spyder E-hybrid",
+  "author": "SHOCKzzz (SHOCKzz) / srush651",
+  "creator": "SHOCKzzz (SHOCKzz) / srush651",
+  "authorUrl": "https://sketchfab.com/SpeedVenom",
+  "source": "https://sketchfab.com/3d-models/porshe-918-spyder-e-hybrid-c7bdf18235134d8b8cf27c782879bb48",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-099/c7bdf18235134d8b8cf27c782879bb48.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Porshe 918 spyder E-hybrid by SHOCKzzz (SHOCKzz) / srush651 (CC BY 4.0), model adapted for Shanghai Overdrive.",
+  "changes": [
+    "Adapted and rescaled the complete full-size vehicle mesh for mobile, balanced triangle density and original material assignments.",
+    "Built separate front steering and four rolling hubs at measured centres. Tuned glass, lacquer, wheel and lamp materials for night driving.",
+    "Fitted the 918 front glazing from srush651’s 918 Spyder model.",
+    "Added model-specific static dial faces on the instrument binnacles and calibrated the driver eye to the steering column and seats."
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.643,
+    "widthIncludingMirrors": 2.052,
+    "height": 1.179
+  },
+  "paintMaterials": [
+    "primary"
+  ],
+  "headlightMaterials": [
+    "918_Projector"
+  ],
+  "taillightMaterials": [
+    "breaklight_l",
+    "breaklight_r",
+    "left_rear_light.001",
+    "right_rear_light.001"
+  ],
+  "windowMaterials": [
+    "918_Laminated_Glass"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.35661,
+  "triangles": 122322,
+  "materials": 97,
+  "embeddedTextures": 45,
+  "bytes": 4422660,
+  "driverEye": [
+    -0.335,
+    0.975,
+    0.055
+  ],
+  "additionalSources": [
+    {
+      "title": "Porsche 918 Spyder — front glazing",
+      "author": "srush651",
+      "source": "https://sketchfab.com/3d-models/porsche-918-spyder-a052ffe9832c4197b861c1a947618e46",
+      "license": "CC BY 4.0",
+      "changes": "Adapted the 918-specific front glazing to the game body."
+    }
+  ]
+}

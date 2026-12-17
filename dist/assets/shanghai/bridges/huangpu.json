@@ -1,0 +1,121 @@
+{
+  "entries": [
+    {
+      "id": "yangpu-bridge",
+      "name": "杨浦大桥",
+      "geoId": "osm/way/729895039",
+      "url": "assets/shanghai/bridges/yangpu-huangpu.glb",
+      "position": [
+        4338.85,
+        0,
+        -3442.04
+      ],
+      "bounds": [
+        3374.32,
+        -4635.17,
+        5859.01,
+        -2116.62
+      ],
+      "center": [
+        4338.85,
+        -3442.04
+      ],
+      "radius": 6500,
+      "replaceIds": [],
+      "role": "bridge",
+      "district": "黄浦江越江大桥",
+      "credit": "assets/shanghai/bridges/huangpu.html",
+      "revision": "b24611bd2d94",
+      "arrival": {
+        "course": "yangpu-eastbound",
+        "way": 8886548,
+        "point": [
+          4333.75,
+          -3436.52
+        ],
+        "y": 53.0,
+        "street": "杨浦大桥"
+      }
+    },
+    {
+      "id": "lupu-bridge",
+      "name": "卢浦大桥",
+      "geoId": "osm/way/729895037",
+      "url": "assets/shanghai/bridges/lupu-huangpu.glb",
+      "position": [
+        -1863.045,
+        0,
+        3873.26
+      ],
+      "bounds": [
+        -2352.08,
+        2578.24,
+        -1473.32,
+        5579.52
+      ],
+      "center": [
+        -1863.045,
+        3873.26
+      ],
+      "radius": 6500,
+      "replaceIds": [],
+      "role": "bridge",
+      "district": "黄浦江越江大桥",
+      "credit": "assets/shanghai/bridges/huangpu.html",
+      "revision": "7c8940e1d125",
+      "arrival": {
+        "course": "lupu-eastbound",
+        "way": 10590745,
+        "point": [
+          -1872.39,
+          3876.44
+        ],
+        "y": 56.0,
+        "street": "卢浦大桥"
+      }
+    },
+    {
+      "id": "outer-ring-site-0",
+      "name": "徐浦大桥",
+      "geoId": "osm/way/729895036",
+      "url": "assets/shanghai/bridges/xupu-huangpu.glb",
+      "position": [
+        -2992.35,
+        0,
+        10737.48
+      ],
+      "bounds": [
+        -3518.84,
+        10473.4,
+        -2465.86,
+        11001.56
+      ],
+      "center": [
+        -2992.35,
+        10737.48
+      ],
+      "radius": 6500,
+      "replaceIds": [],
+      "role": "bridge",
+      "district": "黄浦江越江大桥",
+      "credit": "assets/shanghai/bridges/huangpu.html",
+      "revision": "7109b6caea5c",
+      "replacesNative": {
+        "url": "assets/routes/outer-ring/site.glb",
+        "roots": [
+          0
+        ]
+      },
+      "arrival": {
+        "course": "outer-ring",
+        "way": 47045391,
+        "point": [
+          -2998,
+          10733
+        ],
+        "y": 51,
+        "street": "徐浦大桥"
+      }
+    }
+  ]
+}

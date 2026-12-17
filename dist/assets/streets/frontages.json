@@ -1,0 +1,377 @@
+{
+  "atlas": "embedded in the route GLBs",
+  "size": [
+    2048,
+    1024
+  ],
+  "panels": [
+    {
+      "id": "fire-front",
+      "name": "静安寺救火会旧址 · 转角正立面",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5591.647,
+        106.87
+      ],
+      "rightXZ": [
+        -5587.463,
+        87.277
+      ],
+      "normalXZ": [
+        0.978,
+        0.209
+      ],
+      "baseY": 0.2,
+      "height": 22.55,
+      "width": 20.034,
+      "yawRadians": 1.36042,
+      "uv": [
+        0.0061035,
+        0.4790039,
+        0.2185059,
+        0.987793
+      ],
+      "source": "yuyuan-20",
+      "buildingId": "w449196807",
+      "bodyHeight": 22.55,
+      "positionBasis": "OSM footprint vertices 14–15 at the triangular intersection; height estimated from the rectified seven-storey frontage."
+    },
+    {
+      "id": "fire-south",
+      "name": "静安寺救火会旧址 · 愚园路翼",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5628.514,
+        127.425
+      ],
+      "rightXZ": [
+        -5591.725,
+        106.976
+      ],
+      "normalXZ": [
+        0.486,
+        0.874
+      ],
+      "baseY": 0.2,
+      "height": 22.55,
+      "width": 42.09,
+      "yawRadians": 0.50732,
+      "uv": [
+        0.0061035,
+        0.0668945,
+        0.3571777,
+        0.4536133
+      ],
+      "source": "yuyuan-20",
+      "buildingId": "w449196807",
+      "bodyHeight": 22.55
+    },
+    {
+      "id": "fire-north",
+      "name": "静安寺救火会旧址 · 乌鲁木齐北路翼",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5587.518,
+        87.12
+      ],
+      "rightXZ": [
+        -5633.52,
+        49.147
+      ],
+      "normalXZ": [
+        0.637,
+        -0.771
+      ],
+      "baseY": 0.2,
+      "height": 22.55,
+      "width": 59.651,
+      "yawRadians": 2.45152,
+      "uv": [
+        0.3679199,
+        0.0668945,
+        0.7385254,
+        0.4536133
+      ],
+      "source": "yuyuan-20",
+      "buildingId": "w449196807",
+      "bodyHeight": 22.55
+    },
+    {
+      "id": "chamber-main",
+      "name": "上海总商会旧址 · 主楼南立面",
+      "route": "north-suzhou",
+      "leftXZ": [
+        -1771.24,
+        -2068.54
+      ],
+      "rightXZ": [
+        -1733.234,
+        -2078.948
+      ],
+      "normalXZ": [
+        0.264,
+        0.964
+      ],
+      "baseY": 0.24,
+      "height": 18.65,
+      "width": 39.405,
+      "yawRadians": 0.2673,
+      "uv": [
+        0.2297363,
+        0.6088867,
+        0.6149902,
+        0.987793
+      ],
+      "source": "shcc-14",
+      "buildingId": "w495678280",
+      "bodyHeight": 13.69,
+      "positionBasis": "Mapped south side of the original hall at 470 North Suzhou Road. Eaves and gable height estimated by image proportion."
+    },
+    {
+      "id": "bub-gate",
+      "name": "涌泉坊 · 愚园路395弄门楼",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5657.337,
+        161.835
+      ],
+      "rightXZ": [
+        -5665.537,
+        167.202
+      ],
+      "normalXZ": [
+        -0.548,
+        -0.837
+      ],
+      "baseY": 0.19,
+      "height": 14.3,
+      "width": 9.8,
+      "yawRadians": -2.56204,
+      "uv": [
+        0.6252441,
+        0.4790039,
+        0.8049316,
+        0.987793
+      ],
+      "source": "bubwell-0",
+      "depth": 3.65,
+      "positionBasis": "Intersection of protected-area boundary w488963703 and service road w438769357. Offset 2.45m down the alley to meet rendered sidewalk. Portal height and depth estimated from site photograph."
+    },
+    {
+      "id": "bub-east-wall",
+      "name": "涌泉坊 · 门楼东院墙",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5653.655,
+        159.426
+      ],
+      "rightXZ": [
+        -5657.337,
+        161.835
+      ],
+      "normalXZ": [
+        -0.548,
+        -0.837
+      ],
+      "baseY": 0.19,
+      "height": 3.56,
+      "width": 4.4,
+      "yawRadians": -2.56204,
+      "uv": [
+        0.2321777,
+        0.4858398,
+        0.2990723,
+        0.5922852
+      ],
+      "source": "bubwell-0",
+      "depth": 0.31
+    },
+    {
+      "id": "bub-west-wall",
+      "name": "涌泉坊 · 门楼西院墙",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5665.537,
+        167.202
+      ],
+      "rightXZ": [
+        -5669.218,
+        169.612
+      ],
+      "normalXZ": [
+        -0.548,
+        -0.837
+      ],
+      "baseY": 0.19,
+      "height": 3.56,
+      "width": 4.4,
+      "yawRadians": -2.56204,
+      "uv": [
+        0.3103027,
+        0.4858398,
+        0.3771973,
+        0.5922852
+      ],
+      "source": "bubwell-0",
+      "depth": 0.31
+    },
+    {
+      "id": "zhong-east",
+      "name": "中实新村 · 弄口东侧铺面",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5946.974,
+        303.125
+      ],
+      "rightXZ": [
+        -5955.384,
+        305.717
+      ],
+      "normalXZ": [
+        -0.294,
+        -0.956
+      ],
+      "baseY": 0.2,
+      "height": 10.65,
+      "width": 8.8,
+      "yawRadians": -2.84267,
+      "uv": [
+        0.8156738,
+        0.5444336,
+        0.9934082,
+        0.987793
+      ],
+      "source": "yuyuan-5",
+      "depth": 11.4,
+      "positionBasis": "East side of the surveyed w438773627 alley at the front of protected area w488959197, set back 1.65m from its boundary for the sidewalk."
+    },
+    {
+      "id": "zhong-west",
+      "name": "中实新村 · 弄口西侧铺面",
+      "route": "yuyuan-changle-huashan",
+      "leftXZ": [
+        -5959.684,
+        307.042
+      ],
+      "rightXZ": [
+        -5968.094,
+        309.634
+      ],
+      "normalXZ": [
+        -0.294,
+        -0.956
+      ],
+      "baseY": 0.2,
+      "height": 10.65,
+      "width": 8.8,
+      "yawRadians": -2.84267,
+      "uv": [
+        0.8156738,
+        0.0786133,
+        0.9934082,
+        0.5219727
+      ],
+      "source": "yuyuan-5",
+      "depth": 11.4,
+      "positionBasis": "West side of the same alley. The 4.5m opening between the street houses follows the survey centreline; real shop signs reflect date of photo."
+    }
+  ],
+  "sources": [
+    {
+      "id": "yuyuan-20",
+      "title": "Bubbling Well Fire Station.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Bubbling_Well_Fire_Station.JPG",
+      "author": "Fayhoo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photographed": "2015-12-26",
+      "changes": "Perspective rectification, cropping, minor exposure adjustment, alpha masks for openings and roof lines. Photographic content and orientation retained."
+    },
+    {
+      "id": "shcc-14",
+      "title": "上海总商会旧址2024.2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E6%80%BB%E5%95%86%E4%BC%9A%E6%97%A7%E5%9D%802024.2.jpg",
+      "author": "ScareCriterion12",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "photographed": "2024-02-12",
+      "changes": "Perspective rectification, cropping, minor exposure adjustment, alpha masks for openings and roof lines. Photographic content and orientation retained."
+    },
+    {
+      "id": "bubwell-0",
+      "title": "Bubbling well lane.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Bubbling_well_lane.jpg",
+      "author": "Mintcafe",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photographed": "2009-06-17",
+      "changes": "Perspective rectification, cropping, minor exposure adjustment, alpha masks for openings and roof lines. Photographic content and orientation retained."
+    },
+    {
+      "id": "yuyuan-5",
+      "title": "Zhong-Shi Xincun Shanghai.JPG",
+      "url": "https://commons.wikimedia.org/wiki/File:Zhong-Shi_Xincun_Shanghai.JPG",
+      "author": "Livelikerw",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photographed": "2014-02-08",
+      "changes": "Perspective rectification, cropping, minor exposure adjustment, alpha masks for openings and roof lines. Photographic content and orientation retained."
+    }
+  ],
+  "models": {
+    "yuyuan-changle-huashan": "../routes/yuyuan-changle-huashan/frontages.glb",
+    "north-suzhou": "../routes/north-suzhou/frontages.glb"
+  },
+  "notes": [
+    "Each georeferenced site appears only at its own address. Widths for mapped facades follow mapped polygon sides. Alley-gate widths and depths use the photographs; no LiDAR or cadastral survey was available. Store signs are photographic historic evidence as of the dates in the sources.",
+    "For THREE.TextureLoader (default flipY=true): UV = [uMin,vBottom,uMax,vTop], ordered image left to right, bottom to top. Endpoint directions match the actual published photographs. Model nodes already have world translations and include backing structures.",
+    "Creative Commons BY-SA 3.0 photo elements and their adapted tiles retain CC BY-SA 3.0. Shanghai Chamber of Commerce photo is CC0. OSM geometry © OpenStreetMap contributors (ODbL).",
+    "The linked 2022 street photographs document five-storey Zhongshi apartments with a pale central stair tower, red brick, and setback top floors. The street-front photograph in the actual texture is the licensed 2014 photo. Unsurveyed elevations and private rear yards are approximated architecturally."
+  ],
+  "geometrySources": [
+    {
+      "title": "上海市房屋管理局 · 涌泉坊",
+      "url": "https://fgj.sh.gov.cn/yxlsjz/20200331/fe7b4d6f35774b708a2c5122849065bd.html"
+    },
+    {
+      "title": "上海市房屋管理局 · 中实新村",
+      "url": "https://fgj.sh.gov.cn/yxlsjz1/20200331/2447d47b3e2947bfba7c64ed04a758a7.html"
+    },
+    {
+      "title": "静安寺救火会旧址 · 静安区政府督办答复",
+      "url": "https://www.jingan.gov.cn/BigFileUpLoadStorage/temp/2023-03-16/27de12fc-5283-43cd-bc3a-4f4741ca15aa/%E9%9D%99%E5%BA%9C%E7%9D%A3%E5%A4%8D%5B2022%5D8%E5%8F%B7.pdf"
+    },
+    {
+      "title": "静安区图书馆 · 上海总商会",
+      "url": "https://www.shjinganlib.net/JaImpressionHistoryContent.aspx?ColumnNameEn=HISTORICBUILDINGS&id=158"
+    },
+    {
+      "title": "OpenStreetMap · 愚园路395弄",
+      "url": "https://www.openstreetmap.org/way/438769357"
+    },
+    {
+      "title": "OpenStreetMap · 愚园路579弄",
+      "url": "https://www.openstreetmap.org/way/438773627"
+    },
+    {
+      "title": "OpenStreetMap · 静安寺救火会旧址",
+      "url": "https://www.openstreetmap.org/way/449196807"
+    },
+    {
+      "title": "OpenStreetMap · 上海总商会",
+      "url": "https://www.openstreetmap.org/way/495678280"
+    },
+    {
+      "title": "上海音像资料馆、静安区图书馆 · 静安文旅寻踪，中实新村",
+      "url": "https://www.kankanews.com/detail/boy4A3dMPQ1"
+    },
+    {
+      "title": "愚园路沿街老公寓正立面实地参照，两幢中实新村 · 淡定Tom",
+      "url": "https://www.thepaper.cn/newsDetail_forward_16573354"
+    },
+    {
+      "title": "中实新村历史及五层路口公寓",
+      "url": "https://m.thepaper.cn/newsDetail_forward_22448898"
+    }
+  ]
+}

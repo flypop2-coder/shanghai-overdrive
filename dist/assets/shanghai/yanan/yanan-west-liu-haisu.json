@@ -1,0 +1,287 @@
+{
+  "id": "yanan-west-liu-haisu",
+  "name": "刘海粟美术馆",
+  "street": "延安西路1609号 · 凯旋路海粟绿地",
+  "origin": [
+    -7742.93,
+    1604.55
+  ],
+  "replaceIds": [
+    643013422
+  ],
+  "arrival": {
+    "point": [
+      -7734,
+      1649
+    ],
+    "street": "延安西路 · 海粟绿地"
+  },
+  "floors": [
+    {
+      "name": "新馆地上展览与办公层",
+      "floorsAboveGround": 4,
+      "floorsBelowGround": 2,
+      "source": "https://lhs-arts.org/tour/indoorMap",
+      "heightBasis": "Roof and soffit elevations estimated from the published elevation photographs and four floor plans; no published surveyed roof datum."
+    }
+  ],
+  "sources": [
+    {
+      "name": "刘海粟美术馆 · 各层平面图",
+      "url": "https://lhs-arts.org/tour/indoorMap",
+      "use": "Four above-ground floor layouts and front-door position; asymmetric gallery wings, central atrium, offices at rear."
+    },
+    {
+      "name": "刘海粟美术馆 · 馆长访谈",
+      "url": "https://lhs-arts.org/gallery/lectures/lecture-curator-zg/672786",
+      "use": "Confirmed creamy travertine panels and inspiration from Yellow Mountain rocks."
+    },
+    {
+      "name": "清华大学艺术博物馆学报 · 建筑正面实景",
+      "url": "https://www.artmuseum.tsinghua.edu.cn/xsyj/gk/201906/W020190605716223822257.pdf#page=49",
+      "use": "Glazed central entrance, sloping undersides, unequal projecting stone wings, landscaping and pavement from park."
+    },
+    {
+      "name": "刘海粟美术馆 · 场馆简介",
+      "url": "https://lhs-arts.org/gallery/introduction/survey",
+      "use": "New museum has six exhibition halls. Cross-check use and official location."
+    },
+    {
+      "name": "上海市政府 · 2026年临时光影投影",
+      "url": "https://www.shanghai.gov.cn/nw4411/20260608/d861c158b81a4cabbbfa1d5f4b851518.html",
+      "use": "Distinguish the special temporary blue projection from an ordinary evening."
+    },
+    {
+      "name": "OpenStreetMap · 美术馆轮廓",
+      "url": "https://www.openstreetmap.org/way/643013422",
+      "use": "Ground-plan registration; the two-level generic OSM tag is superseded by the museum's own four floor plans."
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 年正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "use": "Level 18 in CGCS2000. Cross-check road-side limits, roofs, terrace setbacks and skylight locations. The high roofs have relief displacement; municipal pixels are not distributed."
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Independent aerial reference, level 19. Check ground anchors against opposite apparent high-roof displacement."
+    },
+    {
+      "name": "上海市绿化和市容管理局 · 延安高架沿线景观照明方案与实施导则",
+      "url": "https://lhsr.sh.gov.cn/cmsres/47/47d40e75dc9f43afb9fc8fa1a5bdf488/c0450514c2a40f3bd24b3c89fb948ce3.pdf",
+      "use": "Normal-operation lighting and separate special-event proposals. PDF pages 15–17, 23–24, 67, 69, 74–75. An illustrated proposal is not a survey of occupied rooms."
+    }
+  ],
+  "accuracy": "馆方平面和正射影像用于配准，四个地上楼层有图可核。悬挑分面、洞石排板、入口及其标高由实景估测。",
+  "bounds": [
+    -7780.23,
+    1581.55,
+    -7701.73,
+    1639.05
+  ],
+  "walls": [
+    [
+      0,
+      5,
+      [
+        [
+          -7779.93,
+          1597.55
+        ],
+        [
+          -7757.93,
+          1584.55
+        ],
+        [
+          -7710.93,
+          1581.55
+        ],
+        [
+          -7705.13,
+          1616.55
+        ],
+        [
+          -7723.93,
+          1618.55
+        ],
+        [
+          -7727.93,
+          1616.55
+        ],
+        [
+          -7743.93,
+          1616.55
+        ],
+        [
+          -7773.93,
+          1631.55
+        ]
+      ],
+      []
+    ],
+    [
+      5,
+      19.6,
+      [
+        [
+          -7775.93,
+          1595.55
+        ],
+        [
+          -7758.93,
+          1584.55
+        ],
+        [
+          -7711.93,
+          1581.55
+        ],
+        [
+          -7709.93,
+          1599.55
+        ],
+        [
+          -7724.93,
+          1607.55
+        ],
+        [
+          -7740.93,
+          1600.55
+        ],
+        [
+          -7755.93,
+          1594.55
+        ],
+        [
+          -7768.93,
+          1606.55
+        ]
+      ],
+      []
+    ],
+    [
+      4.5,
+      18.6,
+      [
+        [
+          -7779.366,
+          1601.347
+        ],
+        [
+          -7766.092,
+          1593.134
+        ],
+        [
+          -7746.037,
+          1608.7
+        ],
+        [
+          -7743.363,
+          1621.784
+        ],
+        [
+          -7774.4,
+          1637.637
+        ]
+      ],
+      []
+    ],
+    [
+      18.6,
+      20.22,
+      [
+        [
+          -7776.39,
+          1602.37
+        ],
+        [
+          -7765.27,
+          1595.49
+        ],
+        [
+          -7748.47,
+          1608.53
+        ],
+        [
+          -7746.23,
+          1619.49
+        ],
+        [
+          -7772.23,
+          1632.77
+        ]
+      ],
+      []
+    ],
+    [
+      5.4,
+      17.6,
+      [
+        [
+          -7737.868,
+          1586.534
+        ],
+        [
+          -7709.552,
+          1582.905
+        ],
+        [
+          -7702.581,
+          1618.813
+        ],
+        [
+          -7722.731,
+          1620.054
+        ],
+        [
+          -7734.096,
+          1604.201
+        ]
+      ],
+      []
+    ],
+    [
+      17.6,
+      20.98,
+      [
+        [
+          -7735.07,
+          1588.89
+        ],
+        [
+          -7711.35,
+          1585.85
+        ],
+        [
+          -7705.51,
+          1615.93
+        ],
+        [
+          -7722.39,
+          1616.97
+        ],
+        [
+          -7731.91,
+          1603.69
+        ]
+      ],
+      []
+    ]
+  ],
+  "facadeProfiles": {
+    "美术馆 · 门厅与后楼": {
+      "levels": [
+        0,
+        4.75,
+        10.6,
+        16.3,
+        22.8
+      ],
+      "top": 22.8,
+      "baysPerReferenceSpan": 29,
+      "referenceSpan": 42
+    }
+  },
+  "projection": "WGS84 121.496E, 31.226N; X east, Z south. All dimensions in metres.",
+  "sha256": "11e8b550d4dbc25c5a26d178803494d54d7ff8ba867811e56d101128de514f90",
+  "license": "Original game mesh and procedural texture artwork; OSM building footprints © OpenStreetMap contributors, ODbL 1.0. Reference images are not embedded."
+}

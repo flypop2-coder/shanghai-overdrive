@@ -1,0 +1,94 @@
+{
+  "id": "su7",
+  "vehicle": "小米 SU7 Max",
+  "variant": "2024 SU7 Max · 海湾蓝",
+  "title": "Xiaomi SU7",
+  "author": "Mona x Supercars / GT Cars: Hyperspeed",
+  "source": "https://sketchfab.com/3d-models/xiaomi-su7-ca2cda599f5341068c992c9f44551bf9",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "download": "https://github.com/rucsocial/su7-anatomy-studio/blob/e67eac84a8f84db4458d900ce225ff77092c2914/public/models/su7-web.glb",
+  "reference": "https://www.mi.com/uk/discover/article/?id=4042",
+  "trackReference": "https://c-ncap.org.cn/evaluation/5d2e8b4bd3de5f61534f89aebe39247e",
+  "changes": [
+    "采用另一套授权 SU7 整车模型，保留车身、原有轮圈和内饰。独立分出驾驶门、无框玻璃与后视镜。",
+    "按前后轮距与轴距重建转向枢轴，对中轮胎和轮圈，增加打孔制动盘与独立卡钳。",
+    "重做海湾蓝车漆、全景天幕、尾灯和车顶传感器。"
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "widthIncludingMirrors": 2.2399511337280273,
+    "length": 4.997000217437744,
+    "height": 1.4399999380111694
+  },
+  "wheelbaseMeters": 3.0,
+  "frontTrackMeters": 1.693,
+  "rearTrackMeters": 1.699,
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.3605,
+  "driverEye": [
+    -0.416,
+    1.15,
+    0.09
+  ],
+  "driverDoorNode": "DriverDoorPanel",
+  "driverCabin": {
+    "hinge": "swing",
+    "seat": [
+      -0.416,
+      0.496,
+      0.06
+    ],
+    "wheel": [
+      -0.416,
+      0.886,
+      -0.419
+    ],
+    "pivot": [
+      -0.901,
+      0.77,
+      -0.894
+    ],
+    "handle": [
+      -0.949,
+      0.894,
+      0.201
+    ],
+    "ceiling": 1.383,
+    "outside": [
+      -1.52,
+      0,
+      0.24
+    ]
+  },
+  "paintMaterials": [
+    "paint_body"
+  ],
+  "windowMaterials": [
+    "Mesh26Mtl",
+    "Mesh72Mtl",
+    "Panoramic_glass"
+  ],
+  "headlightMaterials": [
+    "Mesh62Mtl"
+  ],
+  "taillightMaterials": [
+    "Halo_tail_LED"
+  ],
+  "materials": 30,
+  "embeddedTextures": 16,
+  "bytes": 5036660,
+  "triangles": 99800
+}

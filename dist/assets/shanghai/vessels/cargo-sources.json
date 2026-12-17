@@ -1,0 +1,135 @@
+{
+  "credit": "Source vessel models by Vinish (vinish.dev). Licensed under Creative Commons Attribution 4.0 International. Modified and combined for Shanghai Overdrive. Original author does not imply endorsement.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "orientation": "米制，+Z 船首、Y=0 水线；模型根节点位于全船或完整船队中点附近。",
+  "models": [
+    {
+      "file": "cargo-bulk.glb",
+      "name": "五舱盖自航散货船",
+      "sourceModels": [
+        "general-cargo-ship"
+      ],
+      "changes": "保留原下载船壳的船首线形、水下船尾和甲板设备，改作内河吃水与上层建筑。另建五组拱顶舱盖、系固件、舱口围板、低矮驾驶楼和栏杆。",
+      "lengthM": 64.03,
+      "beamM": 10.8,
+      "modelDraftM": 2.8,
+      "heightAboveWaterM": 7.69,
+      "sha256": "c9bb24b0fffce92cfe178b9fb31b89bd5ce07eb358c6879b2f3e9f59e5de126d",
+      "bytes": 107588
+    },
+    {
+      "file": "cargo-container.glb",
+      "name": "内河集装箱支线船",
+      "sourceModels": [
+        "container-ship"
+      ],
+      "changes": "保留下载船壳、轴系及舵。改建为内河尺度和架高驾驶楼。独立布置真实尺寸20英尺集装箱、错落箱层、瓦楞箱壁、箱门及锁杆。",
+      "lengthM": 64.86,
+      "beamM": 10.6,
+      "modelDraftM": 2.4,
+      "heightAboveWaterM": 10.47,
+      "sha256": "929462ea88d4d12b907359fde0424c5bbb1543c286207b31835724cd9941af42",
+      "bytes": 160084
+    },
+    {
+      "file": "cargo-pusher.glb",
+      "name": "载砂石敞舱驳与顶推轮",
+      "sourceModels": [
+        "hopper-barge",
+        "harbour-tug"
+      ],
+      "changes": "保留60米原驳船、砂石舱、砂石法线纹理及两端甲板。港作拖轮按25米级改作顶推轮。两船相接处另建顶推膝、橡胶防撞块与交叉系固缆。",
+      "lengthM": 84.91,
+      "beamM": 11.0,
+      "modelDraftM": 2.6,
+      "heightAboveWaterM": 8.28,
+      "sha256": "da3cc3891ed35c452375f8034010c25067c115e50aa9a3c52c5b649b7d07107f",
+      "bytes": 213140
+    },
+    {
+      "file": "cargo-cement.glb",
+      "name": "双密封粉料罐自航水泥船",
+      "sourceModels": [
+        "general-cargo-ship",
+        "tank-barge"
+      ],
+      "changes": "保留前者的船壳及推进装置，移装后者的双纵列压力舱、管汇及罐座。另建空压机房、输粉立管、罐肩检修道、登乘栏杆和独立驾驶楼。",
+      "lengthM": 68.03,
+      "beamM": 11.2,
+      "modelDraftM": 2.7,
+      "heightAboveWaterM": 9.97,
+      "sha256": "620ea2970e9076f48ca067e5daa0fb1eb9e91fe11b3f5a859594dd82bfa0755e",
+      "bytes": 124980
+    }
+  ],
+  "references": [
+    {
+      "title": "上海市内河港区布局规划· 内河代表船型尺度表（第15页）",
+      "url": "https://www.shanghai.gov.cn/cmsres/24/2480b71dcf1f424d94b28c7e648b74ee/e0d2b4c39a47ed3fe891f3e14571970c.pdf#page=15",
+      "use": "1200吨级干散货船64×10.8米、60标箱内河集装箱船65×10.6米的轮廓尺度。水泥船与推驳组合采用游戏编配的同级尺度。"
+    },
+    {
+      "title": "上海交通 · 黄浦江船型现场图鉴（2024-08-19）",
+      "url": "https://sghexport.shobserver.com/html/baijiahao/2024/08/19/1406023.html",
+      "use": "散货船、拖轮、水泥槽罐船的江上照片与功能说明。"
+    },
+    {
+      "title": "上海海事局 · 黄浦江下游段内河船舶服务手册",
+      "url": "https://www.sh.msa.gov.cn/u/cms/www/202203/010942261646098946129.pdf",
+      "use": "黄浦江市区两岸与内河航运场景。"
+    }
+  ],
+  "originalModels": [
+    {
+      "id": "container-ship",
+      "title": "Container Ship",
+      "author": "Vinish · vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://vinish.dev/free-3d-models/boats#container-ship",
+      "download": "https://models.vinish.dev/boats/container-ship.glb",
+      "sha256": "1298872c1ffc259c3a859fb30fa4a887076d59120da5e53ef74a0ec1935ebb27"
+    },
+    {
+      "id": "general-cargo-ship",
+      "title": "General Cargo Ship",
+      "author": "Vinish · vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://vinish.dev/free-3d-models/cargo-ships-and-tankers#general-cargo-ship",
+      "download": "https://vinish-models.pages.dev/cargo-ships-and-tankers/general-cargo-ship.glb",
+      "sha256": "d713ef60caa53587effd86f2c0fbbf54baacc82e00dab3672e79bbf8eb389135"
+    },
+    {
+      "id": "hopper-barge",
+      "title": "Hopper Barge",
+      "author": "Vinish · vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://vinish.dev/free-3d-models/cargo-ships-and-tankers#hopper-barge",
+      "download": "https://vinish-models.pages.dev/cargo-ships-and-tankers/hopper-barge.glb",
+      "sha256": "b4554f1cd43080f67694d2a2721a8ce1c7513f654cfe4aa4f3db668f4c02a58b"
+    },
+    {
+      "id": "harbour-tug",
+      "title": "Harbour Tug",
+      "author": "Vinish · vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://vinish.dev/free-3d-models/cargo-ships-and-tankers#harbour-tug",
+      "download": "https://vinish-models.pages.dev/cargo-ships-and-tankers/harbour-tug.glb",
+      "sha256": "ac454aef5bac0c675b43ea71872b178060abef3ced65bfc62f3c7473a4b0a668"
+    },
+    {
+      "id": "tank-barge",
+      "title": "Tank Barge",
+      "author": "Vinish · vinish.dev",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourcePage": "https://vinish.dev/free-3d-models/cargo-ships-and-tankers#tank-barge",
+      "download": "https://vinish-models.pages.dev/cargo-ships-and-tankers/tank-barge.glb",
+      "sha256": "ee0560575e82242f1030db8b3b6eb03a69d1b83f1a0c35ad7d50467729b0358d"
+    }
+  ],
+  "precision": "采用真实船型的设计参考和公开授权模型。船名、涂装、部署航线与箱货配载均为游戏设定。"
+}

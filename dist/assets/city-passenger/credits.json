@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "file": "mercedes-amg-eqe.glb",
+      "name": "Mercedes Benz EQE AMG",
+      "author": "Casacade Models",
+      "source": "https://sketchfab.com/3d-models/mercedes-benz-eqe-amg-1f1dfa0adfc943039d3870a5b958f069",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "按游戏坐标和米制尺寸校正车身，拆分车轮并重建轴心，重做车漆、车窗、车灯和车牌，简化内部细节和网格，使用 meshopt 压缩。"
+    },
+    {
+      "file": "bmw-m5-cs.glb",
+      "name": "2021 Bmw M5cs",
+      "author": "RADMATTER12",
+      "source": "https://sketchfab.com/3d-models/2021-bmw-m5cs-238f73474e984021ad598f483f197c1f",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "按游戏坐标和米制尺寸校正车身，拆分车轮并重建轴心，重做车漆、车窗、车灯和车牌，简化内部细节和网格，使用 meshopt 压缩。"
+    },
+    {
+      "file": "audi-e-tron-gt.glb",
+      "name": "Audi e-Tron GT - made with Blender",
+      "author": "gbarzu",
+      "source": "https://sketchfab.com/3d-models/audi-e-tron-gt-made-with-blender-a48a8c4ac4474c47b8ddf5bba754db40",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "按游戏坐标和米制尺寸校正车身，拆分车轮并重建轴心，重做车漆、车窗、车灯和车牌，简化内部细节和网格，使用 meshopt 压缩。"
+    }
+  ],
+  "collection": "Objaverse · Allen Institute for AI",
+  "dataset": "https://huggingface.co/datasets/allenai/objaverse",
+  "datasetLicense": "https://opendatacommons.org/licenses/by/1-0/"
+}

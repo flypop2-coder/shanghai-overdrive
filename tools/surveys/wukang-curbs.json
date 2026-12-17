@@ -1,0 +1,9 @@
+{
+  "source": "Shanghai municipal SHYX2026 level 18 orthophoto, registered Wukang Mansion arcade columns and Guofumen ground walls. Offsets are approximate metres from the original OSM way, left negative, right positive. The municipal section width is the block average. Under tree crowns the two kerbs interpolate between visible edges.",
+  "imagery": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+  "sections": {
+    "1235082261": [[0,-7.1,7.1],[4.2,-8.1,5.5],[10,-8.8,3.5],[17,-9,2.45],[23,-9.1,2.15],[53,-9.4,1.85],[72,-9.2,1.5],[77.8,-8.55,1.35],[80.5,-8.1,1.75],[82.2,-7.25,3.05],[83.85,-6.55,5.9],[85,-6.05,6.6],[90,-7.1,7.1],[104,-7.1,7.1]],
+    "232920699": [[0,-4.65,4.65],[5,-4,4.85],[8,-3.1,5.05],[10,-2.6,5.2],[12,-1.25,5.3],[14,-0.4,5.5],[16,-0.55,5.55],[20,-1.45,5.55],[23,-2.75,5.45],[30,-4,5.05],[38,-4.65,4.65]]
+  },
+  "coveredEntries": {"1497609019":"yanan-mid-kunlun"}
+}

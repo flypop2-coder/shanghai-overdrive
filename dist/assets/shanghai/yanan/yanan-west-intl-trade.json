@@ -1,0 +1,247 @@
+{
+  "id": "yanan-west-intl-trade",
+  "name": "上海国际贸易中心",
+  "street": "延安西路2201号 · 娄山关路",
+  "origin": [
+    -9161.4,
+    2406.0
+  ],
+  "replaceIds": [
+    356390610,
+    356390608
+  ],
+  "arrival": {
+    "point": [
+      -9188,
+      2456
+    ],
+    "street": "延安西路 · 娄山关路"
+  },
+  "floors": [
+    {
+      "name": "国贸中心主楼",
+      "floorsAboveGround": 35,
+      "height": 146.45,
+      "heightBasis": "Shanghai project supervision archive, architectural height. Nihon Sekkei lists 35 above ground and 3 underground, the supervision archive counts 37 above and 2 below; the current owner's published floor list ends at 35F.",
+      "source": "https://www.sitc.sh.cn/",
+      "use": "Offices on 3–28F and 29–34F after refurbishment, meeting rooms including 35F."
+    },
+    {
+      "name": "东侧附楼",
+      "floorsAboveGround": null,
+      "heightBasis": "Low exhibition wing referenced by project architect. Public elevation photography used for three principal facade divisions; does not certify an as-built floor count.",
+      "source": "https://www.nihonsekkei.co.jp/projects/2928/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "日本設計 · 上海国際貿易センター",
+      "url": "https://www.nihonsekkei.co.jp/projects/2928/",
+      "use": "Architect's record and YKK photograph: 35 above-ground floors, glazed slab, recessed vertical corners, original separate exhibition building."
+    },
+    {
+      "name": "上海国际贸易中心 · 业主楼层图",
+      "url": "https://www.sitc.sh.cn/",
+      "use": "35F meeting floor, reconfigured upper offices, lower office floors, address. Governs the occupied-floor lighting model."
+    },
+    {
+      "name": "上海建设工程咨询行业协会 · 国贸中心工程档案",
+      "url": "https://www.scca.sh.cn/companyinfo.aspx?id=295",
+      "use": "146.45 m structural and mirror-glass curtain-wall project. Conflicting storey conventions are preserved in the survey."
+    },
+    {
+      "name": "OpenStreetMap · 主楼",
+      "url": "https://www.openstreetmap.org/way/356390610",
+      "use": "Matched address, square tower envelope and rotations checked against aerial and architect's photo."
+    },
+    {
+      "name": "OpenStreetMap · 东侧附楼",
+      "url": "https://www.openstreetmap.org/way/356390608",
+      "use": "Separate lower block east of the tower, situated within same parcel. Facing and linear roof confirmed on both aerials."
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 年正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "use": "Level 18 in CGCS2000. Cross-check road-side limits, roofs, terrace setbacks and skylight locations. The high roofs have relief displacement; municipal pixels are not distributed."
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Independent aerial reference, level 19. Check ground anchors against opposite apparent high-roof displacement."
+    },
+    {
+      "name": "上海市绿化和市容管理局 · 延安高架沿线景观照明方案与实施导则",
+      "url": "https://lhsr.sh.gov.cn/cmsres/47/47d40e75dc9f43afb9fc8fa1a5bdf488/c0450514c2a40f3bd24b3c89fb948ce3.pdf",
+      "use": "Normal-operation lighting and separate special-event proposals. PDF pages 15–17, 23–24, 67, 69, 74–75. An illustrated proposal is not a survey of occupied rooms."
+    }
+  ],
+  "accuracy": "主楼按业主35F开放楼层与日本设计记录分格，监理146.45米为总高。附楼、屋顶屏风、反射玻璃分缝及内部使用分区依据公开照片和航片复建。",
+  "bounds": [
+    -9211.57,
+    2362.92,
+    -9098.85,
+    2445.49
+  ],
+  "walls": [
+    [
+      0,
+      141.8,
+      [
+        [
+          -9200.975,
+          2441.403
+        ],
+        [
+          -9197.029,
+          2440.29
+        ],
+        [
+          -9196.798,
+          2441.108
+        ],
+        [
+          -9165.999,
+          2432.423
+        ],
+        [
+          -9166.23,
+          2431.605
+        ],
+        [
+          -9160.263,
+          2429.922
+        ],
+        [
+          -9170.862,
+          2392.338
+        ],
+        [
+          -9175.578,
+          2393.668
+        ],
+        [
+          -9175.809,
+          2392.85
+        ],
+        [
+          -9206.8,
+          2401.59
+        ],
+        [
+          -9206.569,
+          2402.408
+        ],
+        [
+          -9211.574,
+          2403.819
+        ]
+      ],
+      []
+    ],
+    [
+      141.8,
+      146.45,
+      [
+        [
+          -9198.424,
+          2438.658
+        ],
+        [
+          -9164.353,
+          2429.05
+        ],
+        [
+          -9173.364,
+          2397.096
+        ],
+        [
+          -9207.436,
+          2406.704
+        ]
+      ],
+      []
+    ],
+    [
+      0,
+      17.9,
+      [
+        [
+          -9152.115,
+          2424.071
+        ],
+        [
+          -9098.851,
+          2410.162
+        ],
+        [
+          -9111.187,
+          2362.917
+        ],
+        [
+          -9164.452,
+          2376.826
+        ]
+      ],
+      []
+    ]
+  ],
+  "facadeProfiles": {
+    "国贸 · 镜面办公与国贸会": {
+      "levels": [
+        0.0,
+        5.7,
+        10.4,
+        14.215,
+        18.031,
+        21.846,
+        25.662,
+        29.477,
+        33.292,
+        37.108,
+        40.923,
+        44.738,
+        48.554,
+        52.369,
+        56.185,
+        60.0,
+        63.815,
+        67.631,
+        71.446,
+        75.262,
+        79.077,
+        82.892,
+        86.708,
+        90.523,
+        94.338,
+        98.154,
+        101.969,
+        105.785,
+        109.6,
+        113.55,
+        117.5,
+        121.45,
+        125.4,
+        129.35,
+        133.3,
+        139.2
+      ],
+      "top": 146.45,
+      "baysPerReferenceSpan": 29,
+      "referenceSpan": 44
+    },
+    "国贸 · 东配楼": {
+      "levels": [
+        0,
+        5.75,
+        11.8,
+        17.9
+      ],
+      "top": 17.9,
+      "baysPerReferenceSpan": 27,
+      "referenceSpan": 50
+    }
+  },
+  "projection": "WGS84 121.496E, 31.226N; X east, Z south. All dimensions in metres.",
+  "sha256": "b18747803c5fafd87e041c8a27340f573041c4c9cc572f39cd49ed9f23402455",
+  "license": "Original game mesh and procedural texture artwork; OSM building footprints © OpenStreetMap contributors, ODbL 1.0. Reference images are not embedded."
+}

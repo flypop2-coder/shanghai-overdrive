@@ -1,0 +1,153 @@
+{
+  "credit": "Sophia Animated 003 and Carla Rigged 001 by Renderpeople; Xiaoguang with Headphone by yuntian; 010 小雅姐姐 by 顧士傑; Plaid Gothic Mini Skirt by Yasmany Batista. All source works CC BY 4.0. Remeshing, facial registration, wardrobe fitting, textures and skeleton adapted for Shanghai Overdrive.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sources": [
+    {
+      "id": "Sophia",
+      "title": "Sophia Animated 003 - Animated 3D Woman",
+      "artist": "Renderpeople",
+      "artistUrl": "https://sketchfab.com/renderpeople",
+      "url": "https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUid": "dc448c3be0e74f96a55fb475a13433cf",
+      "contribution": "Scanned body, hair, shoes, clothing geometry, photographic atlas and original skin weights."
+    },
+    {
+      "id": "Carla",
+      "title": "Carla Rigged 001 - Rigged 3D Business Women",
+      "artist": "Renderpeople",
+      "artistUrl": "https://sketchfab.com/renderpeople",
+      "url": "https://sketchfab.com/3d-models/carla-rigged-001-rigged-3d-business-women-acf520f450d14dd799f98a6fede3edf5",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUid": "acf520f450d14dd799f98a6fede3edf5",
+      "contribution": "Scanned body, hair, shoes, clothing geometry, photographic atlas and original skin weights."
+    },
+    {
+      "id": "Xiaoguang",
+      "title": "Xiaoguang with Headphone",
+      "artist": "yuntian",
+      "artistUrl": "https://sketchfab.com/yuntian",
+      "url": "https://sketchfab.com/3d-models/xiaoguang-with-headphone-2cb84af6ca9f453583062955b328bc89",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUid": "2cb84af6ca9f453583062955b328bc89",
+      "contribution": "Author-described Chinese girl. Low-frequency face relief fitted to nose, cheeks and brow, protecting the destination eyes and lips."
+    },
+    {
+      "id": "Xiaoya",
+      "title": "010 小雅姐姐",
+      "artist": "顧士傑",
+      "artistUrl": "https://sketchfab.com/guj65536",
+      "url": "https://sketchfab.com/3d-models/010-d155a3121c9e493786a02198abff13ff",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUid": "d155a3121c9e493786a02198abff13ff",
+      "contribution": "Portrait surface and facial texture used for registration. Additional lower-leg geometry fitted to the existing heels on the skirt variant. The artist does not specify nationality, location or capture method."
+    },
+    {
+      "id": "PlaidSkirt",
+      "title": "Plaid Gothic Mini Skirt",
+      "artist": "Yasmany Batista",
+      "artistUrl": "https://sketchfab.com/Yazz_ll",
+      "url": "https://sketchfab.com/3d-models/plaid-gothic-mini-skirt-7a1869479e58422b84ad18533b5b4439",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUid": "7a1869479e58422b84ad18533b5b4439",
+      "contribution": "Digital pattern and retopology created in Marvelous Designer, red and charcoal tartan, buckles and chain. Fitted, reweighted and compressed for the game."
+    }
+  ],
+  "assets": [
+    {
+      "id": "sophia",
+      "file": "tied-knit.glb",
+      "bytes": 1763508,
+      "sha256": "d651ed216cd855f9bd67a78864c33b0314d5989cfa022fd4be1346127b14dc09",
+      "triangles": 21968,
+      "heightM": 1.7216,
+      "primitives": 4,
+      "images": [
+        [
+          2048,
+          2048
+        ],
+        [
+          768,
+          768
+        ]
+      ],
+      "sources": [
+        "Sophia",
+        "Xiaoguang",
+        "Xiaoya"
+      ],
+      "changes": "Fitted two portrait references to real eye centres, blended complexion and facial relief, resampled wardrobe to 2K, gently darkened the scanned curl highlights, retained original face openings and lowered the arms.",
+      "sourceExport": "pedestrian-female-sophia.glb"
+    },
+    {
+      "id": "carla",
+      "file": "cropped-trousers.glb",
+      "bytes": 1977996,
+      "sha256": "b89ae400e910bd1ce7d6e0733de17ef93c0e2fce8ef1c91d00139844af4e0dc7",
+      "triangles": 23729,
+      "heightM": 1.7307,
+      "primitives": 4,
+      "images": [
+        [
+          2048,
+          2048
+        ],
+        [
+          768,
+          768
+        ]
+      ],
+      "sources": [
+        "Carla",
+        "Xiaoguang",
+        "Xiaoya"
+      ],
+      "changes": "Fitted two portrait references, retained hair, shoes and original cropped grey trousers, resampled textures, lowered arms and retargeted bind pose.",
+      "sourceExport": "pedestrian-female-carla.glb"
+    },
+    {
+      "id": "carla-skirt",
+      "file": "plaid-skirt.glb",
+      "bytes": 2640456,
+      "sha256": "5159493c14e697ea1ef42f39ba567092c651ced6c9dc4c90461da14b78aa4993",
+      "triangles": 30506,
+      "heightM": 1.7307,
+      "primitives": 6,
+      "images": [
+        [
+          2048,
+          2048
+        ],
+        [
+          768,
+          768
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "sources": [
+        "Carla",
+        "Xiaoguang",
+        "Xiaoya",
+        "PlaidSkirt"
+      ],
+      "changes": "Independent outfit, retaining the scanned blazer, hair, high heels and portrait, replacing the crop trousers with a separately licensed Marvelous Designer pleated skirt and fitted donor calves, reshading hosiery and weighting the skirt and legs.",
+      "sourceExport": "pedestrian-female-carla-skirt.glb"
+    }
+  ],
+  "proportions": "Meter units, ground y=0, +Z forward, +X anatomical left. 17 identity-rotation bind joints. Four weights maximum. Rigid same-side support foot for every sole vertex below 60 mm. Garment scalar is 0 non-recolorable, 1 outer/upper garment, 2 pants or skirt.",
+  "provenance": "Renderpeople uses studio photogrammetry of live subjects. The adapted figures are composite digital pedestrians. Yuntian explicitly describes the source portrait as a Chinese girl. 顧士傑 identifies the portrait subject as 小雅姐姐. No Shanghai residency or street-capture claim is established for these assets.",
+  "scanProductionSource": "https://renderpeople.com/free-3d-people/"
+}

@@ -1,0 +1,107 @@
+{
+  "route": "north-suzhou",
+  "name": "北苏州路",
+  "coordinateSystem": "WGS84 → 本地米制坐标（东、向南）；GLB Y 向上；glTF 根位置需平移 track.siteOrigin。",
+  "geometry": {
+    "attribution": "© OpenStreetMap contributors",
+    "surveyDate": "2026-11-29",
+    "license": "Open Database License 1.0",
+    "copyright": "https://www.openstreetmap.org/copyright",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "roadWayIds": [
+      177579659,
+      177579664,
+      177579674,
+      47438461,
+      11762853,
+      1383666947,
+      441752330
+    ],
+    "buildingWayIds": [
+      11629370,
+      15676167,
+      73897418,
+      488961017
+    ],
+    "buildingSourcePattern": "https://www.openstreetmap.org/way/{id}"
+  },
+  "landmarkTreatment": "地标模型依照 WGS84 实际建筑轮廓与街道朝向重建。比例、墙身结构、屋顶、立面光照及重复门窗为适应移动端有简化。实拍纹理仅用于下列建模所列范围。上海邮政总局（实址、沿河巨柱与转角钟塔）、上海大厦（逐层收分）、河滨大楼（曲折楼座）、四行仓库（窗带及西墙）、外白渡桥（双跨不等高钢桁架）、四川路桥（钢筋混凝土梁桥）、浙江路桥（鱼腹形钢桁架）。桥梁横断面、钟面指针、雕塑、西墙弹痕分布为视觉近似。",
+  "photoTextures": [
+    {
+      "title": "上海邮政天潼路一面.jpg",
+      "author": "Legolas1024",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E5%A4%A9%E6%BD%BC%E8%B7%AF%E4%B8%80%E9%9D%A2.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "changes": "校正天潼路北立面的红砖窗列，重复于临天潼路一面。",
+      "glbMaterials": [
+        "post-north"
+      ]
+    },
+    {
+      "title": "上海邮政总局大楼2019.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E9%82%AE%E6%94%BF%E6%80%BB%E5%B1%80%E5%A4%A7%E6%A5%BC2019.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "裁切并透视校正邮政总局临河柱廊两开间及转角入口，重复于墙身。",
+      "glbMaterials": [
+        "post",
+        "post-portal"
+      ]
+    },
+    {
+      "title": "20112-Shanghai, Broadway Mansions.jpg",
+      "author": "xiquinhosilva",
+      "url": "https://commons.wikimedia.org/wiki/File:20112-Shanghai,_Broadway_Mansions.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "changes": "裁切并校正一组上海大厦窗列，用于分层体量。",
+      "glbMaterials": [
+        "hotel-window"
+      ]
+    },
+    {
+      "title": "2026-10-04 Sihang Warehouse 四行仓库 04.jpg",
+      "author": "源義信",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-10-04_Sihang_Warehouse_%E5%9B%9B%E8%A1%8C%E4%BB%93%E5%BA%93_04.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "裁切四行仓库立面钢窗及混凝土边框，重复于对应立面。",
+      "glbMaterials": [
+        "warehouse"
+      ]
+    }
+  ],
+  "architecturalReferences": [
+    {
+      "title": "OpenStreetMap contributors · WGS84 道路中心线、行驶方向与建筑轮廓（ODbL 1.0）",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "title": "上海市文旅局 · 上海邮政博物馆",
+      "url": "https://cmp.whlyj.sh.gov.cn/CMP/tpr_view.ac?id=4f75ea673ae6452abe43043aef89b96a"
+    },
+    {
+      "title": "虹口区人民政府 · 外白渡桥",
+      "url": "https://www.shhk.gov.cn/zjhk/001003/001003002/20140902/531261f0-e8d2-4737-84c4-4a7b7fff147f.html"
+    },
+    {
+      "title": "上海建设交通 · 苏州河桥梁",
+      "url": "https://www.shjsjtdw.cn/node2/n59/u1ai15463.html"
+    },
+    {
+      "title": "上海科学技术出版社 · 浙江路桥大修工程纪实",
+      "url": "https://www.sstp.com.cn/index.php/hotbook/1715.html"
+    },
+    {
+      "title": "上海市政府 · 四行仓库抗战纪念馆",
+      "url": "https://www.shanghai.gov.cn/jingan/index.html"
+    },
+    {
+      "title": "上海市文旅局 · 邮政总局U形布局、沿街柱式及中庭",
+      "url": "https://whlyj.sh.gov.cn/gqfc/20230217/a9d7592da7d243df89e4c76251b2d174.html"
+    }
+  ],
+  "textureAttribution": "纹理署名对应内嵌在 glTF 的 JPEG 贴图。对实拍照片的裁切、透视校正、重复贴图等有标注；所有 CC BY-SA 纹理改编继续使用原署名与相同许可证。"
+}

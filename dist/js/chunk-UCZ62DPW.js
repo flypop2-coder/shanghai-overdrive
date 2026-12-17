@@ -1,0 +1,1 @@
+import{e as o}from"./chunk-5IPHNLNB.js";var a,n="?v=b1706c246968";function _(){return a??(a=o("assets/city-world/landmarks/catalog.json"+n).then(({entries:t})=>t).catch(t=>{throw a=null,t}))}export{_ as a};

@@ -1,0 +1,33 @@
+{
+  "referenceImagery": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+  "mapSources": "OSM © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Shanghai OSM PBF 2026-11-29.",
+  "churchImageRights": "Fanlight crop from 上海圣母大堂(主体).jpg, Forgetmyself (2011), image processing by Чръный человек (2017). Photographic crop and adapted church mesh CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/. OSM plan © OpenStreetMap contributors, ODbL.",
+  "buildings": {
+    "church": {
+      "name": "新乐路东正教堂 · 圣母大堂",
+      "notes": "Footprint is OSM way 206602289. Five drums and domes, pale arched gables, dark metal cladding and gold finials reconstructed from street photographs. The reported historical overall height is 35 m; individual drum and trim dimensions are estimates. The fanlight is a cropped licensed photograph.",
+      "references": [
+        "https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhqz/2015/12/07/d_105667.html",
+        "https://mospat.ru/ru/news/51479/",
+        "https://commons.wikimedia.org/wiki/File:上海圣母大堂(主体).jpg",
+        "https://whlyj.sh.gov.cn/cmsres/1a/1a4769b5ccca4fe69f258cb217a463aa/d6ef3920b48ce0de4be34a048c978fd5.pdf#page=51"
+      ]
+    },
+    "garden": {
+      "name": "长乐路570弄 · 蒲园",
+      "notes": "All nine OSM building outlines within the mapped Pu Yuan residential boundary are separate. Buff roughcast, turned columns, tiled hips, balcony railings and the polygonal window follow published Pu Yuan photographs. Individual openings, roof ridges, railing patterns and facade heights are architectural approximations.",
+      "references": [
+        "https://fgj.sh.gov.cn/yxlsjzcs/20200331/2447d47b3e2947bfba7c64ed04a758a7.html",
+        "https://www.virtualshanghai.net/Asset/Source/bnBook_ID-1959_No-01.pdf#page=70"
+      ]
+    },
+    "library": {
+      "name": "合众图书馆旧址 · 上海图书馆家谱馆",
+      "notes": "Three storeys and an open lightwell follow the library’s 2025 rooftop photograph. The corner projection, red tile roof ridges, pale street elevations and three vertical window bays use the same source. The outer and inner rings were read from the 2026 Shanghai municipal orthophoto. Heights and individual windows are estimated.",
+      "references": [
+        "https://www.library.sh.cn/special/GenealogyLibrary/",
+        "https://www.ccphistory.org.cn/shds/shhm/content/806e2750-cca8-4590-a0ea-26600d10b891.html"
+      ]
+    }
+  }
+}

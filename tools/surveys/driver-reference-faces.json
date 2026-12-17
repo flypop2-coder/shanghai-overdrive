@@ -1,0 +1,108 @@
+{
+  "calibration": "The four 478-point bind surfaces were detected with MediaPipe Face Mesh in 720 px orthographic front projections, 0.28 m square, centred on each nose and looking along -Z in source GLB coordinates. Landmark XY units are pixels; relative Z uses the same scale. They are derived from the four credited driver scan meshes. Scan names match the geometry and texture registration in driver-sculpt.js.",
+  "portraits": [
+    {
+      "id": "irene",
+      "gender": "female",
+      "label": "裴珠泫",
+      "file": "250320 레드벨벳 Irene UGG Photo Call.jpg",
+      "author": "티비텐 (TV10)",
+      "commons": "https://commons.wikimedia.org/wiki/File:250320_%EB%A0%88%EB%93%9C%EB%B2%A8%EB%B2%B3_Irene_UGG_Photo_Call.jpg",
+      "creatorSource": "https://www.youtube.com/watch?v=SWhG5CGjM3o",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d1/250320_%EB%A0%88%EB%93%9C%EB%B2%A8%EB%B2%B3_Irene_UGG_Photo_Call.jpg",
+      "sha256": "7f900234d5a6e053d92a38d24c2fb128489ae7875a4c7549c38c87c120dbff66",
+      "attribution": "K-POPIT 케이팝잇"
+    },
+    {
+      "id": "sehun",
+      "gender": "male",
+      "label": "吴世勋",
+      "file": "Oh Se-hun at Seoul Fashion Week on March 24, 2019 (2).png",
+      "author": "Dispatch",
+      "commons": "https://commons.wikimedia.org/wiki/File:Oh_Se-hun_at_Seoul_Fashion_Week_on_March_24,_2019_(2).png",
+      "creatorSource": "https://www.youtube.com/watch?v=r4FkweVn1zA",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Oh_Se-hun_at_Seoul_Fashion_Week_on_March_24%2C_2019_%282%29.png",
+      "sha256": "9c86d90ff3b4ed72d525ab2806050b924604082f37f6d0d5f7bcc757d59281a2"
+    },
+    {
+      "id": "yifei",
+      "gender": "female",
+      "label": "刘亦菲",
+      "file": "Liu Yifei Portrait1.jpg",
+      "author": "刘亦菲吧官方",
+      "commons": "https://commons.wikimedia.org/wiki/File:Liu_Yifei_Portrait1.jpg",
+      "creatorSource": "https://bdliuyifeiba.lofter.com/post/1cd86ed8_eec069c",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Liu_Yifei_Portrait1.jpg",
+      "sha256": "74c169aa02200b3b8c4727ba24087cb88130a93a066aa521817372888c42d305",
+      "rightEdgeOcclusion": [
+        [
+          0,
+          1.2
+        ],
+        [
+          0.33,
+          1.005
+        ],
+        [
+          0.436,
+          0.966
+        ],
+        [
+          0.596,
+          0.913
+        ],
+        [
+          0.675,
+          0.892
+        ],
+        [
+          0.715,
+          0.848
+        ],
+        [
+          0.736,
+          0.788
+        ],
+        [
+          0.776,
+          0.747
+        ],
+        [
+          0.823,
+          0.707
+        ],
+        [
+          0.913,
+          0.645
+        ],
+        [
+          0.974,
+          0.603
+        ],
+        [
+          1,
+          0.58
+        ]
+      ]
+    },
+    {
+      "id": "karina",
+      "gender": "female",
+      "label": "柳智敏",
+      "file": "240906 Karina at Musinsa Beauty Festa.jpg",
+      "author": "K-POPIT 케이팝잇",
+      "commons": "https://commons.wikimedia.org/wiki/File:240906_Karina_at_Musinsa_Beauty_Festa.jpg",
+      "creatorSource": "https://m.youtube.com/watch?v=W5OMg-T_mmA",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/240906_Karina_at_Musinsa_Beauty_Festa.jpg",
+      "sha256": "4d966d0e94886b8af37feb24d82c6f2eefc147048c41dcfe48c4203d9d0518d6"
+    }
+  ]
+}

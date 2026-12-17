@@ -1,0 +1,321 @@
+{
+  "id": "yanan-west-longemont",
+  "name": "上海龙之梦大酒店",
+  "street": "延安西路1116号 · 番禺路",
+  "origin": [
+    -6672.63,
+    1463.72
+  ],
+  "replaceIds": [
+    297874798
+  ],
+  "arrival": {
+    "point": [
+      -6723,
+      1459
+    ],
+    "street": "延安西路 · 番禺路"
+  },
+  "floors": [
+    {
+      "name": "酒店与办公主楼",
+      "floorsAboveGround": 53,
+      "height": 218,
+      "heightBasis": "Architectural top, including the sloping glazed crown",
+      "source": "https://www.skyscrapercenter.com/index.php/building/shanghai-longemont-hotel/1293",
+      "use": "Arquitectonica specifies 27 office levels below the hotel; the transfer, facade setbacks and crown are modeled separately."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Arquitectonica · Longemont Hotel and Office Tower",
+      "url": "https://arquitectonica.com/architecture/project/longemont-hotel-and-office-tower/",
+      "use": "Project architect. Four photographs, stepped silhouette, 27 office floors, two glass and spandrel treatments, diagonal night light."
+    },
+    {
+      "name": "上海龙之梦大酒店 · 官方网站",
+      "url": "https://www.thelongemonthotels.com/zh.html",
+      "use": "Current address, 53 storeys, street-side entrance and podium photographs."
+    },
+    {
+      "name": "CTBUH / Council on Vertical Urbanism · Shanghai Longemont Hotel",
+      "url": "https://www.skyscrapercenter.com/index.php/building/shanghai-longemont-hotel/1293",
+      "use": "218 m architectural top, 53 floors; independent daytime images including canopy."
+    },
+    {
+      "name": "上海长宁 · 延安高架常态与节庆实景",
+      "url": "https://www.shcn.gov.cn/col6988/20250923/1299108.html",
+      "use": "District landscape authority's 2025 images. The hotel is a lit landmark at the bend."
+    },
+    {
+      "name": "OpenStreetMap · 龙之梦大酒店",
+      "url": "https://www.openstreetmap.org/way/297874798",
+      "use": "Street-parallel 85.2 by 48.1 m envelope. Separate neighbouring Changfeng tower is retained."
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 年正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "use": "Level 18 in CGCS2000. Cross-check road-side limits, roofs, terrace setbacks and skylight locations. The high roofs have relief displacement; municipal pixels are not distributed."
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Independent aerial reference, level 19. Check ground anchors against opposite apparent high-roof displacement."
+    },
+    {
+      "name": "上海市绿化和市容管理局 · 延安高架沿线景观照明方案与实施导则",
+      "url": "https://lhsr.sh.gov.cn/cmsres/47/47d40e75dc9f43afb9fc8fa1a5bdf488/c0450514c2a40f3bd24b3c89fb948ce3.pdf",
+      "use": "Normal-operation lighting and separate special-event proposals. PDF pages 15–17, 23–24, 67, 69, 74–75. An illustrated proposal is not a survey of occupied rooms."
+    }
+  ],
+  "accuracy": "建筑总高、地上层数和办公酒店的上下关系有资料记录。折面转折、入口、屋面板块和灯具分布按建筑师照片与航片复建，非逐窗实测。",
+  "bounds": [
+    -6714.42,
+    1414.81,
+    -6630.86,
+    1512.65
+  ],
+  "walls": [
+    [
+      0,
+      26,
+      [
+        [
+          -6672.85,
+          1414.81
+        ],
+        [
+          -6714.419,
+          1489.181
+        ],
+        [
+          -6672.433,
+          1512.649
+        ],
+        [
+          -6630.864,
+          1438.278
+        ]
+      ],
+      []
+    ],
+    [
+      26,
+      113.5,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6713.266,
+          1488.451
+        ],
+        [
+          -6672.895,
+          1511.016
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ],
+    [
+      113.5,
+      126.2,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6713.266,
+          1488.451
+        ],
+        [
+          -6672.895,
+          1511.016
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ],
+    [
+      126.2,
+      177.2,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6708.094,
+          1479.198
+        ],
+        [
+          -6667.723,
+          1501.763
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ],
+    [
+      177.2,
+      183.2,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6708.094,
+          1479.198
+        ],
+        [
+          -6667.723,
+          1501.763
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ],
+    [
+      183.2,
+      204.2,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6703.411,
+          1470.818
+        ],
+        [
+          -6663.039,
+          1493.384
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ],
+    [
+      204.2,
+      218,
+      [
+        [
+          -6687.408,
+          1442.187
+        ],
+        [
+          -6703.069,
+          1470.207
+        ],
+        [
+          -6662.697,
+          1492.772
+        ],
+        [
+          -6647.036,
+          1464.752
+        ]
+      ],
+      []
+    ]
+  ],
+  "facadeProfiles": {
+    "龙之梦 · 双幕墙与客房": {
+      "levels": [
+        0.0,
+        5.8,
+        9.84,
+        13.88,
+        17.92,
+        21.96,
+        26.0,
+        30.214,
+        34.429,
+        38.643,
+        42.857,
+        47.071,
+        51.286,
+        55.5,
+        59.714,
+        63.929,
+        68.143,
+        72.357,
+        76.571,
+        80.786,
+        85.0,
+        89.214,
+        93.429,
+        97.643,
+        101.857,
+        106.071,
+        110.286,
+        114.5,
+        118.235,
+        121.971,
+        125.706,
+        129.441,
+        133.176,
+        136.912,
+        140.647,
+        144.382,
+        148.118,
+        151.853,
+        155.588,
+        159.324,
+        163.059,
+        166.794,
+        170.529,
+        174.265,
+        178.0,
+        180.911,
+        183.822,
+        186.733,
+        189.644,
+        192.556,
+        195.467,
+        198.378,
+        201.289,
+        204.2
+      ],
+      "top": 218,
+      "baysPerReferenceSpan": 33,
+      "referenceSpan": 53.5
+    },
+    "龙之梦 · 大堂与宴会层": {
+      "levels": [
+        0.0,
+        5.8,
+        9.84,
+        13.88,
+        17.92,
+        21.96,
+        26.0
+      ],
+      "top": 26.0,
+      "baysPerReferenceSpan": 30,
+      "referenceSpan": 54
+    }
+  },
+  "projection": "WGS84 121.496E, 31.226N; X east, Z south. All dimensions in metres.",
+  "sha256": "5f210f5ee4500494c6a30676cc655b8973a70e742250b72744338b7ebc1fcafc",
+  "license": "Original game mesh and procedural texture artwork; OSM building footprints © OpenStreetMap contributors, ODbL 1.0. Reference images are not embedded."
+}

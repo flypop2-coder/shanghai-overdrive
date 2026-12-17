@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>浦东国际机场 · 地图、实景与模型来源</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:36px 22px 70px;background:#151c20;color:#eff1ed;font:16px/1.72 system-ui,sans-serif}h1,h2{line-height:1.35}h2{font-size:1.3rem;margin-top:2rem}p{color:#c9d1d1}a{color:#d1e8a0;text-underline-offset:3px}
+</style><main><a href="../../../?course=pudong-airport">返回浦东机场赛道</a><h1>上海浦东国际机场</h1>
+<h2>跑道、滑行道和停机坪</h2>
+<p>地面取自 CaptainHachiman 等作者提交的 ZSPD 开放机场场景第 107148 版，按上海地图坐标重新配准。保留跑道方向与宽度、滑行区道面轮廓、弧形引导线、机位朝向和标牌资料。第五跑道 15/33 按 45 米跑道净宽绘制，含两侧道肩的铺装更宽。关闭涂记按所参照影像表现，灯光和机位使用均为游戏场景配置。</p>
+<p><a href="https://gateway.x-plane.com/airports/ZSPD/show">X-Plane Scenery Gateway 机场原件</a> · <a href="airfield-source.zip">原始机场数据、许可证与转换方法</a> · <a href="airfield.json">游戏机场平面资料</a> · <a href="https://www.shanghaiairport.com/uploadfiles/2024/08/20240805170511033.pdf#page=14">机场集团总体规划示意及货运区图</a></p>
+<h2>航站楼、卫星厅、廊桥与塔台</h2>
+<p>旧版的航站楼模型由 FlightGear 上海浦东机场的航站楼外景替换。卫星厅按地图轮廓、设计方的航拍和建筑照片重建，表现 S1、S2 的屋面、玻璃幕墙及其与停机坪的关系。航站区几何和贴图针对实时游戏做了优化。</p>
+<p><a href="https://github.com/20161229a/ZSPD">FlightGear ZSPD 原模型</a> · <a href="terminal-model-source.tar.xz">建筑原件、贴图与对应源码</a> · <a href="terminals.json">航站区模型署名与测绘记录</a> · <a href="https://www.shanghaiairport.com/xwg/info_itemid_18885.html">上海机场集团卫星厅介绍与照片</a> · <a href="https://rshp.com/projects/transport/pudong-airport-satellite/">RSHP 浦东卫星厅</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 地理数据和许可</a></p>
+<h2>机坪客机</h2>
+<p>停机客机采用网上发布的 FlightGear AI 原始模型和相应航司涂装。型号、翼展等级、停靠朝向与地面姿态分别处理。机型和航司的组合是静态场景布置。东航 A320 使用原模型附带的历史涂装。</p>
+<p><a href="aircraft/credits.html">机型、航司涂装、尺寸与许可</a> · <a href="aircraft/flightgear-source.tar.xz">客机原件及对应源码</a></p>
+<h2>机场地表与外围货运区</h2>
+<p>机场周围地表采用 2026 年 10 月 31 日 Sentinel-2 真彩色影像，原始分辨率为 10 米，重新投影至游戏坐标。Contains modified Copernicus Sentinel data 2026. 货运和维修建筑按 OSM 足迹绘制，缺少高度标注的库房按建筑用途估算。</p>
+<p><a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_51RUQ_20261031_0_L2A">原始卫星影像目录</a> · <a href="ground-layout.json">机场地面和外围建筑记录</a></p>
+<h2>南区机库与四期工程</h2>
+<p>东航两座机库和上海波音新机库沿用地图建筑轮廓，门面朝向参照航片，东航外观参照运营方实拍。波音大厅有 200 米单跨及八扇大门。T3 双主楼、施工平台、屋盖和高架车道按市测绘影像及 2026 年施工报道近似重建。梁柱分格、机械位置、玻璃分格及夜间开灯情况属于外观重建。</p>
+<p><a href="south-survey.json">机库地图轮廓</a> · <a href="https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer">上海市 2026 正射影像</a> · <a href="https://www.shanghaiairport.com/xwg/info_itemid_44444.html">机场集团波音新机库照片与尺度</a> · <a href="https://www.ceairgroup.com/ceairgroup/xwzx_158/dhxw_159/202609/t20260907_30391.html">东航机库实拍</a> · <a href="https://kab.sww.sh.gov.cn/xwzx/001001/20261019/010843b5-9dd1-4672-a786-793e412837a9.html">T3 国际主楼钢屋盖施工照片</a> · <a href="https://www.shanghaiairport.com/xwg/info_itemid_40550.html">机场集团 T3 双主楼布局</a></p>
+</main></html>

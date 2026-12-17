@@ -1,0 +1,107 @@
+{
+  "method": "OpenAI built-in ImageGen",
+  "images": [
+    {
+      "file": "bund-night.webp",
+      "use": "游戏开场横屏封面",
+      "prompt": "Use case: ads-marketing. Asset type: wide cinematic background photograph for the main menu of a premium Shanghai street-racing videogame. Create an ultra-wide landscape composition, ideally 2.7:1, 3072 x 1152. A large, vividly glossy Rosso Corsa red Ferrari SF90 XX Stradale with its distinctive fixed rear wing, dark carbon aero and black wheels, racing on wet asphalt at Shanghai's Bund at blue hour just after a summer rain. View in a low, very dramatic front three-quarter rolling tracking shot, car pointing to the LEFT toward camera, the full car entirely within x=45% to 91% of frame and y=39% to 84%, large crisp front, wide poised stance. The open left 36% is atmospheric dark asphalt with soft gold light streaks and receding Bund waterfront, low detail, reserved for a title we will overlay ourselves. Across the river, the real Shanghai Lujiazui skyline is recognizable along the entire upper background with the pink-red double spheres of the Oriental Pearl Tower near 56% of the image, Jin Mao, Shanghai World Financial Center and spiraling Shanghai Tower towards the right; high-rise windows, soft lavender-indigo and cobalt twilight sky, soft amber street lamps, cool blue reflections, ivory LED headlights, subtly panning motion blur lights, tire spray, strong realistic highlights on sculpted red paint, expensive videogame cover art aesthetic grounded in automotive editorial photography. Real clear separation of glossy car from road. A bold sweeping roadway, no motion blur on car body. High contrast and vivid, with lifted midtones on the car and colorful luminous skyline, not too dark. NO typography, NO UI, NO text, no watermarks, no graphic overlays, no signs spelling anything. Produce a photograph only."
+    },
+    {
+      "file": "bund-mobile.webp",
+      "use": "游戏开场竖屏封面",
+      "prompt": "Create a PORTRAIT mobile cover-art adaptation of this blue-hour Shanghai automotive photograph, 4:5 vertical format. Preserve the subject, vividly glossy red Ferrari SF90 XX Stradale with black wheels and black fixed rear wing, rolling on the rain-slick riverfront road toward the left, the same high-budget cinematic photographic look, the accurate illuminated Shanghai Lujiazui skyline with pink Oriental Pearl Tower, electric blue/lavender sky and warm amber city lights. RECOMPOSE FOR VERTICAL: pull the camera much farther back so the ENTIRE red sports car including front bumper, wheels, tail and wing fits inside the portrait frame at x=5% to 94%, around y=50% to 73%. Front three-quarter low composition. The skyline is visible above it (Oriental Pearl 72% across near right, other skyscrapers on right), the top-left quarter is dark blue open sky/tree shadow providing negative space for our interface title, the bottom 20% is dark glossy wet pavement with restrained amber streetlight reflections for our controls. Rich red body highlights, sharp premium automotive detail, impart motion with soft light trails on the wet ground. Absolutely NO text, logos superimposed, labels, interface, numbers, watermarks or graphics. A beautiful photograph only."
+    },
+    {
+      "file": "skyline.webp",
+      "use": "加载界面背景",
+      "prompt": "Use case: photorealistic-natural. Asset type: wide panoramic background plate for a Shanghai night-time 3D racing game. Create a 3:1 ultra-wide uninterrupted panorama of Lujiazui at blue hour as seen from Shanghai's Bund waterfront. View straight outward across the Huangpu River, no street and no cars. Skyline concentrated in the LOWER 65 percent of the image, a continuous bank of skyscrapers and urban texture extending all the way off both edges of the image. Pearl Tower accurately rendered with two illuminated pink-red spheres left of centre, Jin Mao and Shanghai World Financial Center and Shanghai Tower around center-right, short golden-lit Bund waterfront buildings and many dense middle-height silver-blue illuminated office windows across whole horizon. Thin band of reflective dark river in bottom 10 percent with reflected purple and warm amber city lights, navy-to-blue-violet twilight sky above with subtle evening clouds. Photographic realistic high budget videogame environment art, cinematic saturated deep teal blue shadows, amber streetlamps, pale blue glass towers, dark tranquil urban mood. Bright distinguishable landmark silhouettes. Distant view, no large foreground objects, no people, no traffic, no boats in the foreground, no racing UI, no HUD, no map, no text, no watermark."
+    }
+  ],
+  "modelPreviews": [
+    {
+      "file": "sf90-card.webp",
+      "source": "models/sf90.glb",
+      "method": "Blender Cycles render of the same vehicle used in the game"
+    },
+    {
+      "file": "jesko-card.webp",
+      "source": "models/jesko.glb",
+      "method": "Blender Cycles render of the same vehicle used in the game"
+    },
+    {
+      "file": "812-card.webp",
+      "source": "models/812.glb",
+      "method": "Blender Cycles render of the same vehicle used in the game"
+    },
+    {
+      "file": "revuelto-card.webp",
+      "source": "models/revuelto.glb",
+      "method": "Blender Cycles render of the same vehicle used in the game"
+    }
+  ],
+  "homeGarage": {
+    "interior": {
+      "file": "models/north-bund-garage.glb",
+      "method": "Blender 4.5, metre-scale 3D mesh",
+      "source": "tools/build_north_bund_garage.py",
+      "meshCount": 106,
+      "triangleCount": 51628,
+      "description": "北外滩白色展厅，包含浅色矿物地坪、嵌入展位接缝、瓷白墙板、缎面金属、玻璃窗和六块实体柔光板。车模按自身中心旋转。",
+      "materials": [
+        {
+          "name": "Terrazzo Tiles",
+          "authors": [
+            "Amal Kumar"
+          ],
+          "source": "https://polyhaven.com/a/terrazzo_tiles",
+          "license": "CC0 1.0",
+          "scaleMeters": 2,
+          "changes": "从扫描的水磨石砖提取颗粒、法线和粗糙度，调为珍珠白。展厅使用三维板缝和展台边缘。"
+        },
+        {
+          "name": "Concrete",
+          "authors": [
+            "Rob Tuytel"
+          ],
+          "source": "https://polyhaven.com/a/concrete",
+          "license": "CC0 1.0",
+          "scaleMeters": 4
+        }
+      ],
+      "initialStructure": {
+        "file": "models/north-bund-structure.glb",
+        "triangles": 2092,
+        "method": "同一车库导出的轻量三维结构，保留原地坪、墙体、窗和灯的坐标。首帧采用无贴图的 PBR 材质。"
+      },
+      "lighting": {
+        "renderer": "Blender Cycles",
+        "source": "tools/bake_garage_light.py",
+        "atlasPixels": [
+          2048,
+          2048
+        ],
+        "maxSamples": 512,
+        "diffuseBounces": 3,
+        "method": "按实体窗洞、灯具、墙板与陈设计算漫反射与环境遮蔽。游戏实时生成当前车型的接触阴影、车漆环境反射与地坪倒影。"
+      }
+    },
+    "referencePhoto": {
+      "file": "north-bund-window.webp",
+      "title": "Pudong CBD viewed from the North Bund in Shanghai",
+      "author": "David Zhang",
+      "date": "2018-05-03",
+      "source": "https://www.flickr.com/photos/unidisk/27109487787",
+      "catalog": "https://commons.wikimedia.org/wiki/File:Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "changes": "从原图下沿裁去少量前景，缩放并转为 sRGB WebP，以相同许可分发。",
+      "use": "历史取景参考。"
+    },
+    "window": {
+      "file": "models/day-waterfront.glb",
+      "title": "虹口北外滩高阳路滨江眺望陆家嘴，日间三维建筑群",
+      "source": "models/day-waterfront.json",
+      "method": "按实际地标、楼座与黄浦岸线搭建三维场景。水面的倒影由建筑模型生成。"
+    }
+  }
+}

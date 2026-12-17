@@ -1,0 +1,68 @@
+{
+  "title": "北苏州路 · 北岸宝丽嘉酒店前防汛墙中段",
+  "license": "Original mesh adaptation CC BY 4.0; underlying OpenStreetMap ODbL 1.0. Cited reference photographs and municipal orthophoto are not embedded or redistributed.",
+  "alignment": {
+    "way": 8002009,
+    "outline": "https://www.openstreetmap.org/way/8002009",
+    "copyright": "https://www.openstreetmap.org/copyright",
+    "centerlineXZ": [
+      [
+        -1319.84,
+        -2281.08
+      ],
+      [
+        -1303.91,
+        -2282.61
+      ],
+      [
+        -1288.05,
+        -2282.8
+      ],
+      [
+        -1264.26,
+        -2283.37
+      ],
+      [
+        -1257.82,
+        -2283.01
+      ]
+    ],
+    "lengthMetres": 62.11,
+    "stationMetres": [
+      310,
+      374
+    ],
+    "minRoadCentreDistanceApproxMetres": 7.0,
+    "minimumClearanceToSurveyedMotorEdgeMetres": 4.56,
+    "clearanceStationMetres": 373.4,
+    "scope": "Short uninterrupted north-bank frontage west of Zhapu Road Bridge and east of Sichuan Road Bridge. The neighbouring platforms, landings and bridge approaches lie outside this segment."
+  },
+  "evidence": [
+    {
+      "publisher": "上观新闻 / 上海虹口",
+      "title": "热门！在北苏州路街拍成新时尚~",
+      "date": "2023-03-13",
+      "article": "https://sghexport.shobserver.com/html/baijiahao/2023/03/13/981004.html",
+      "photo": "https://sghimages.shobserver.com/img/catch/2023/03/13/fd47d463-2202-4eda-a721-c8f1a9e584fe.jpg",
+      "observed": "The photograph looks from Zhapu Road Bridge toward Sichuan Road Bridge and the post-office clock. The Bellagio facade identifies the north bank. The foreground shows pale solid masonry, a raised coping course, closely fitted stone panels and recurring square posts with caps."
+    },
+    {
+      "publisher": "上海安墨吉建筑规划设计有限公司",
+      "article": "https://www.amj-sh.com/h-nd-31.html",
+      "observed": "The design team documents the pedestrian riverfront reconstruction at this site."
+    },
+    {
+      "publisher": "上海市测绘院 · 天地图上海",
+      "year": "2024",
+      "service": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2024/MapServer",
+      "observed": "North-bank outline and clear span checked independently in the 2024 orthophoto at level 18; no image pixels from the aerial service are shipped."
+    }
+  ],
+  "uncertainty": "The visible wall form and shore position are verified. Pier spacing (about 6.8 m), blocks, coping widths, elevations, colours and joints are estimated from the photographs. Geometry ends before either bridge or an access opening. It is a visual waterside feature only.",
+  "mesh": {
+    "bytes": 78344,
+    "triangles": 984,
+    "materials": 1,
+    "sha256": "8c9d7504632d17eb957d04cae826ad57d3cbce921e0f71d977edd6dc89347194"
+  }
+}

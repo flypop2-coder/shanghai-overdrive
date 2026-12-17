@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "siteOrigin": [
+    -26244,
+    -12565
+  ],
+  "groups": [
+    {
+      "id": "sic-metro-plaza",
+      "name": "上海赛车场站 · 11号线及水景广场",
+      "replaceIds": [
+        121047531,
+        21496622
+      ],
+      "osmNodes": [
+        3116487030,
+        3116487429,
+        3116487430,
+        3116487529,
+        3116487629,
+        3116487729,
+        3116487829,
+        3116488029
+      ],
+      "parkingWays": [
+        157423079,
+        157423080,
+        157423081,
+        157423082
+      ],
+      "bounds": [
+        -26297,
+        -12206,
+        -25876,
+        -11785
+      ],
+      "roots": [
+        0
+      ],
+      "triangles": 10717
+    },
+    {
+      "id": "sic-park-east",
+      "name": "东侧环道停车区",
+      "replaceIds": [],
+      "parkingWays": [
+        156212780,
+        156314836,
+        156314837,
+        156314838,
+        156314841
+      ],
+      "bounds": [
+        -25927,
+        -13265,
+        -25133,
+        -12065
+      ],
+      "roots": [
+        1
+      ],
+      "triangles": 13474
+    },
+    {
+      "id": "sic-park-west",
+      "name": "西侧环道停车区",
+      "replaceIds": [],
+      "parkingWays": [
+        156314834,
+        156315566,
+        156315568,
+        156315570
+      ],
+      "bounds": [
+        -27137,
+        -13219,
+        -26792,
+        -12378
+      ],
+      "roots": [
+        2
+      ],
+      "triangles": 6910
+    },
+    {
+      "id": "sic-park-north",
+      "name": "北侧环道停车区",
+      "replaceIds": [],
+      "parkingWays": [
+        156314835,
+        156314840
+      ],
+      "bounds": [
+        -26347,
+        -13576,
+        -25921,
+        -13278
+      ],
+      "roots": [
+        3
+      ],
+      "triangles": 4156
+    },
+    {
+      "id": "sic-park-south",
+      "name": "南入口地面停车区",
+      "replaceIds": [],
+      "parkingWays": [
+        485553706,
+        1173719771,
+        1173719772
+      ],
+      "gateNodes": [
+        1696428978,
+        10628357667,
+        10628357668
+      ],
+      "bounds": [
+        -26401,
+        -12078,
+        -25002,
+        -11863
+      ],
+      "roots": [
+        4
+      ],
+      "triangles": 9688
+    },
+    {
+      "id": "sic-kart",
+      "name": "上赛卡丁车世界 · 赛道及勤务区",
+      "replaceIds": [
+        157211254,
+        157211255,
+        157211256,
+        164317393,
+        164317421,
+        164317423,
+        329189203
+      ],
+      "courseWays": [
+        329189199,
+        329189200,
+        329189201,
+        329189202,
+        329189204
+      ],
+      "bounds": [
+        -26660,
+        -13207,
+        -26258,
+        -12752
+      ],
+      "roots": [
+        5
+      ],
+      "triangles": 9281
+    },
+    {
+      "id": "sic-services-east",
+      "name": "东侧园区 · 服务建筑",
+      "replaceIds": [
+        156965161,
+        156965173,
+        156965179,
+        156974484,
+        156974486,
+        156974492,
+        156974498,
+        156974502,
+        410741464,
+        156346097
+      ],
+      "bounds": [
+        -25981,
+        -12901,
+        -25315,
+        -12273
+      ],
+      "roots": [
+        6
+      ],
+      "triangles": 2663
+    },
+    {
+      "id": "sic-services-west",
+      "name": "西侧园区 · 服务建筑",
+      "replaceIds": [
+        156974480,
+        156974494,
+        157875743,
+        157875744,
+        157875745,
+        157875749,
+        157875750,
+        157875751,
+        157875752,
+        157875755,
+        157875756,
+        157875758,
+        157875761,
+        157875762,
+        157875772,
+        157875774,
+        157875779
+      ],
+      "bounds": [
+        -26874,
+        -13239,
+        -26404,
+        -12504
+      ],
+      "roots": [
+        7
+      ],
+      "triangles": 2978
+    },
+    {
+      "id": "sic-services-north",
+      "name": "北侧园区 · 服务建筑",
+      "replaceIds": [
+        156974481,
+        156974482,
+        156974490,
+        156974501,
+        156974503,
+        156974504,
+        156974505
+      ],
+      "bounds": [
+        -26416,
+        -13416,
+        -25925,
+        -13047
+      ],
+      "roots": [
+        8
+      ],
+      "triangles": 982
+    },
+    {
+      "id": "sic-services-south",
+      "name": "南侧广场 · 服务建筑",
+      "replaceIds": [
+        156974488,
+        156974495,
+        157272733,
+        158530849,
+        158530851,
+        158530852,
+        158530853
+      ],
+      "bounds": [
+        -25885,
+        -12228,
+        -25362,
+        -12058
+      ],
+      "roots": [
+        9
+      ],
+      "triangles": 1590
+    },
+    {
+      "id": "sic-pec",
+      "name": "上海保时捷体验中心 · 驾驶中心及操控场",
+      "replaceIds": [],
+      "bounds": [
+        -26929,
+        -13509,
+        -26361,
+        -13148
+      ],
+      "roots": [
+        10
+      ],
+      "triangles": 1882
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors · building, lot, kart course and metro geotags, November 2026 extract",
+      "url": "https://www.openstreetmap.org/#map=16/31.3390/121.2168",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2024 正射影像（位置与场地材质参照）",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2024/MapServer"
+    },
+    {
+      "name": "赛事官方导览图",
+      "url": "https://english.shanghai.gov.cn/assets/Download/Shanghai%20International%20Circuit%20Map.pdf"
+    },
+    {
+      "name": "Tilke Kartworld Shanghai design portfolio",
+      "url": "https://tilke.de/wp-content/uploads/2024/12/2024-Portfolio.pdf#page=85"
+    },
+    {
+      "name": "上海市政府：汽车文化节及卡丁车线路资料",
+      "url": "https://english.shanghai.gov.cn/en-SportsEvents/20240412/7066f53ff2e34185b18a3a20bc41cf48.html"
+    },
+    {
+      "name": "Porsche Experience Center Shanghai · official center gallery",
+      "url": "https://pec-shanghai.cn/cn/page/zhongxin"
+    },
+    {
+      "name": "上海保时捷体验中心 · 设计方建筑实景",
+      "url": "https://www.archina.com/index.php?a=show&g=works&id=15622&m=index"
+    },
+    {
+      "name": "上海保时捷体验中心 · 嘉定区",
+      "url": "https://english.jiading.gov.cn/2018-08/16/c_710075.htm"
+    },
+    {
+      "name": "上海赛车场站 1 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._1_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 2 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:L11ShangHaiCircuitExit2.jpg"
+    },
+    {
+      "name": "上海赛车场站 3 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._3_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 4 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._4_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 5 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 6 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._6_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 7 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:Exit_No._7_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg"
+    },
+    {
+      "name": "上海赛车场站 8 号口实景",
+      "url": "https://commons.wikimedia.org/wiki/File:L11ShangHaiCircuitExit8.jpg"
+    }
+  ],
+  "sha256": "8d4afd157718e92ca47f28d0e6b4a212351fcbb33da60835a86a0e0398138844",
+  "accuracy": "Building and parking outlines, kart centerlines and exit positions use OSM. Porsche test areas were placed with 2024 orthophotos. Building elevations, roofs, parked cars and fixtures are visual reconstructions. No official as-built CAD was available."
+}

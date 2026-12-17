@@ -1,0 +1,70 @@
+{
+  "adaptation": "Traffic LODs derived from the original garage models. Exterior surfaces, material/texture colours and wheel pivots sampled, merged and simplified for instanced rendering.",
+  "models": [
+    {
+      "id": "sf90",
+      "name": "2023 Ferrari SF90 XX Stradale",
+      "author": "Ddiaz Design",
+      "source": "https://sketchfab.com/3d-models/2023-ferrari-sf90-xx-stradale-2c80c667232544649328cf3589921bcd",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/sf90.json",
+      "triangles": [
+        13502,
+        1521
+      ]
+    },
+    {
+      "id": "su7",
+      "name": "Xiaomi SU7",
+      "author": "Mona x Supercars / GT Cars: Hyperspeed",
+      "source": "https://sketchfab.com/3d-models/xiaomi-su7-ca2cda599f5341068c992c9f44551bf9",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/su7.json",
+      "triangles": [
+        13472,
+        1518
+      ]
+    },
+    {
+      "id": "visiongt",
+      "name": "Xiaomi Vision Gt",
+      "author": "hartwelkisaka",
+      "source": "https://sketchfab.com/3d-models/xiaomi-vision-gt-a464599492e94e508b999b4775141727",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/visiongt.json",
+      "triangles": [
+        13414,
+        1615
+      ]
+    },
+    {
+      "id": "f488",
+      "name": "Red Ferrari 488 GTB",
+      "author": "RodyYassen",
+      "source": "https://sketchfab.com/3d-models/red-ferrari-488-gtb-9db97175e30f45eeb5ace134c3905df7",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/f488.json",
+      "triangles": [
+        14857,
+        1346
+      ]
+    },
+    {
+      "id": "veyron",
+      "name": "Bugatti Veyron Grand Sport Vitesse 2012 Modified",
+      "author": "mayavir (jktjk)",
+      "source": "https://sketchfab.com/3d-models/bugatti-veyron-grand-sport-vitesse-2012-modified-4bdad1c2f5764a159c3ac0fa164cdc77",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/veyron.json",
+      "triangles": [
+        13512,
+        1647
+      ]
+    }
+  ]
+}

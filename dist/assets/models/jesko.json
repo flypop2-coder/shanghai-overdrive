@@ -1,0 +1,53 @@
+{
+  "id": "jesko",
+  "vehicle": "Koenigsegg Jesko",
+  "variant": "Jesko (high-downforce / Attack bodywork)",
+  "title": "Koenigsegg Jesco",
+  "author": "tdh082",
+  "creator": "tdh082",
+  "authorUrl": "https://sketchfab.com/tdh082",
+  "source": "https://sketchfab.com/3d-models/koenigsegg-jesco-328d8a2b5db14133a1544fe4a371e8c4",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-067/328d8a2b5db14133a1544fe4a371e8c4.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "“Koenigsegg Jesco” by tdh082, licensed under CC BY 4.0. Adapted for Shanghai Overdrive.",
+  "changes": [
+    "Scaled and centered the original full-car mesh for the game.",
+    "Straightened the front wheels and added separate wheel and steering pivots.",
+    "Repainted the body in pearl silver, tuned PBR materials and recompressed embedded textures.",
+    "Fitted the original left seat, upholstery and headrest on their rails for the 1.80 m driver."
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.626,
+    "widthIncludingMirrors": 2.247,
+    "height": 1.202
+  },
+  "paintMaterials": [
+    "WhitePaint"
+  ],
+  "headlightMaterials": [
+    "LightsFrontLed"
+  ],
+  "taillightMaterials": [
+    "LightsBackLed"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.3536,
+  "triangles": 76430,
+  "materials": 22,
+  "embeddedTextures": 4,
+  "bytes": 2665776
+}

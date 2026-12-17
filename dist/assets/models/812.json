@@ -1,0 +1,96 @@
+{
+  "id": "812",
+  "vehicle": "Ferrari 812 Superfast",
+  "variant": "2017 812 Superfast",
+  "title": "812 Superfast 2017",
+  "author": "Galaxy Car Showroom",
+  "creator": "Galaxy Car Showroom",
+  "source": "https://sketchfab.com/3d-models/812-superfast-2017-b212ab08f16e42eebfa945c657fcaff6",
+  "download": "https://github.com/supercar3d/supercar_3D_asssets/tree/5948d1307f673e98aedae591c0d78c834f184713/basic/ferrari/f812",
+  "reference": "https://www.ferrari.com/en-EN/auto/812-superfast",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "812 Superfast 2017 by Galaxy Car Showroom. Adapted under CC BY 4.0.",
+  "changes": [
+    "更换为 Galaxy Car Showroom 的完整车身、座舱、车门和轮组。保留仪表、车标、灯组和轮胎贴图，分别调校车漆、玻璃和金属。",
+    "按原车尺寸校准四轮位置与胎宽，制作分体碳陶盘和固定卡钳。驾驶侧的钣金、门内饰、后视镜和侧窗一起开合。",
+    "依照各灯罩的实测曲面加入四个独立的红色导光环、灯芯反射面，制作尾部型号牌与复合材料扩散器。"
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.65767,
+    "widthIncludingMirrors": 2.12881,
+    "height": 1.27594
+  },
+  "paintMaterials": [
+    "812_RossoScuderia"
+  ],
+  "windowMaterials": [
+    "812_WindowGlass"
+  ],
+  "headlightMaterials": [
+    "812_OpticReflectors"
+  ],
+  "taillightMaterials": [
+    "812_RubyLightGuide",
+    "812_RubyReflector"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.35025,
+  "rearWheelRadiusMeters": 0.36425,
+  "driverDoorNode": "DriverDoor",
+  "driverCabin": {
+    "hinge": "swing",
+    "seat": [
+      -0.398,
+      0.353,
+      0.432
+    ],
+    "wheel": [
+      -0.398,
+      0.815,
+      0.07
+    ],
+    "pivot": [
+      -0.875,
+      0.715,
+      -0.427
+    ],
+    "handle": [
+      -0.965,
+      0.823,
+      0.714
+    ],
+    "ceiling": 1.213,
+    "outside": [
+      -1.55,
+      0,
+      0.66
+    ]
+  },
+  "driverEye": [
+    -0.398,
+    1.063,
+    0.42
+  ],
+  "sourceTriangles": 53604,
+  "sourceAssetSha256": "7a42a9f4fb2603534dc2fd0ef7471e7cdb656d1e8cbf5447d255a92862dbc31a",
+  "triangles": 90610,
+  "materials": 27,
+  "embeddedTextures": 15,
+  "bytes": 3387260,
+  "sha256": "fa8cded1098e714c12be2e722cacc656f4bba98e21c34ff1fe2709a834d27707",
+  "revision": "fa8cded1098e"
+}

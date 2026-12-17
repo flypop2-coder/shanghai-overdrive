@@ -1,0 +1,53 @@
+{
+  "id": "sf90",
+  "vehicle": "Ferrari SF90 XX Stradale",
+  "variant": "SF90 XX Stradale coupe with fixed rear wing",
+  "title": "2023 Ferrari SF90 XX Stradale",
+  "author": "Ddiaz Design",
+  "creator": "Ddiaz Design",
+  "authorUrl": "https://sketchfab.com/ddiaz-design",
+  "source": "https://sketchfab.com/3d-models/2023-ferrari-sf90-xx-stradale-2c80c667232544649328cf3589921bcd",
+  "download": "https://github.com/k41ts/hypercar-garage/blob/5d1580f270225c491f9b20fceda573d0513b9c07/public/models/ferrari-sf90xx.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "“2023 Ferrari SF90 XX Stradale” by Ddiaz Design, CC BY 4.0. The source credits CSR2 and GM25. Adapted for Shanghai Overdrive.",
+  "changes": [
+    "Traced the running-light ribbons on the model’s headlamp and tail-lamp lenses for night driving.",
+    "Kept complete exterior, engine, cabin, brakes and wheel geometry and embedded the 31 original textures.",
+    "Combined 1,097 meshes, centered the body in meters and placed separate wheel and steering pivots.",
+    "Set Rosso Corsa paint and graphite accents, tuned glass and lamps for mobile night racing."
+  ],
+  "front": "+Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.85,
+    "widthIncludingMirrors": 2.307,
+    "height": 1.217
+  },
+  "paintMaterials": [
+    "SF90 XX Rosso Corsa"
+  ],
+  "headlightMaterials": [
+    "SF90 XX LED Headlamps"
+  ],
+  "taillightMaterials": [
+    "SF90 XX LED Tailbar"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.35,
+  "triangles": 152389,
+  "materials": 29,
+  "embeddedTextures": 31,
+  "bytes": 6655088
+}

@@ -1,0 +1,86 @@
+{
+  "vehicle": "九号 Segway eMoped C80",
+  "variant": "Segway eMoped C80 · Lemon, U.S. specification",
+  "title": "九号 Segway eMoped C80 · 车型参考复原",
+  "author": "沪上狂飙 · 三维制作",
+  "creator": "Shanghai Overdrive",
+  "source": "https://store.segway.com/segway-emoped-c80",
+  "authorUrl": "",
+  "modelOrigin": "original",
+  "license": "游戏原创模型",
+  "licenseUrl": null,
+  "attribution": "Original 九号 Segway eMoped C80 reference reconstruction for Shanghai Overdrive. Original mesh and material artwork: Shanghai Overdrive. Vehicle and brand names belong to their respective owners.",
+  "assetType": "original-reference-reconstruction",
+  "referenceUrls": [
+    "https://store.segway.com/segway-emoped-c80",
+    "https://support.segway.com/support_product.php?segcatid=36",
+    "https://store.segway.com/media/wysiwyg/warranty/C80-user-manual-final-version.pdf"
+  ],
+  "wheelCount": 2,
+  "paintMaterials": [
+    "C80 Lemon Yellow"
+  ],
+  "headlightMaterials": [
+    "White headlamp LED",
+    "Position cool LED"
+  ],
+  "taillightMaterials": [
+    "Red tail lens",
+    "Red tail LED"
+  ],
+  "changes": [
+    "依据 C80 说明书前后视和侧视，重建电池舱、低跨黄色外壳、灰色座垫、圆角光环灯、后单摇臂造型、电助力脚踏及后载物架。",
+    "游戏独立建模。公开照片和尺寸图用作外形核对，下载的 GLB 不含第三方照片或厂家 CAD。前叉、大灯外壳、轮组、卡钳及各层外壳均为立体结构。"
+  ],
+  "id": "ninebot",
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 1.589,
+    "widthIncludingMirrors": 0.72,
+    "height": 1.016
+  },
+  "manufacturerDimensionsMeters": {
+    "length": 1.589,
+    "width": 0.72,
+    "height": 1.016
+  },
+  "wheelbaseMeters": 1.15,
+  "wheelNodes": [
+    "Wheel_F",
+    "Wheel_R"
+  ],
+  "steeringNodes": [
+    "Axle_F"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.1897,
+  "rearWheelRadiusMeters": 0.1897,
+  "triangles": 47332,
+  "materials": 30,
+  "embeddedTextures": 1,
+  "bytes": 1130552,
+  "riderFit": {
+    "seat": [
+      0.0,
+      0.7305,
+      0.2135
+    ],
+    "grip": [
+      0.3442,
+      0.9686,
+      -0.2965
+    ],
+    "foot": [
+      0.1074,
+      0.3017,
+      -0.0575
+    ]
+  },
+  "driverEye": [
+    0.0,
+    1.5336,
+    0.1095
+  ]
+}

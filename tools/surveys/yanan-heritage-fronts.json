@@ -1,0 +1,33 @@
+{
+  "coordinateSystem": "Game metres east/south from WGS84 121.496,31.226. Keyed building outlines checked against Shanghai municipality's 2026 orthophotography and the November OSM Shanghai extract.",
+  "sources": {
+    "ortho": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "hospitalFloorAndElevation": "https://www.fudan.edu.cn/2019/0424/c426a95981/page.htm",
+    "hospitalHeight": "https://zjw.sh.gov.cn/cmsres/47/47a4f9d713314b4aab228aeff36adff1/8d8e169fd6426fbdeeae1f012b4930e3.pdf#page=60",
+    "hospitalPlansAndPhotos": "https://www.thepaper.cn/newsDetail_forward_24401489",
+    "hospitalRestoration": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20230406/f40c5b7055bf46d49b23c4f46872ce73.html",
+    "haigOperator": "https://www.radissonhotels.com/zh-cn/hotels/haig-court",
+    "haigConservation": "https://www.shjsjtdw.cn/node2/n59/u1ai15520.html",
+    "haigFacade": "https://www.jingan.gov.cn/rmtzx/003008/003008005/20220218/97dcf8c2-714c-42a1-9e3a-2b11e9a08ed9.html",
+    "haigRestorationAndStoreys": "https://m.thepaper.cn/newsDetail_forward_31078030"
+  },
+  "buildings": [
+    {
+      "id": "yanan-huadong-south", "name": "华东医院南楼（原宏恩医院）", "street": "延安西路", "address": "延安西路221号",
+      "district": "静安区 · 延安西路", "origin": [-5621.48,628.15], "rotation": -15.35,
+      "replaceIds":[1226645404,1226645405],
+      "sourceFootprints":["https://www.openstreetmap.org/way/1226645404","https://www.openstreetmap.org/way/1226645405"],
+      "aboveGroundStoreys":5, "partialStoreys":6, "height":21.88,
+      "basis":"复旦档案记载南楼主体五层、局部六层，中部连廊长18米宽10.5米。上海绿色建筑发展报告记载高度21.88米。按华东院公布的总平与原始底层平面校准两翼、连廊和前立面三个山花的比例，以正射影像辨认实际南翼西端，去掉地图旧方框误含的西侧空地。",
+      "uncertainty":"窗框与矮栏杆重复构件尺寸由照片比例推定。夜间亮窗为表现医院使用的模拟，未取到实测夜间逐窗状态。"
+    },
+    {
+      "id":"huashan-haig-court","name":"海格公寓（原静安宾馆）","street":"华山路","address":"华山路370号",
+      "district":"静安区 · 华山路", "origin":[-5270.55,594.6], "rotation":-14.959438,
+      "replaceIds":[1201053650], "sourceFootprints":["https://www.openstreetmap.org/way/1201053650"],
+      "aboveGroundStoreys":10,"heightEstimate":34.3,
+      "basis":"以华山路370号的十层服务式公寓为准。保留原地图十六点轮廓中的两处北翼，南侧长立面朝向花园；依据修缮记录制作砂浆墙面、窗间墙、筒瓦坡檐、阳台与花园拱门。采用修缮后名称。",
+      "uncertainty":"目前无建筑测量图公开高度，模型总高沿用该地块CNBH估高34.3米。顶部退台、瓦坡、阳台外挑尺寸和夜间有人房间由参考照片和住宅用途近似。"
+    }
+  ]
+}

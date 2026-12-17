@@ -1,0 +1,111 @@
+{
+  "id": "chiron",
+  "vehicle": "Bugatti Chiron",
+  "variant": "Chiron",
+  "title": "Free Bugatti Chiron",
+  "sourceTitle": "Free Bugatti Chiron",
+  "source": "https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18",
+  "download": "https://raw.githubusercontent.com/likhithviewchange30-LLN/3D-Bugatti-website/47548696d1b847b050efad1e3a1d0f778b3451c6/bugatti-site/models/free_bugatti_chiron.zip",
+  "creator": "ALIEEEN",
+  "author": "ALIEEEN",
+  "authorUrl": "https://sketchfab.com/ALIEEEN",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Free Bugatti Chiron by ALIEEEN, CC BY 4.0. Shanghai Overdrive adapted scale and the existing rigid parts for game controls.",
+  "changes": [
+    "Retained all original surfaces, factory-blue and dark-blue paint, complete interior, engine and light assemblies.",
+    "Embedded the author's 11 original JPEG/PNG images without re-encoding, including the instrument, seats, rim, logotype, carbon, grille and headlamp textures.",
+    "Aligned the four original tyre centres to the 2.711 m wheelbase using one uniform scale. Bound the original driver door, wheel and brake groups."
+  ],
+  "reference": "https://newsroom.bugatti.com/models/chiron",
+  "references": [
+    "https://newsroom.bugatti.com/models/chiron",
+    "https://www.youtube.com/watch?v=03p_LyEClcM"
+  ],
+  "sourceSha256": "cef077e51ac052556612609fc0e696af52b83b055bad5c83713959a95fc06be2",
+  "sourceTriangles": 97485,
+  "sourceMeshCount": 89,
+  "preserveOriginalMaterials": true,
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "widthIncludingMirrors": 2.2243,
+    "height": 1.21409,
+    "length": 4.50752
+  },
+  "wheelbaseMeters": 2.711,
+  "paintMaterials": [
+    "Body",
+    "Darker_Parts"
+  ],
+  "windowMaterials": [
+    "Windshield"
+  ],
+  "cockpitHiddenMaterials": [
+    "Windshield"
+  ],
+  "headlightMaterials": [
+    "Headlights-Lights",
+    "Headlights-light"
+  ],
+  "taillightMaterials": [
+    "Tail-light-LIGHT",
+    "Brake-lights"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.36411,
+  "driverDoorNode": "DriverDoor",
+  "driverCabin": {
+    "seat": [
+      -0.39033020737848634,
+      0.35,
+      -0.29707153587541385
+    ],
+    "wheel": [
+      -0.39033020737848634,
+      0.7141573244446285,
+      -0.5880715358754138
+    ],
+    "handle": [
+      -0.953,
+      0.674,
+      0.183
+    ],
+    "outside": [
+      -1.52,
+      0,
+      0.14
+    ],
+    "ceiling": 1.112,
+    "pivot": [
+      -0.8635314946547257,
+      0.8726478476739424,
+      -0.7757017966133345
+    ],
+    "hinge": "swing"
+  },
+  "driverEye": [
+    -0.39033020737848634,
+    0.969,
+    -0.24307153587541386
+  ],
+  "triangles": 97485,
+  "materials": 38,
+  "embeddedTextures": 11,
+  "originalTextureBytes": 2456510,
+  "bytes": 4541496,
+  "sha256": "4aad5e114a53e51d5cc2b7a460a2795b83a1625c2ee616738121f4f63c67be16",
+  "compression": "EXT_meshopt_compression, lossless",
+  "uncompressedBytes": 5394056
+}

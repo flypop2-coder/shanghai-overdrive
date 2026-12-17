@@ -1,0 +1,297 @@
+{
+  "colorSpace": "sRGB",
+  "textureOrigin": "PNG/WebP 左上原点，颜色贴图。THREE.TextureLoader 默认 flipY=true。在材质中启用 RepeatWrapping。",
+  "materials": [
+    {
+      "id": "park-ground",
+      "file": "park-ground.webp",
+      "name": "公园草地与落叶",
+      "repeatMeters": [2, 2],
+      "dimensions": [512, 512],
+      "author": "Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "保留两米见方实物扫描的草叶与地表纹理，按地图标注的地类调色。"
+    },
+    {
+      "id": "granite-paving",
+      "file": "granite-paving.webp",
+      "name": "灰色花岗岩铺装",
+      "repeatMeters": [
+        1.802,
+        1.802
+      ],
+      "author": "Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/granite_tile_03",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "石板用真实石材表面扫描，调整灰度以模拟市政灰石。作为材质样本，铺法依场地变化。",
+      "dimensions": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "slab-paving",
+      "file": "slab-paving.webp",
+      "name": "水泥长方形道板",
+      "repeatMeters": [
+        1.8,
+        1.8
+      ],
+      "author": "Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/concrete_pavement",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "带横竖接缝的实拍道板，按源扫描尺度平铺。",
+      "dimensions": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "grey-brick",
+      "file": "grey-brick.webp",
+      "name": "灰砖灰缝",
+      "repeatMeters": [
+        1.9,
+        1.9
+      ],
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/brick_wall_08",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "砖及砂浆的实物扫描，反映弄堂建筑的砖面材料。未经识别的门窗不由此图确定。",
+      "dimensions": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "lime-render",
+      "file": "lime-render.webp",
+      "name": "粉刷墙面",
+      "repeatMeters": [
+        3.2,
+        3.2
+      ],
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/plastered_wall_04",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "扫描的粉刷外墙表面，微污渍保留。",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "clad-base",
+      "file": "clad-base.webp",
+      "name": "浅色横缝墙板",
+      "repeatMeters": [
+        1.96,
+        1.96
+      ],
+      "author": "Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/exterior_wall_cladding_03",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "根据实物摄影扫描制作的现代裙房墙板，实际位置以楼座立面资料为准。",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "granite-kerb",
+      "file": "granite-kerb.webp",
+      "name": "花岗岩缘石边面",
+      "repeatMeters": [
+        1.0,
+        0.15
+      ],
+      "author": "Charlotte Baglioni",
+      "url": "https://polyhaven.com/a/granite_tile_03",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "从同一花岗岩的实拍表面取样，沿 U 轴排长边，在米制接缝处绘制拼缝。",
+      "dimensions": [
+        720,
+        104
+      ]
+    },
+    {
+      "id": "guide-grey",
+      "file": "guide-grey.webp",
+      "name": "行进盲道",
+      "repeatMeters": [
+        0.3,
+        0.3
+      ],
+      "author": "Mx. Granger",
+      "url": "https://commons.wikimedia.org/wiki/File:Tactile_paving_in_China_3.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "深圳人行道实拍铺材，经透视校正。上海相近铺装的材料样本。行进条纹向 V 轴延伸，游戏采用 30 cm 砖模数。",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "warn-grey",
+      "file": "warn-grey.webp",
+      "name": "提示盲道",
+      "repeatMeters": [
+        0.3,
+        0.3
+      ],
+      "author": "Mx. Granger",
+      "url": "https://commons.wikimedia.org/wiki/File:Tactile_paving_in_China_3.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "深圳人行道实拍铺材，经透视校正。上海相近铺装的材料样本。点型提示面，游戏采用 30 cm 砖模数。",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "guide-ochre",
+      "file": "guide-ochre.webp",
+      "name": "行进盲道",
+      "repeatMeters": [
+        0.3,
+        0.3
+      ],
+      "author": "Mx. Granger",
+      "url": "https://commons.wikimedia.org/wiki/File:Tactile_paving_in_China_2.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "深圳人行道实拍铺材，经透视校正。上海相近铺装的材料样本。行进条纹向 V 轴延伸，游戏采用 30 cm 砖模数。",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "warn-ochre",
+      "file": "warn-ochre.webp",
+      "name": "提示盲道",
+      "repeatMeters": [
+        0.3,
+        0.3
+      ],
+      "author": "Mx. Granger",
+      "url": "https://commons.wikimedia.org/wiki/File:Tactile_paving_in_China_2.jpg",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "notes": "深圳人行道实拍铺材，经透视校正。上海相近铺装的材料样本。点型提示面，游戏采用 30 cm 砖模数。",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "id": "shanghai-clerestory",
+      "name": "愚园路浅色面砖和窄窗",
+      "file": "shanghai-clerestory.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "repeatMeters": [
+        3.04,
+        3.03
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:228_Yuyuan_Road_from_far_view-20220723.jpg",
+      "author": "Shwangtianyuan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photographed": "2022-07-23",
+      "notes": "实拍愚园路228号近邻的浅色小面砖和深窗框。一间窗格的立面样本，未验证其他房子采用相同立面。"
+    },
+    {
+      "id": "shanghai-casement",
+      "name": "涌泉坊粉刷墙、遮阳棚与弄堂窗",
+      "file": "shanghai-casement.webp",
+      "dimensions": [
+        448,
+        512
+      ],
+      "repeatMeters": [
+        3.15,
+        3.26
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Bubbling_Well_Lane_Shanghai.JPG",
+      "author": "Livelikerw",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "photographed": "2014-02-08",
+      "notes": "实拍涌泉坊内部住宅的一间带布遮棚窗，保留真实粉刷肌理。用于同类里弄建筑的代表性立面样本。"
+    },
+    {
+      "id": "shanghai-glass",
+      "name": "上海深色玻璃幕墙与竖梃",
+      "file": "shanghai-glass.webp",
+      "dimensions": [
+        512,
+        512
+      ],
+      "repeatMeters": [
+        12.6,
+        21.5
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:K11_Shanghai_20260417.jpg",
+      "author": "DvTor8303",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "photographed": "2026-04-17",
+      "notes": "相机自延安高架拍摄上海香港新世界大厦。这是幕墙玻璃和细梃的一组立面材料样本，单元尺寸由照片估计。"
+    },
+    {
+      "id": "shanghai-store-glass",
+      "name": "愚园路商业橱窗的玻璃、窗格和室内反射",
+      "file": "shanghai-store-glass.webp",
+      "dimensions": [
+        512,
+        384
+      ],
+      "repeatMeters": [
+        3.6,
+        2.4
+      ],
+      "url": "https://commons.wikimedia.org/wiki/File:Tsingtao_1903_at_Yuyuan_Road-20220723.jpg",
+      "author": "Shwangtianyuan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "photographed": "2022-07-23",
+      "notes": "公用展示面只截取上海实拍玻璃、室内与反射，不含店招。门店形态样本，非其他商户的实拍。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "上海市交通委 · 人行道品质与盲道连续性",
+      "url": "https://jtw.sh.gov.cn/jyjabljg/20241123/5512f171bfbc499fab7c945ce945000d.html"
+    },
+    {
+      "title": "浦东新区云台路初步设计 · 无障碍设施与缘石坡道",
+      "url": "https://www.pudong.gov.cn/zwgk/azt_zdxmxx/2024/339/334805/4e7fda41ce844df1bdb23132a5965946.pdf"
+    },
+    {
+      "title": "上海市住房城乡建设管理委 · 窄人行道与设施设置",
+      "url": "https://zjw.sh.gov.cn/bljg/20230509/3e4bdc3c3d2e4dc082740763e4c4ab9a.html"
+    },
+    {
+      "title": "上海市长宁区建管委 · 导向条、点状提示与颜色",
+      "url": "https://zwgk.shcn.gov.cn/xxgk/jtaqjg-jgwzdgz/2022/267/27638.html"
+    },
+    {
+      "title": "Poly Haven · CC0 材质授权",
+      "url": "https://polyhaven.com/license"
+    }
+  ],
+  "notes": "花岗岩、砖面、粉刷、墙板是可复用的实拍或扫描材料。实拍盲道来自深圳，作市政同类材料参考；上海不同地区的实际砖色及铺装不一致。行进盲道应表现在有资料证实的连续步行空间，路口渐降缘石对应过街线。"
+}

@@ -1,0 +1,1612 @@
+{
+  "title": "陆家嘴逐栋立面材质与照明参照",
+  "runtime": "lujiazui-survey.json",
+  "sourceUsage": "所有实景图用于人工观察与比对。运行时只保存原创参数；馆方、摄影师和建筑师的参考图未装入游戏。每项来源保留作品页和可验证的直接图片地址。",
+  "mapping": "按现有 districts.json 的 b.id，随后 b.parent 匹配。测绘资料中 parent 来自建筑轮廓至少98%的空间覆盖关系；包络外的共边部件单独标记为推断。",
+  "accuracy": "主材、窗带方向、所在楼、体量及罕见分件按可辨认资料确定。sRGB、窗格尺寸、粗糙度、亮窗比例及色温是从照片推断的渲染近似，无色卡校色和工程测量；历史/改造模拟/实际摄影分别标注。",
+  "measurement": "楼层级别的 bayMetres/floorMetres 是绘制重复单元的估计尺度。例如万向的竖窗组合跨两层，不应作楼层总数依据。",
+  "statistics": {
+    "ids": 107,
+    "profiles": 65,
+    "sites": 47,
+    "references": 78,
+    "floorplanSource": "© OpenStreetMap contributors, ODbL 1.0",
+    "districtSnapshot": "2026-11-30T15:28:20Z"
+  },
+  "fields": {
+    "color,frameColor,spandrelColor,glazingColor,nightColor,accentColor": "sRGB hex；color 是主玻璃或实体墙颜色",
+    "bayMetres,floorMetres": "重复开间宽度、重复垂直单元高度，单位米",
+    "frame,spandrel": "框宽占开间宽度，遮挡栏板约占垂直单元的比例",
+    "glassRatio": "玻璃约占可见表面的面积比例",
+    "occupancy": "夜间亮窗目标比例，估计范围 0–1",
+    "roughness": "PBR 粗糙度估计，0–1",
+    "nightPattern": "可选建筑特征灯，非拍摄日期或今天实时照明状态",
+    "mediaBearingDeg,glassFaceBearingDeg": "立面向外方位，0=正北，90=正东。"
+  },
+  "status": {
+    "direct": "具名照片／设计方资料与地图可对照",
+    "direct-day": "白天有明确实拍，夜间局部值推断",
+    "direct-night": "能在具名夜景识别，昼间颜色近似",
+    "context": "同一建筑群总览资料与位置可比对，细节推断",
+    "material-and-address": "业主地址及材料类型有证据，玻璃/夜景参数为表现估计",
+    "associated-part": "位于已确认楼栋的测绘分件，选用与实际部位相符的处理",
+    "inferred-part-finish": "属于该项目的低层部位，表面视觉估计",
+    "inferred-adjacency": "相邻无名楼座，按共边与实景总体现状推断关联"
+  },
+  "buildings": {
+    "ifc-n": {
+      "name": "上海国金中心北侧塔楼",
+      "outline": "w423304682",
+      "day": [
+        "ifc",
+        "p:27675863"
+      ],
+      "night": [
+        "p:23526003",
+        "light8"
+      ],
+      "confidence": "direct",
+      "observation": "晶体般斜切转角，淡银蓝 Low-E 玻璃。日间窄竖框、清晰的横向楼层缝；夜间横向白金灯带从转角延续，亮窗在其间。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w423304682"
+      ]
+    },
+    "ifc-s": {
+      "name": "上海国金中心汇丰银行大楼",
+      "outline": "w164968674",
+      "day": [
+        "ifc",
+        "p:27675863"
+      ],
+      "night": [
+        "p:23526003",
+        "light8"
+      ],
+      "confidence": "direct",
+      "observation": "同组南塔低辐射玻璃和银灰金属框，向北塔呼应的斜切面。夜景白金层线连续，各开间室内照明不同。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w164968674"
+      ]
+    },
+    "ifc-podium": {
+      "name": "上海国金中心商场",
+      "outline": "w526005642",
+      "day": [
+        "ifc",
+        "ifcPod"
+      ],
+      "night": [
+        "ifcPod",
+        "p:131335236"
+      ],
+      "confidence": "direct",
+      "observation": "广场侧有多层通透店面和玻璃退台入口，银色竖框与浅色实体墙面交替。入口透明度与上部塔楼有区别。",
+      "matchedIds": [
+        "w164968677",
+        "w526005642"
+      ]
+    },
+    "ifc-res": {
+      "name": "上海国金汇",
+      "outline": "w165166878",
+      "day": [
+        "ifc"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "context",
+      "observation": "国金中心内较低的国金汇，不将办公双塔的贯通轮廓灯复制到居住翼；尺度和浅灰玻璃根据建筑师的总图、综合体照片推断。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w165166878"
+      ]
+    },
+    "aurora": {
+      "name": "震旦国际大楼",
+      "outline": "w164970992",
+      "day": [
+        "auroraGlass",
+        "p:21424272",
+        "p:391479",
+        "p:57013038"
+      ],
+      "night": [
+        "p:29457965",
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "弧面主塔为金色中空玻璃，连续细密方格、隐框；其朝黄浦江曲面的媒体幕墙可变色，普通背景金色不等于整楼每扇窗发金光。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w164970992",
+        "w520990200"
+      ]
+    },
+    "aurora-flanks": {
+      "name": "震旦主金色弧面左右两翼，实拍为铅灰偏蓝的横窗和深色竖边。三个 OSM 部件使用相同金色色签，实拍可辨认侧翼差异。",
+      "outline": "w520990198",
+      "sameSiteAs": "aurora",
+      "confidence": "associated-part",
+      "observation": "震旦主金色弧面左右两翼，实拍为铅灰偏蓝的横窗和深色竖边。三个 OSM 部件使用相同金色色签，实拍可辨认侧翼差异。",
+      "matchedIds": [
+        "w520990198",
+        "w520990199"
+      ]
+    },
+    "citi": {
+      "name": "花旗集团大厦",
+      "outline": "w520990202",
+      "day": [
+        "citiCoat",
+        "p:47625416"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "花旗集团大厦有面向外滩的 LED 幕墙、蓝灰玻璃及定制亮银色金属构件。高幕墙与近地底座按不同开间处理。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w446935273",
+        "w520990202"
+      ]
+    },
+    "citi-base": {
+      "name": "花旗集团大厦低层入口裙房",
+      "outline": "w164970991",
+      "sameSiteAs": "citi",
+      "confidence": "associated-part",
+      "observation": "花旗集团大厦低层入口裙房",
+      "matchedIds": [
+        "w164970991"
+      ]
+    },
+    "mirae": {
+      "name": "未来资产大厦",
+      "outline": "w448242492",
+      "day": [
+        "miraeOwner",
+        "p:47625416",
+        "p:57014101"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "未来资产大厦为弧形偏绿玻璃，窄长细竖线贯穿；观察时结合楼顶MIRAE ASSET字样和位于震旦与香格里拉之间的位置。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w164968799",
+        "w448242492"
+      ]
+    },
+    "mirae-base": {
+      "name": "未来资产大厦测绘记录中的低层附楼；色彩按相连底座推断。",
+      "outline": "w164968798",
+      "sameSiteAs": "mirae",
+      "confidence": "associated-part",
+      "observation": "未来资产大厦测绘记录中的低层附楼；色彩按相连底座推断。",
+      "matchedIds": [
+        "w164968798"
+      ]
+    },
+    "shangri-river": {
+      "name": "浦东香格里拉西侧塔楼",
+      "outline": "w281580982",
+      "day": [
+        "shangriOwner",
+        "p:30617515"
+      ],
+      "night": [
+        "p:53301040"
+      ],
+      "confidence": "direct",
+      "observation": "西侧浦江楼暖褐色厚实墙面，齐整独立方窗，顶端退台和红褐折坡屋顶；夜间暖金泛光照石墙，部分客房单独点亮。",
+      "matchedIds": [
+        "w281580982"
+      ]
+    },
+    "shangri-grand": {
+      "name": "浦东香格里拉东侧塔楼",
+      "outline": "w281583582",
+      "day": [
+        "shangriGrand",
+        "p:30617515"
+      ],
+      "night": [
+        "p:53300398",
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "东侧紫金楼是高挑淡青玻璃，并列的两块上沿斜切、反射明暗不同，客房玻璃面比浦江楼连续。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w281583582",
+        "w524099461",
+        "w524099462"
+      ]
+    },
+    "shangri-joint": {
+      "name": "两个酒店楼座之间相接的单一无名底座。基于共边及联系两翼的几何关系推断，OSM 未记录其业主。",
+      "outline": "w964446762",
+      "sameSiteAs": "shangri-river",
+      "confidence": "inferred-adjacency",
+      "observation": "两个酒店楼座之间相接的单一无名底座。基于共边及联系两翼的几何关系推断，OSM 未记录其业主。",
+      "matchedIds": [
+        "w964446762"
+      ]
+    },
+    "customs": {
+      "name": "浦东海关大楼",
+      "outline": "w165166879",
+      "day": [
+        "p:21531797",
+        "p:53303405"
+      ],
+      "night": [
+        "p:53300398",
+        "light15"
+      ],
+      "confidence": "direct",
+      "observation": "石材包覆的塔身，正面向上的窄玻璃肋，侧面有成排小窗；顶部退台、蓝色玻璃与敞开的金属环冠。夜景以金色上照及圈状冠部为主。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w165166879",
+        "w520990205",
+        "w553680683"
+      ]
+    },
+    "customs-crown": {
+      "name": "浦东海关最上部环冠与下方竖条，不使用普通办公楼整层灯窗。",
+      "outline": "w165166861",
+      "sameSiteAs": "customs",
+      "confidence": "associated-part",
+      "observation": "浦东海关最上部环冠与下方竖条，不使用普通办公楼整层灯窗。",
+      "matchedIds": [
+        "w165166861"
+      ]
+    },
+    "customs-base": {
+      "name": "浦东海关低层裙房石材与入口",
+      "outline": "w520990206",
+      "sameSiteAs": "customs",
+      "confidence": "associated-part",
+      "observation": "浦东海关低层裙房石材与入口",
+      "matchedIds": [
+        "w520990206",
+        "w520990207"
+      ]
+    },
+    "wanxiang": {
+      "name": "万向大厦",
+      "outline": "w165166856",
+      "day": [
+        "gmp",
+        "gmpDtl"
+      ],
+      "night": [
+        "gmpNight"
+      ],
+      "confidence": "direct",
+      "observation": "设计方注明白色天然石材，每两层一组通高窄窗，通风窗藏在竖向金属网架后。约80米，白石窗肋比玻璃更醒目。",
+      "matchedIds": [
+        "w165166856",
+        "w520990204"
+      ]
+    },
+    "wanxiang-base": {
+      "name": "万向裙房沿街柱廊、内退窗带和三层高主入口，夜间有明显亮暗间隔",
+      "outline": "w520990203",
+      "sameSiteAs": "wanxiang",
+      "confidence": "associated-part",
+      "observation": "万向裙房沿街柱廊、内退窗带和三层高主入口，夜间有明显亮暗间隔",
+      "matchedIds": [
+        "w520990203"
+      ]
+    },
+    "exchange": {
+      "name": "上海证券交易所",
+      "outline": "w1274074066",
+      "day": [
+        "exchangeCoat",
+        "p:4031728",
+        "exchangeAddr"
+      ],
+      "night": [
+        "exchangeNight"
+      ],
+      "confidence": "direct",
+      "observation": "证券大厦原址，银灰色铝板包层、玻璃及外露巨型斜撑，两座主塔和中间悬跨办公体。框架与反光玻璃对比强。",
+      "matchedIds": [
+        "w1274074066",
+        "w153273252",
+        "w1573409046",
+        "w1573409047",
+        "w1573409048"
+      ]
+    },
+    "exchange-base": {
+      "name": "交易所低层附体，金属与入口玻璃",
+      "outline": "w965047351",
+      "sameSiteAs": "exchange",
+      "confidence": "associated-part",
+      "observation": "交易所低层附体，金属与入口玻璃",
+      "matchedIds": [
+        "w965047351"
+      ]
+    },
+    "museum": {
+      "name": "浦东美术馆",
+      "outline": "w803292747",
+      "day": [
+        "museumArch",
+        "museumOwner"
+      ],
+      "night": [
+        "museumNight"
+      ],
+      "confidence": "direct",
+      "observation": "让·努维尔设计的暖白花岗岩博物馆，朝外滩的西面有上下两道大型镜厅。其余立面以实体石墙和条形窗为主。",
+      "matchedIds": [
+        "w803292747"
+      ]
+    },
+    "bea": {
+      "name": "东亚银行金融大厦",
+      "outline": "w446935274",
+      "day": [
+        "beaDay"
+      ],
+      "night": [
+        "beaNight"
+      ],
+      "confidence": "direct",
+      "observation": "三块高低不一的塔体，西翼更高；玻璃和竖向金属分格细密，立面朝向的遮阳处理不同，夜景阶梯塔冠亮。",
+      "matchedIds": [
+        "w446935274"
+      ]
+    },
+    "brics": {
+      "name": "金砖大厦",
+      "outline": "w375966620",
+      "day": [
+        "kpfOriental"
+      ],
+      "night": [
+        "kpfOrientalNight"
+      ],
+      "confidence": "direct",
+      "observation": "东方金融中心（金砖大厦），冷灰蓝玻璃、通透石桥式入口和明显横向层带。建筑师说明18及27层有贯通的采光缺口，夜景冠部形成冷蓝通亮体。",
+      "matchedIds": [
+        "w375966620"
+      ]
+    },
+    "bank-shanghai": {
+      "name": "上海银行大厦",
+      "outline": "r12980923",
+      "day": [
+        "p:3832717"
+      ],
+      "night": [
+        "light12",
+        "p:30457309"
+      ],
+      "confidence": "direct",
+      "observation": "立面向中央竖列收拢，浅银灰框架和成组深窗，立面两边及顶部框架突出。夜景暖竖线与冠部可辨。 游戏按分件分别表现塔身与六层裙房。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "r12980923",
+        "w166602811"
+      ]
+    },
+    "one-lujiazui": {
+      "name": "时代金融中心",
+      "outline": "r12981053",
+      "day": [
+        "p:21534153"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "时代金融中心平滑的淡青银玻璃，体块顶端切削；深色一侧和亮侧随观察方向变化。顶冠夜色只在全景中辨认。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "r12981053"
+      ]
+    },
+    "sapphire": {
+      "name": "中国金融信息中心",
+      "outline": "w965004738",
+      "day": [
+        "sapphireDesign",
+        "sapphireOwner"
+      ],
+      "night": [
+        "sapphireOwner",
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "新华社中国金融信息中心，蓝宝石体量的深蓝玻璃，底座有水平窗带。其面向黄浦江的媒体立面有明确业主记载。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w965004738"
+      ]
+    },
+    "taiping": {
+      "name": "太平金融大厦",
+      "outline": "w135635393",
+      "day": [
+        "taipingArch"
+      ],
+      "night": [
+        "p:30457312"
+      ],
+      "confidence": "direct",
+      "observation": "太平金融大厦玻璃外壳方正，暗色玻璃、大尺度方形整面和细金属轮廓；实拍夜间大面偏暗，边缘出现分离的白灯和办公室灯。",
+      "matchedIds": [
+        "w135635393"
+      ]
+    },
+    "world-finance": {
+      "name": "世界金融大厦",
+      "outline": "r12981303",
+      "day": [
+        "p:4649219",
+        "more1"
+      ],
+      "night": [
+        "light16",
+        "markus"
+      ],
+      "confidence": "direct",
+      "observation": "世界金融大厦呈弧面青绿色玻璃，水平方向窗带连续，褐灰石材形成立面边框与下部柱墩。与环球金融中心是两栋不同的楼。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "r12981303",
+        "w1573403814",
+        "w164901940"
+      ]
+    },
+    "development-bank": {
+      "name": "国家开发银行大厦",
+      "outline": "w166126956",
+      "day": [
+        "p:4177767"
+      ],
+      "night": [
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "国家开发银行大厦中央上部有细密弧形横向玻璃带，侧墙和底部较重、灰米色石材明显。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w1573409040",
+        "w166126956"
+      ]
+    },
+    "pufa": {
+      "name": "浦东发展银行大厦",
+      "outline": "w525709287",
+      "day": [
+        "p:4296125"
+      ],
+      "night": [
+        "light16"
+      ],
+      "confidence": "direct-day",
+      "observation": "浦发大厦成双的细长阶梯顶，浅石材竖柱分隔规律矩形玻璃窗。夜窗估计取办公室稀疏值。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w164972437",
+        "w525709287"
+      ]
+    },
+    "hangseng": {
+      "name": "恒生银行大厦",
+      "outline": "w965047400",
+      "day": [
+        "p:21536945"
+      ],
+      "night": [
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "恒生银行大厦旧称森茂国际大厦。曲面浅米灰包覆，重复的细小方窗、较密的实体窗间墙，侧边反射较冷。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w1573398679",
+        "w1573398680",
+        "w164901934",
+        "w965047400"
+      ]
+    },
+    "huaneng": {
+      "name": "华能联合大厦",
+      "outline": "w965047362",
+      "day": [
+        "p:10723328"
+      ],
+      "night": [
+        "light16",
+        "markus"
+      ],
+      "confidence": "direct",
+      "observation": "华能联合大厦两侧突出的深棕石/金属柱框住中间冷蓝玻璃，底座分三层，竖向与横向在中央和侧面强度不同。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w1573403796",
+        "w164901930",
+        "w965047362"
+      ]
+    },
+    "standard-chartered": {
+      "name": "渣打银行大厦",
+      "outline": "w166127743",
+      "day": [
+        "p:5005038",
+        "more1",
+        "more0"
+      ],
+      "night": [
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "渣打银行大厦在环廊正面照中有偏暖的石材竖肋与细窗，近侧斜拍能看到侧面的横向条带，顶端有明确英文行标。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w166127743",
+        "w957643179"
+      ]
+    },
+    "azia": {
+      "name": "汇亚大厦",
+      "outline": "r12980924",
+      "day": [
+        "aziaCoat",
+        "aziaLease"
+      ],
+      "night": [
+        "light11"
+      ],
+      "confidence": "direct",
+      "observation": "汇亚大厦（AZIA Center）矩形蓝绿色幕墙、亮银色金属竖梃。照明实拍显示屋顶字标和分离的竖向灯线。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "r12980924"
+      ]
+    },
+    "kempinski": {
+      "name": "上海凯宾斯基大酒店",
+      "outline": "w967281056",
+      "day": [
+        "kempDay"
+      ],
+      "night": [
+        "kempNight",
+        "light10"
+      ],
+      "confidence": "direct",
+      "observation": "滨江酒店平缓弧线和带状玻璃配合深色窗带。现场旧灯有横向蓝线；建议只给局部局面与上沿热闹照明，客房按组亮灯。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w967281056"
+      ]
+    },
+    "foxconn": {
+      "name": "富士康大厦",
+      "outline": "w165985305",
+      "day": [
+        "foxGlass",
+        "foxPhoto"
+      ],
+      "night": [
+        "foxPhoto"
+      ],
+      "confidence": "direct",
+      "observation": "幕墙厂家确认外通风双层玻璃，外片与框线的角度错开，拼成连续折线。抛光浅银框、透明青灰玻璃。",
+      "matchedIds": [
+        "w165985305"
+      ]
+    },
+    "riviera-a": {
+      "name": "农银大厦",
+      "outline": "w166126953",
+      "day": [
+        "rivieraArchitect"
+      ],
+      "night": [
+        "rivieraNight"
+      ],
+      "confidence": "direct",
+      "observation": "浦江双辉一号（农银大厦）：同组双塔低辐射玻璃与金属，平直的带状楼板、硬朗转角。夜景可见局部白色灯带以及暗面。",
+      "matchedIds": [
+        "w166126953"
+      ]
+    },
+    "riviera-b": {
+      "name": "建行大厦",
+      "outline": "w166126958",
+      "day": [
+        "rivieraArchitect"
+      ],
+      "night": [
+        "rivieraNight"
+      ],
+      "confidence": "direct",
+      "observation": "浦江双辉二号（建行大厦）：办公双塔一组的连续玻璃墙。采用与相邻农银大厦相同的构造节奏。",
+      "matchedIds": [
+        "w166126958"
+      ]
+    },
+    "mandarin": {
+      "name": "文华东方酒店",
+      "outline": "r12898502",
+      "day": [
+        "rivieraArchitect"
+      ],
+      "night": [
+        "rivieraNight"
+      ],
+      "confidence": "context",
+      "observation": "文华东方酒店属双辉广场的相邻酒店和住宅集合体，酒店房间节奏及温和浅色条带来自建筑师项目照片。地块轮廓同时含不同高度棟，未分配办公双塔的值。",
+      "matchedIds": [
+        "r12898502"
+      ]
+    },
+    "pingan": {
+      "name": "中国平安金融大厦",
+      "outline": "w520990201",
+      "day": [
+        "pinganDay",
+        "p:158976949"
+      ],
+      "night": [
+        "light13",
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "平安金融大厦成组的暖米色石框、竖分块和上部圆顶清晰可见，夜景沿江侧受暖色上照。2025照明方案左侧是改造前现状，右侧三种冠顶主题为提案。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w164958064",
+        "w165170316",
+        "w520990201"
+      ]
+    },
+    "pingan-base": {
+      "name": "中国平安金融大厦低层裙座用灰褐石作与入口玻璃",
+      "outline": "w164958063",
+      "sameSiteAs": "pingan",
+      "confidence": "associated-part",
+      "observation": "中国平安金融大厦低层裙座用灰褐石作与入口玻璃",
+      "matchedIds": [
+        "w164958063",
+        "w164958065",
+        "w164958066"
+      ]
+    },
+    "telecom-info": {
+      "name": "上海信息大楼",
+      "outline": "w164972435",
+      "day": [
+        "more0",
+        "more1"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct",
+      "observation": "上海信息大楼为中国电信信息港，浅银灰两侧墙包着巨大格状反射玻璃，下部是高挑的实体服务体。楼顶杆塔是格构钢，不复制办公窗。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w164972435",
+        "w525374009"
+      ]
+    },
+    "telecom-mast": {
+      "name": "电信信息港屋顶钢塔构件应独立处理，无亮窗",
+      "outline": "w525374006",
+      "sameSiteAs": "telecom-info",
+      "confidence": "associated-part",
+      "observation": "电信信息港屋顶钢塔构件应独立处理，无亮窗",
+      "matchedIds": [
+        "w525374006"
+      ]
+    },
+    "telecom-base": {
+      "name": "上海信息大楼地面服务附楼",
+      "outline": "w525374007",
+      "sameSiteAs": "telecom-info",
+      "confidence": "associated-part",
+      "observation": "上海信息大楼地面服务附楼",
+      "matchedIds": [
+        "w525374007",
+        "w525374008"
+      ]
+    },
+    "china-merchant-bank": {
+      "name": "招商银行上海大厦",
+      "outline": "w164971463",
+      "day": [
+        "cmb"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct-day",
+      "observation": "招商银行上海大厦的塔身与临江低翼有密集的浅金/银竖框，顶部外轮廓倾斜。RMJM页面第三张为施工实景，前两幅夜景是设计表现；夜间照度值按常规办公楼处理。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w164971463"
+      ]
+    },
+    "new-shanghai": {
+      "name": "新上海国际大厦",
+      "outline": "w164972439",
+      "day": [
+        "newShanghai",
+        "more1"
+      ],
+      "night": [
+        "markus",
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "新上海国际大厦顶部圆盘可识别；中央绿地实拍画面第三栋，深色底玻璃、紧密横向带和局部细竖框，楼角有分段灯带。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w1573403811",
+        "w1573403812",
+        "w164972439"
+      ]
+    },
+    "huaxia": {
+      "name": "华夏银行大厦",
+      "outline": "r12981305",
+      "day": [
+        "p:158976949"
+      ],
+      "night": [
+        "markus",
+        "light16"
+      ],
+      "confidence": "direct-night",
+      "observation": "华夏银行大厦为中央公园标注全景第一栋：密集独立矩形小窗、较多实体墙，冠部是环形构件。夜间麦金泛光沿墙呈梯度。侧窗宽度是实拍估计。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "r12981305",
+        "w164901925"
+      ]
+    },
+    "merchants-office": {
+      "name": "招商局大厦",
+      "outline": "w164972436",
+      "day": [
+        "more1"
+      ],
+      "night": [
+        "markus",
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "上海招商局大厦：对照圆中央公园作者标注第五栋和高架环廊日景，铜绿玻璃、浅色主框、格栅金字塔冠。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w164972436"
+      ]
+    },
+    "insurance": {
+      "name": "中国保险大厦",
+      "outline": "w135840678",
+      "day": [
+        "more1"
+      ],
+      "night": [
+        "light16"
+      ],
+      "confidence": "direct",
+      "observation": "中国保险大厦成对圆角塔柱包着横向绿蓝玻璃和浅银色横带，中央连接体部分有斜框。两顶圆冠在照明方案中明确标注。",
+      "nightBasis": "原有夜间取景和／或带明确标注的区照明方案。拟议模式及颜色独立标明。",
+      "matchedIds": [
+        "w135840678",
+        "w1573409050",
+        "w165592610",
+        "w165592617",
+        "w526195121"
+      ]
+    },
+    "century21": {
+      "name": "21世纪大厦",
+      "outline": "w113520430",
+      "day": [
+        "centuryOwner"
+      ],
+      "night": [
+        "p:164812728"
+      ],
+      "confidence": "direct-day",
+      "observation": "世纪大道210号的二十一世纪中心，高透冷蓝灰玻璃和较细竖缝。开发商年报记录外观。室内夜窗疏密是近似值。",
+      "nightBasis": "全景摄影辅助确认照明的相对明暗；不能逐窗推断开启情况。",
+      "matchedIds": [
+        "w113520430"
+      ]
+    },
+    "icbc": {
+      "name": "工银大厦",
+      "outline": "w499430063",
+      "day": [
+        "icbcDesign"
+      ],
+      "night": [],
+      "confidence": "direct-day",
+      "observation": "银城路8号的新工银大厦：采自参建方公布立面与工程地址，冷色整体玻璃及可见窗格。夜景分布没有同视角近照，保留简洁办公楼表现。",
+      "nightBasis": "未验证可区分本栋的夜照片；occupancy 和色温为游戏推断。",
+      "matchedIds": [
+        "w499430063"
+      ]
+    },
+    "china-life": {
+      "name": "国寿中心大厦",
+      "outline": "w499430061",
+      "day": [
+        "chinaLifeOwner",
+        "chinaLifeFinance"
+      ],
+      "night": [],
+      "confidence": "material-and-address",
+      "observation": "银城路88号，对照落成方资料和地理位置；OSM 明确标有玻璃幕墙。未找到同时能区分南北两个楼座的近距离夜照，采用克制的办公窗值。",
+      "nightBasis": "未验证可区分本栋的夜照片；occupancy 和色温为游戏推断。",
+      "matchedIds": [
+        "w499430061"
+      ]
+    },
+    "jasper": {
+      "name": "中融碧玉蓝天大厦",
+      "outline": "r12981309",
+      "day": [
+        "jasperFab"
+      ],
+      "night": [],
+      "confidence": "direct-day",
+      "observation": "中融碧玉蓝天大厦，幕墙施工方项目发布与银城中路8号楼座匹配，玻璃与少量结构分缝。夜间未单独识别。",
+      "nightBasis": "未验证可区分本栋的夜照片；occupancy 和色温为游戏推断。",
+      "matchedIds": [
+        "r12981309",
+        "w164971467"
+      ]
+    },
+    "cmbc": {
+      "name": "中国民生银行大厦",
+      "outline": "w164901932",
+      "day": [
+        "cmbcOwner"
+      ],
+      "night": [],
+      "confidence": "material-and-address",
+      "observation": "浦东南路100号民生大厦，银行公告记录玻璃幕墙安装；窗格尺度与夜景按办公楼近似，未亮出未经确认的轮廓灯。",
+      "nightBasis": "未验证可区分本栋的夜照片；occupancy 和色温为游戏推断。",
+      "matchedIds": [
+        "w1573403794",
+        "w164901932"
+      ]
+    },
+    "plaza-k": {
+      "name": "泰康保险大厦",
+      "outline": "w899205735",
+      "day": [
+        "plazaSOM"
+      ],
+      "night": [
+        "plazaSOM"
+      ],
+      "confidence": "direct",
+      "observation": "浦东金融广场高塔（泰康）为SOM同组塔楼之一，清晰浅金属竖肋、连贯玻璃面与屋顶框合直边。",
+      "matchedIds": [
+        "w899205735"
+      ]
+    },
+    "plaza-a": {
+      "name": "支付宝大厦",
+      "outline": "w899205733",
+      "day": [
+        "plazaSOM"
+      ],
+      "night": [
+        "plazaSOM"
+      ],
+      "confidence": "context",
+      "observation": "金融广场低塔支付宝大厦，按建筑师整体照片中的共用开间处理。取与主楼相近的玻璃与秩序、分离的室内亮窗。",
+      "matchedIds": [
+        "w899205733"
+      ]
+    },
+    "plaza-p": {
+      "name": "保时捷大厦",
+      "outline": "w899205734",
+      "day": [
+        "plazaSOM"
+      ],
+      "night": [
+        "plazaSOM"
+      ],
+      "confidence": "context",
+      "observation": "金融广场低塔保时捷大厦，与金融广场同一组立面。未依据租户汽车品牌色推断材质。",
+      "matchedIds": [
+        "w899205734"
+      ]
+    },
+    "plaza-mall": {
+      "name": "L+MALL",
+      "outline": "w899205736",
+      "day": [
+        "plazaSOM"
+      ],
+      "night": [
+        "plazaSOM"
+      ],
+      "confidence": "context",
+      "observation": "陆家嘴中心L+Mall，转角退台，石材和玻璃店面、入口中庭亮度有别于上方写字楼。",
+      "matchedIds": [
+        "w899205736"
+      ]
+    },
+    "bea-low": {
+      "name": "东亚银行金融大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w525374010",
+      "sameSiteAs": "bea",
+      "confidence": "inferred-part-finish",
+      "observation": "东亚银行金融大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w525374010",
+        "w525374011"
+      ]
+    },
+    "bank-shanghai-low": {
+      "name": "上海银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w166602829",
+      "sameSiteAs": "bank-shanghai",
+      "confidence": "inferred-part-finish",
+      "observation": "上海银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w166602829"
+      ]
+    },
+    "development-bank-low": {
+      "name": "国家开发银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w1573409039",
+      "sameSiteAs": "development-bank",
+      "confidence": "inferred-part-finish",
+      "observation": "国家开发银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w1573409039"
+      ]
+    },
+    "pufa-low": {
+      "name": "浦东发展银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w166127740",
+      "sameSiteAs": "pufa",
+      "confidence": "inferred-part-finish",
+      "observation": "浦东发展银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w166127740"
+      ]
+    },
+    "standard-chartered-low": {
+      "name": "渣打银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w957643178",
+      "sameSiteAs": "standard-chartered",
+      "confidence": "inferred-part-finish",
+      "observation": "渣打银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w957643178"
+      ]
+    },
+    "jasper-low": {
+      "name": "中融碧玉蓝天大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w1573396768",
+      "sameSiteAs": "jasper",
+      "confidence": "inferred-part-finish",
+      "observation": "中融碧玉蓝天大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w1573396768"
+      ]
+    },
+    "cmbc-low": {
+      "name": "中国民生银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "outline": "w1573403795",
+      "sameSiteAs": "cmbc",
+      "confidence": "inferred-part-finish",
+      "observation": "中国民生银行大厦的测绘低层附体。用途及裙房分件已记录；材料按主楼底层和物业类型估计。",
+      "matchedIds": [
+        "w1573403795"
+      ]
+    }
+  },
+  "sources": {
+    "ifc": {
+      "publisher": "Pelli Clarke & Partners；摄影 Tim Griffith",
+      "title": "上海 IFC 双塔，建筑师日景及楼体构造说明",
+      "page": "https://pcparch.com/work/shanghai-ifc",
+      "type": "architect-photo",
+      "image": "https://pcparch.com/media/pages/work/shanghai-ifc/54634855fd-1737997547/shanghai-ifc-towers-720x-q80.jpg",
+      "note": "设计资料明确北塔260m、南塔250m、低辐射玻璃、切角与商场群。"
+    },
+    "ifcPod": {
+      "publisher": "Pelli Clarke & Partners；摄影 Tim Griffith",
+      "title": "国金中心商业裙房夜景",
+      "page": "https://pcparch.com/work/shanghai-ifc",
+      "type": "architect-photo",
+      "image": "https://pcparch.com/media/pages/work/shanghai-ifc/20543c456f-1737997546/shanghai-ifc-retail-exterior-nighttime-720x-q80.jpg"
+    },
+    "auroraGlass": {
+      "publisher": "Taiwan Glass；业主 Aurora Plaza (Shanghai) Ltd.",
+      "title": "震旦大厦外层金色中空玻璃、隐框和隐装 LED",
+      "page": "https://www.taiwanglass.com/application_detail.php?id=527&langeno=en&sid=159",
+      "type": "manufacturer",
+      "image": "https://www.taiwanglass.com/userfiles/2003-03-.jpg",
+      "note": "玻璃供应商说明集成17种子系统，实际外观以逐幕墙实拍核对。"
+    },
+    "citiCoat": {
+      "publisher": "Valspar / Sherwin-Williams",
+      "title": "上海花旗集团大厦，蓝玻璃与定制亮银构件",
+      "page": "https://myaccount.valsparcoilextrusion.com/opencms/export/sites/coilextrusion/galleries/pdfs/resources/China-Project-Book_1017v2.pdf#page=17",
+      "type": "manufacturer-photo",
+      "note": "原书第17页。原文明确西面设媒体立面；此处雨晴颜色因光照变化。"
+    },
+    "aziaCoat": {
+      "publisher": "Valspar / Sherwin-Williams",
+      "title": "汇亚大厦蓝绿色玻璃及亮银框",
+      "page": "https://myaccount.valsparcoilextrusion.com/opencms/export/sites/coilextrusion/galleries/pdfs/resources/China-Project-Book_1017v2.pdf#page=19",
+      "type": "manufacturer-photo"
+    },
+    "aziaLease": {
+      "publisher": "CBRE 项目租赁团队",
+      "title": "AZIA Center，陆家嘴环路1233号",
+      "page": "https://f.tlcollect.com/fr2/223/96304/%E6%B1%87%E4%BA%9A%E5%A4%A7%E5%8E%A6_AZIA_Center-E-Flyer_2023.5.15.pdf#page=1",
+      "type": "marketing-photo"
+    },
+    "miraeOwner": {
+      "publisher": "Mirae Asset",
+      "title": "未来资产大厦本址，陆家嘴环路166号",
+      "page": "https://indices.miraeasset.com/about",
+      "type": "address"
+    },
+    "shangriOwner": {
+      "publisher": "Shangri-La",
+      "title": "上海浦东香格里拉浦江楼，酒店原页",
+      "page": "https://www.shangri-la.com/cn/shanghai/pudongshangrila/rooms-suites/rooms/river-wing/about-the-river-wing/",
+      "type": "operator"
+    },
+    "shangriGrand": {
+      "publisher": "Shangri-La",
+      "title": "上海浦东香格里拉紫金楼，酒店原页",
+      "page": "https://www.shangri-la.com/cn/shanghai/pudongshangrila/rooms-suites/rooms/grand-tower/about-the-grand-tower/",
+      "type": "operator"
+    },
+    "gmp": {
+      "publisher": "gmp；摄影 Marcus Bredt / Hans Georg Esch",
+      "title": "万向大厦白石窗框、两层通高窄窗及约80米高度",
+      "page": "https://www.gmp.de/en/projects/524/wanxiang-plaza-office-building",
+      "type": "architect-photo",
+      "image": "https://www.gmp.de/images/gmp_1816_HGE06_60.jpg?w=800"
+    },
+    "gmpDtl": {
+      "publisher": "gmp；摄影 Marcus Bredt / Hans Georg Esch",
+      "title": "万向大厦干挂天然石材与金属通风框细部",
+      "page": "https://www.gmp.de/en/projects/524/wanxiang-plaza-office-building",
+      "type": "architect-photo",
+      "image": "https://www.gmp.de/images/gmp_1816_HGE06_72.jpg?w=800"
+    },
+    "gmpNight": {
+      "publisher": "gmp；摄影 Marcus Bredt / Hans Georg Esch",
+      "title": "黄浦江对岸的万向及海关夜景",
+      "page": "https://www.gmp.de/en/projects/524/wanxiang-plaza-office-building",
+      "type": "architect-photo",
+      "image": "https://www.gmp.de/images/gmp_1816_HGE06_31.jpg?w=800"
+    },
+    "exchangeCoat": {
+      "publisher": "Arkema / Sherwin-Williams",
+      "title": "上海证券大厦银色涂层铝板、单元式幕墙与实楼图",
+      "page": "https://kynar500.arkema.com/files/live/sites/shared_arkema/files/downloads/HPP/case-studies/Case%20study_Kynar500_Sherwin%20Williams%20Then%20%26%20Now%20Case%20Study.pdf#page=2",
+      "type": "manufacturer-photo"
+    },
+    "exchangeAddr": {
+      "publisher": "上海证券交易所",
+      "title": "浦东南路528号证券大厦",
+      "page": "https://www.sse.com.cn/home/legal/",
+      "type": "address"
+    },
+    "exchangeNight": {
+      "publisher": "World Architecture，1998年建筑摄影专辑",
+      "title": "原证券大厦夜间立面与交叉支撑，历史照片",
+      "page": "https://www.usmodernist.org/WORLD/WA-1998-67.pdf#page=44",
+      "type": "historical-photo",
+      "note": "历史灯光造型，不能用于证明当前亮灯时序或颜色。"
+    },
+    "museumArch": {
+      "publisher": "Ateliers Jean Nouvel；摄影 Chen Hao",
+      "title": "浦东美术馆、暖白花岗岩与西向镜厅",
+      "page": "https://www.jeannouvel.com/en/news/livraison-2/",
+      "type": "architect",
+      "note": "项目摄影另见 https://www.jeannouvel.com/en/projects/shanghai-pudong-art-museum/"
+    },
+    "museumOwner": {
+      "publisher": "浦东美术馆",
+      "title": "场馆介绍两层面向外滩的镜厅",
+      "page": "https://www.museumofartpd.org.cn/mediadetail?id=83",
+      "type": "operator"
+    },
+    "museumNight": {
+      "publisher": "浦东美术馆",
+      "title": "夜场与西墙大玻璃的照明记录",
+      "page": "https://www.museumofartpd.org.cn/mediadetail?id=90",
+      "type": "operator",
+      "note": "开馆年秀演与普通展期不同；西面为270°，无需在每一侧墙生成楼层窗。"
+    },
+    "beaDay": {
+      "publisher": "Farrells",
+      "title": "东亚银行金融大厦竖肋、三块阶梯体，设计方建成图片",
+      "page": "https://farrells.com/project/bea-financial-tower/",
+      "type": "architect-photo",
+      "image": "https://cdn.prod.website-files.com/6ad85c3cf5c897401ea981c4/6ae17c39936278ccb8623c70_6ae17b33f2114abdfab35a74_bea-financial-tower--002--gpt-2k.webp"
+    },
+    "beaNight": {
+      "publisher": "Farrells",
+      "title": "东亚银行金融大厦冠顶、暖金金属框夜景",
+      "page": "https://farrells.com/project/bea-financial-tower/",
+      "type": "architect-photo",
+      "image": "https://cdn.prod.website-files.com/6ad85c3cf5c897401ea981c4/6ae17c3a936278ccb8623cac_6ae17b346e1775d8796f5f50_bea-financial-tower--008--gpt-2k.webp"
+    },
+    "kpfOriental": {
+      "publisher": "Kohn Pedersen Fox",
+      "title": "东方汇经中心（金砖大厦）玻璃与开放式顶端",
+      "page": "https://www.kpf.com/project/oriental-financial-centre",
+      "type": "architect-photo",
+      "image": "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/imported-files/Oriental-Financial-Centre-540x540.webp"
+    },
+    "kpfOrientalNight": {
+      "publisher": "Kohn Pedersen Fox",
+      "title": "东方汇经中心塔顶蓝光与黑色玻璃",
+      "page": "https://www.kpf.com/project/oriental-financial-centre",
+      "type": "architect-photo",
+      "image": "https://e1.nmcdn.io/assets/kpf2024/wp-content/uploads/2015/10/1693_1_000_N101_large-scaled.webp"
+    },
+    "sapphireDesign": {
+      "publisher": "DAO 陆道设计／项目方作品说明",
+      "title": "中国金融信息中心“宝石盒”形体分解与外墙横线",
+      "page": "https://news.dichan.sina.com.cn/news/a70af1bc-ed30-424a-ae00-a58e270c7dd5",
+      "type": "architect"
+    },
+    "sapphireOwner": {
+      "publisher": "新华社",
+      "title": "中国金融信息中心及震旦、花旗的楼宇媒体立面",
+      "page": "https://www.xinhuanet.com/world/2014-08/12/c_1112047833.htm",
+      "type": "operator"
+    },
+    "taipingArch": {
+      "publisher": "Nikken Sekkei 日建设计",
+      "title": "太平金融大厦·上海的工程与外壳；双城项目请查看上海栏",
+      "page": "https://www.nikken.co.jp/en/about/p4iusj0000001i1f-att/NJ09_.pdf#page=4",
+      "type": "architect"
+    },
+    "kempDay": {
+      "publisher": "Kempinski",
+      "title": "上海凯宾斯基大酒店外观日景，业主图集",
+      "page": "https://www.kempinski.com/en/grand-kempinski-hotel-shanghai/gallery",
+      "type": "operator-photo",
+      "image": "https://storage.kempinski.com/cdn-cgi/image/w=1200,h=800,f=auto,fit=scale-down,g=auto/ki-cms-prod/images/8/1/7/3/113718-1-eng-GB/2532d4e8f239-73662755_4K.jpg"
+    },
+    "kempNight": {
+      "publisher": "Kempinski",
+      "title": "上海凯宾斯基大酒店入口夜景，业主图集",
+      "page": "https://www.kempinski.com/en/grand-kempinski-hotel-shanghai/gallery",
+      "type": "operator-photo",
+      "image": "https://storage.kempinski.com/cdn-cgi/image/w=1200,h=800,f=auto,fit=scale-down,g=auto/ki-cms-prod/images/1/2/8/1/541821-1-eng-GB/d66245174929-74592346_4K.jpg"
+    },
+    "foxGlass": {
+      "publisher": "Josef Gartner / Permasteelisa",
+      "title": "上海富士康外通风双层玻璃、倾斜面板之字纹",
+      "page": "https://josef-gartner.permasteelisagroup.com/project/shanghai-foxconn-plaza/",
+      "type": "manufacturer"
+    },
+    "foxPhoto": {
+      "publisher": "StudioSZ 建筑摄影",
+      "title": "富士康上海总部委托摄影",
+      "page": "https://www.studioszphoto.com/commissions-architectural-photography-china/foxconn-shanghai-hq",
+      "type": "photographer",
+      "image": "https://images.squarespace-cdn.com/content/v1/65deeb1cd6982d25a348d2a0/1720316915822-T337XSRBXG603IZJ4AY5/Foxconn+HQ+Shanghai+Kris+Yao+Artech+39.jpg"
+    },
+    "rivieraArchitect": {
+      "publisher": "Arquitectonica",
+      "title": "浦江双辉和文华东方，设计方作品册",
+      "page": "https://arquitectonica.com/brochures/134211368-Arquitectonica-Office.pdf#page=26",
+      "type": "architect-photo"
+    },
+    "rivieraNight": {
+      "publisher": "MIT Libraries（摄影馆藏）",
+      "title": "浦江双辉，2019年夜景",
+      "page": "https://dome.mit.edu/handle/1721.3/191478",
+      "type": "photo-archive"
+    },
+    "pinganDay": {
+      "publisher": "CFOTO / SIPA USA（Reuters Connect）",
+      "title": "2026年10月陆家嘴平安金融大厦原位外观",
+      "page": "https://www.reutersconnect.com/item/china-ping-an-finance-tower/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX01UMVNJUEEwMDBLMFQyRU8",
+      "type": "photographer"
+    },
+    "cmb": {
+      "publisher": "RMJM",
+      "title": "招商银行上海大厦；设计方第三张为实景施工照",
+      "page": "https://rmjm.com/portfolio/china-merchants-bank-tower/",
+      "type": "architect-photo",
+      "image": "https://rmjm.com/wp-content/uploads/2016/11/3-1024x683.png",
+      "note": "同一图集中的夜间画面为效果图，本表未把其作为现状夜间实拍。"
+    },
+    "newShanghai": {
+      "publisher": "B+H 建筑师项目专辑／World Architecture",
+      "title": "新上海国际大厦、顶部圆盘与主体层节奏",
+      "page": "https://www.usmodernist.org/WORLD/WA-1998-67.pdf#page=80",
+      "type": "architect"
+    },
+    "markus": {
+      "publisher": "Markus Bahlmann / cnmark",
+      "title": "从陆家嘴中心绿地拍摄的五栋塔楼，作者逐栋从左到右标注，2009年夜景",
+      "page": "https://www.flickr.com/photos/cnmark/3243557793/",
+      "type": "photographer",
+      "image": "https://farm4.staticflickr.com/3393/3243557793_47a6fc9b71_b.jpg",
+      "note": "用于确认形体位置、石材和窗列，灯光仍与2025年现状/提案区分。"
+    },
+    "more0": {
+      "publisher": "Wikimedia Commons 文件作者（见原页）",
+      "title": "从金茂俯看中国电信上海信息大楼的立面、服务体及格构钢塔",
+      "page": "https://commons.wikimedia.org/wiki/File:Jinmao_view_(China_Telecom_Tower).JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Jinmao_view_%28China_Telecom_Tower%29.JPG"
+    },
+    "more1": {
+      "publisher": "Wikimedia Commons 文件作者（见原页）",
+      "title": "陆家嘴环廊街面日景，保险双塔、渣打、招商局、上海信息大楼与证券大厦",
+      "page": "https://commons.wikimedia.org/wiki/File:Minor_skyscrapers_in_Lujiazui,_Shanghai_as_seen_from_Lujiazui_Pedestrian_Bridge_20120602_1.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Minor_skyscrapers_in_Lujiazui%2C_Shanghai_as_seen_from_Lujiazui_Pedestrian_Bridge_20120602_1.jpg"
+    },
+    "centuryOwner": {
+      "publisher": "新鸿基地产／港交所投资者年报摄影",
+      "title": "21st Century Tower，上海世纪大道210号",
+      "page": "https://www.hkexnews.hk/listedco/listconews/sehk/2013/0426/ltn201304261264.pdf#page=39",
+      "type": "owner-photo"
+    },
+    "icbcDesign": {
+      "publisher": "华建集团参建设计方发布",
+      "title": "上海工银大厦，浦东新区银城路8号",
+      "page": "https://www.thepaper.cn/newsDetail_forward_19241809",
+      "type": "design-participant"
+    },
+    "chinaLifeOwner": {
+      "publisher": "中国保险行业协会／中国人寿公司发布",
+      "title": "上海中国人寿金融中心正式落成",
+      "page": "https://www.iachina.cn/art/2017/1/3/art_23_7112.html",
+      "type": "operator"
+    },
+    "chinaLifeFinance": {
+      "publisher": "CPE 资产管理（楼内使用者）",
+      "title": "中国人寿金融中心本址",
+      "page": "https://www.cpe-fund.com/en/contactus.html",
+      "type": "address"
+    },
+    "jasperFab": {
+      "publisher": "Wah Heng Facade 华恒幕墙",
+      "title": "上海中融碧玉蓝天大厦，竣工幕墙项目",
+      "page": "https://www.linkedin.com/posts/wah-heng-glass-and-aluminium-group_wah-heng-glass-is-proud-to-have-delivered-activity-7283400767418388480-dR9c",
+      "type": "manufacturer"
+    },
+    "cmbcOwner": {
+      "publisher": "中国民生银行股份有限公司／上交所公告",
+      "title": "上海民生大厦，浦东南路100号，玻璃幕墙安装",
+      "page": "https://static.sse.com.cn/sseportal/cs/zhs/scfw/gg/ssgs/2009-09-03/600016_20090903_1.pdf#page=13",
+      "type": "operator"
+    },
+    "plazaSOM": {
+      "publisher": "Skidmore, Owings & Merrill",
+      "title": "浦东金融广场的三座办公塔与 L+Mall，设计方项目摄影",
+      "page": "https://www.som.com/projects/pudong-financial-plaza/",
+      "type": "architect-photo"
+    },
+    "light8": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第8页，上海国金中心",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=8",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light10": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第10页，凯宾斯基",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=10",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light11": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第11页，汇亚大厦",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=11",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light12": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第12页，上海银行",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=12",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light13": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第13页，中国平安",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=13",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light15": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第15页，浦东海关",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=15",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "light16": {
+      "publisher": "上海市浦东新区政府，2025年3月",
+      "title": "陆家嘴景观照明提升方案，第16页，延安东路隧道出口的十栋具名楼宇与城市照明提案",
+      "page": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_srhwgl/2025/93/339801/c20ae04156ce4ccaaec78ca106af090e.pdf#page=16",
+      "type": "public-plan-and-baseline",
+      "note": "第8–15页左侧含现状取景与放大，右侧红/金/蓝为方案，并非现状实拍。第16页的建筑标注用于定位，不据此认定每晚统一灯色。"
+    },
+    "p:27675863": {
+      "publisher": "Michaelprokoph",
+      "title": "Architekturfotografie-Bauwerke-in-china.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Architekturfotografie-Bauwerke-in-china.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Architekturfotografie-Bauwerke-in-china.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "p:23526003": {
+      "publisher": "H2NCH2COOH",
+      "title": "Night Shanghai IFC.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Night_Shanghai_IFC.JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Night_Shanghai_IFC.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:131335236": {
+      "publisher": "shutterstuman",
+      "title": "Lujiazui ifc mall and Oriental Pearl tower (18657758858).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lujiazui_ifc_mall_and_Oriental_Pearl_tower_(18657758858).jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Lujiazui_ifc_mall_and_Oriental_Pearl_tower_%2818657758858%29.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "p:164812728": {
+      "publisher": "Suicasmo",
+      "title": "Lujiazui from the Bund in night 20250503.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lujiazui_from_the_Bund_in_night_20250503.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Lujiazui_from_the_Bund_in_night_20250503.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "p:21424272": {
+      "publisher": "MiLu24",
+      "title": "Aurora Plaza Shanghai 20120208.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza_Shanghai_20120208.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Aurora_Plaza_Shanghai_20120208.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:391479": {
+      "publisher": "Shizhao",
+      "title": "Aurora Plaza Shanghai 20051010.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza_Shanghai_20051010.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/47/Aurora_Plaza_Shanghai_20051010.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    "p:57013038": {
+      "publisher": "cogdogblog",
+      "title": "Asia Express (2862595881).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Asia_Express_(2862595881).jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Asia_Express_%282862595881%29.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "p:29457965": {
+      "publisher": "MiLu24",
+      "title": "Aurora Plaza at night.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Aurora_Plaza_at_night.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Aurora_Plaza_at_night.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:47625416": {
+      "publisher": "Another Believer",
+      "title": "Shanghai, China, December 2015 - 084.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Shanghai,_China,_December_2015_-_084.JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Shanghai%2C_China%2C_December_2015_-_084.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "p:57014101": {
+      "publisher": "cogdogblog",
+      "title": "Forest of Glass Towers (2874728953).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Forest_of_Glass_Towers_(2874728953).jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Forest_of_Glass_Towers_%282874728953%29.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "p:30617515": {
+      "publisher": "Livelikerw",
+      "title": "Shangri-La Pudong.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Shangri-La_Pudong.JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Shangri-La_Pudong.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:53301040": {
+      "publisher": "·˙·ChinaUli2010·.·",
+      "title": "·˙·ChinaUli2010·.· Shanghai - Shangri La Hotel by night - panoramio.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_Shangri_La_Hotel_by_night_-_panoramio.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_Shangri_La_Hotel_by_night_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "p:53300398": {
+      "publisher": "·˙·ChinaUli2010·.·",
+      "title": "·˙·ChinaUli2010·.· Shanghai - by night - panoramio.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_by_night_-_panoramio.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_by_night_-_panoramio.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "p:21531797": {
+      "publisher": "Ferox Seneca",
+      "title": "Shanghai Pudong Customs Building.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Pudong_Customs_Building.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Shanghai_Pudong_Customs_Building.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:53303405": {
+      "publisher": "·˙·ChinaUli2010·.·",
+      "title": "·˙·ChinaUli2010·.· Shanghai - panoramio (150).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_panoramio_(150).jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Shanghai_-_panoramio_%28150%29.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+    },
+    "p:4031728": {
+      "publisher": "Baycrest",
+      "title": "Shanghai Stock Exchange Building.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Stock_Exchange_Building.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Shanghai_Stock_Exchange_Building.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:3832717": {
+      "publisher": "Baycrest",
+      "title": "Bank of Shanghai Headquarters.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Bank_of_Shanghai_Headquarters.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Bank_of_Shanghai_Headquarters.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:30457309": {
+      "publisher": "Livelikerw",
+      "title": "Lujiazui Night View.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Lujiazui_Night_View.JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Lujiazui_Night_View.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:21534153": {
+      "publisher": "Ferox Seneca",
+      "title": "C108 One Lujiazui.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:C108_One_Lujiazui.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/C108_One_Lujiazui.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:30457312": {
+      "publisher": "Livelikerw",
+      "title": "Taiping Financial Tower Shanghai.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Taiping_Financial_Tower_Shanghai.JPG",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Taiping_Financial_Tower_Shanghai.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:4649219": {
+      "publisher": "Baycrest",
+      "title": "World Finance Tower.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:World_Finance_Tower.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/World_Finance_Tower.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:4177767": {
+      "publisher": "Baycrest",
+      "title": "China Development Bank Tower.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:China_Development_Bank_Tower.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/China_Development_Bank_Tower.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:4296125": {
+      "publisher": "Baycrest",
+      "title": "Pufa Tower.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Pufa_Tower.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Pufa_Tower.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:21536945": {
+      "publisher": "Ferox Seneca",
+      "title": "Sen Mao International Building.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Sen_Mao_International_Building.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Sen_Mao_International_Building.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "p:10723328": {
+      "publisher": "Jakob Montrasio",
+      "title": "Huaneng Union Tower.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Huaneng_Union_Tower.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Huaneng_Union_Tower.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    },
+    "p:5005038": {
+      "publisher": "Baycrest",
+      "title": "Standard Chartered Bank Building.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Standard_Chartered_Bank_Building.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Standard_Chartered_Bank_Building.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "p:158976949": {
+      "publisher": "CHMunro",
+      "title": "Shanghai - Lujiazui view from the Bund.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Lujiazui_view_from_the_Bund.jpg",
+      "type": "photographer",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Shanghai_-_Lujiazui_view_from_the_Bund.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
+  }
+}

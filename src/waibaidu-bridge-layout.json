@@ -1,0 +1,14 @@
+{
+  "axis": [[-959.632385,-2199.381860],[-990.735270,-2094.357470]],
+  "roadY": 1.235,
+  "deckY": 1.2,
+  "roadWidth": 11.2,
+  "sidewalkWidth": 3.6,
+  "trussSpacing": 12.192,
+  "spanLength": 52.178,
+  "bearingGap": 1.1,
+  "bottomChordY": 1.46,
+  "topChordHeights": [0,6.15,7.72,8.46,8.91,9.144,9.144,8.91,8.46,7.72,6.15,0],
+  "portalBeamDepth": 0.725,
+  "laneControlPortals": [[0,1],[1,1],[1,10]]
+}

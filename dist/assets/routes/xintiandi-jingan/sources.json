@@ -1,0 +1,155 @@
+{
+  "route": "xintiandi-jingan",
+  "name": "新天地·静安寺",
+  "coordinateSystem": "WGS84 → 本地米制坐标（东、向南）；GLB Y 向上；glTF 根位置需平移 track.siteOrigin。",
+  "geometry": {
+    "attribution": "© OpenStreetMap contributors",
+    "surveyDate": "2026-11-29",
+    "license": "Open Database License 1.0",
+    "copyright": "https://www.openstreetmap.org/copyright",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "roadWayIds": [
+      1237953493,
+      83428923,
+      1125986377,
+      509646052,
+      1292541108,
+      968332509,
+      1214520079,
+      1068434202,
+      1332638391,
+      14924729,
+      47225638,
+      1298335702,
+      1337646276,
+      1421367508,
+      12090453,
+      1421367925,
+      488788636,
+      413789557,
+      488788633,
+      1067928307,
+      488788630,
+      428730813,
+      1067953246,
+      255636961,
+      1068447148,
+      377874582,
+      641143750
+    ],
+    "buildingWayIds": [
+      143542720,
+      143542884,
+      372180387,
+      372180467,
+      372180531,
+      435452344,
+      435452350,
+      435452351,
+      435452357,
+      435452358,
+      435452361,
+      435452362,
+      1246090668,
+      1246090669,
+      1246090670,
+      1246090671,
+      1246090672,
+      1246090673,
+      1246090674,
+      1246090675,
+      1246090676,
+      1246090677,
+      1246090678,
+      1246090679,
+      1246090680,
+      1246090681,
+      1246090682,
+      1246090683,
+      1246090684,
+      1246090685,
+      1246090686,
+      1246090687,
+      1246090688,
+      1246090689,
+      1280553629,
+      1280553630,
+      1280553631
+    ],
+    "buildingSourcePattern": "https://www.openstreetmap.org/way/{id}"
+  },
+  "landmarkTreatment": "地标模型依照 WGS84 实际建筑轮廓与街道朝向重建。比例、墙身结构、屋顶、立面光照及重复门窗为适应移动端有简化。实拍纹理仅用于下列建模所列范围。马当路、新天地北里及中共一大会址按各自实测楼座生成。静安寺 22 处殿堂、山门、钟鼓楼和佛塔分别按 OSM 落位。寺内七层方形塔与五支金顶、重檐大雄宝殿、上海展览中心高约 110.4 米的八角尖塔与红色五角星均为独立几何。寺院屋面铜瓦与斗拱、展览中心翼廊和石库门部分重复开间为游戏简化。",
+  "photoTextures": [
+    {
+      "title": "2014.11.17.163009 Plaza Xintiandi Shanghai.jpg",
+      "author": "Hermann Luyken",
+      "url": "https://commons.wikimedia.org/wiki/File:2014.11.17.163009_Plaza_Xintiandi_Shanghai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "截取新天地北里广场一处石砌立面与窗台，校正后重复于同街区不同里弄建筑。",
+      "glbMaterials": [
+        "lilong"
+      ]
+    },
+    {
+      "title": "Site of the 1st National Congress of the CCP exterior 2.JPG",
+      "author": "BrokenSphere",
+      "url": "https://commons.wikimedia.org/wiki/File:Site_of_the_1st_National_Congress_of_the_CCP_exterior_2.JPG",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "changes": "截取兴业路一大会址砖雕门框、灰砖和黑色木门，按建筑开间重复。",
+      "glbMaterials": [
+        "congress"
+      ]
+    },
+    {
+      "title": "2014.11.17.120741 Jing'an Temple Shanghai.jpg",
+      "author": "Hermann Luyken",
+      "url": "https://commons.wikimedia.org/wiki/File:2014.11.17.120741_Jing%27an_Temple_Shanghai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "截取静安寺下层坡顶的暗色铜瓦，顺着屋脊方向投影在下檐。",
+      "glbMaterials": [
+        "copper-tiles"
+      ]
+    },
+    {
+      "title": "2014.11.17.120930 Jing'an Temple Shanghai.jpg",
+      "author": "Hermann Luyken",
+      "url": "https://commons.wikimedia.org/wiki/File:2014.11.17.120930_Jing%27an_Temple_Shanghai.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "矫正静安寺钟鼓楼实拍的木栏、窗格与挑廊，重复于各殿上层木构。",
+      "glbMaterials": [
+        "wood-screen"
+      ]
+    }
+  ],
+  "architecturalReferences": [
+    {
+      "title": "OpenStreetMap contributors · WGS84 道路中心线、行驶方向与建筑轮廓（ODbL 1.0）",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "title": "上海市政府 · 新天地石库门街区",
+      "url": "https://english.shanghai.gov.cn/en-HeritageZones/20240104/292e9fb43eec407783af83e547e61281.html"
+    },
+    {
+      "title": "上海文旅 · 静安寺",
+      "url": "https://www.meet-in-shanghai.net/en/jingan-district/jing%E2%80%99an-temple-129056/"
+    },
+    {
+      "title": "上海展览中心 · 中央大厅、序馆",
+      "url": "https://www.shzlzx.com.cn/productinfo/1923147.html"
+    },
+    {
+      "title": "上海文旅 · 上海展览中心形制与塔高",
+      "url": "https://www.meet-in-shanghai.net/cn/news/the-main-venue-of-the-shanghai-book-fair-for-more-than-ten-years-do-you-know-its-past-122718/"
+    },
+    {
+      "title": "静安寺宝塔和檐口实地照片（只作形制资料）",
+      "url": "https://commons.wikimedia.org/wiki/File:Side_view_and_pagoda_of_Jing%27an_Temple,_Shanghai,_at_night.jpg"
+    }
+  ],
+  "textureAttribution": "纹理署名对应内嵌在 glTF 的 JPEG 贴图。对实拍照片的裁切、透视校正、重复贴图等有标注；所有 CC BY-SA 纹理改编继续使用原署名与相同许可证。"
+}

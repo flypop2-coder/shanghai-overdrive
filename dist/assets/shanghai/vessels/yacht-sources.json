@@ -1,0 +1,35 @@
+{
+  "name": "浦江三层飞桥游艇",
+  "model": "yacht.glb",
+  "revision": "fe06ecd07666",
+  "dimensionsMetres": {
+    "lengthOverall": 41.62,
+    "beam": 8.5,
+    "modelDraft": 2.25,
+    "heightAboveModelWaterline": 13.21
+  },
+  "basis": "游戏采用的通用游艇，航次为模拟；船体、舱室布局和设施不代表某艘在沪注册游艇。",
+  "credit": {
+    "title": "Superyacht",
+    "creator": "Vinish.Dev",
+    "modelPage": "https://vinish.dev/free-3d-models/yachts",
+    "originalGLB": "https://vinish-models.pages.dev/yachts/superyacht.glb",
+    "sourceSHA256": "0c186ae6f64e2489b1e847ac13bddcb182aefa386fbc23d2a6a80046b709109d",
+    "license": "Creative Commons Attribution 4.0 International",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留作者的船壳、纹理、甲板、泳台、舷窗、桅杆及雷达罩。拆除遮挡舱室的实体块并重新制作带窗框的透明船用玻璃、舱室、家具、配件和灯具，按游戏米制水线安装并压缩网格。"
+  },
+  "interior": "真实三维内装包括主甲板沙龙、餐区、带灶台和橱柜的厨房吧台、前部主人套房及盥洗台、淋浴、马桶，上层观景休息区和第二套房，驾驶舱内的方向盘、双驾驶椅、油门与三联航电屏幕。尾甲板设露天餐桌、护栏、泳台与救生圈；顶层设日光躺椅和小型水池。",
+  "references": [
+    {
+      "title": "Princess 40M 产品手册，第11页甲板图",
+      "url": "https://www.princess.fr/media-file/1336/40m-m-class-brochure-book-1.pdf#page=11",
+      "use": "同量级三层动力游艇主沙龙、餐区、前部主卧与露天甲板的空间尺度和相对位置。"
+    },
+    {
+      "title": "黄浦江游览 · 飞龙乘云号",
+      "url": "https://www.hpjyl.com/sitexq/61.html",
+      "use": "本地飞桥游艇的客厅、餐厅、厨房、洗手间和观景甲板配置；此船长约53英尺，与游戏船型尺寸不同。"
+    }
+  ]
+}

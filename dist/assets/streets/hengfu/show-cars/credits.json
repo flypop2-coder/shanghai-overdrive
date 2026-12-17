@@ -1,0 +1,135 @@
+{
+  "adaptation": "Street-show LODs derived from the original garage models. Exterior surfaces, material/texture colours and wheel pivots sampled, merged and simplified for instanced rendering.",
+  "models": [
+    {
+      "id": "gt3",
+      "name": "Porsche 911 GT3 RS (992)",
+      "author": "Black Snow",
+      "source": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/gt3.json",
+      "triangles": [
+        13478,
+        1630
+      ]
+    },
+    {
+      "id": "812",
+      "name": "812 Superfast 2017",
+      "author": "Galaxy Car Showroom",
+      "source": "https://sketchfab.com/3d-models/812-superfast-2017-b212ab08f16e42eebfa945c657fcaff6",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/812.json",
+      "triangles": [
+        13560,
+        1484
+      ]
+    },
+    {
+      "id": "laferrari",
+      "name": "Ferrari laferrari",
+      "author": "XENVOR creations",
+      "source": "https://sketchfab.com/3d-models/ferrari-laferrari-f75b682bb0de4a14b3b6c1f52862ca48",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/laferrari.json",
+      "triangles": [
+        12980,
+        1454
+      ]
+    },
+    {
+      "id": "revuelto",
+      "name": "Free Lamborghini Revuelto",
+      "author": "ALIEEEN",
+      "source": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/revuelto.json",
+      "triangles": [
+        13461,
+        1581
+      ]
+    },
+    {
+      "id": "jesko",
+      "name": "Koenigsegg Jesco",
+      "author": "tdh082",
+      "source": "https://sketchfab.com/3d-models/koenigsegg-jesco-328d8a2b5db14133a1544fe4a371e8c4",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/jesko.json",
+      "triangles": [
+        13490,
+        1604
+      ]
+    },
+    {
+      "id": "p1",
+      "name": "McLaren P1",
+      "author": "hartwelkisaka",
+      "source": "https://sketchfab.com/3d-models/mclaren-p1-e791b5aee5c6497c83994f4e5f1db84b",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/p1.json",
+      "triangles": [
+        13514,
+        1630
+      ]
+    },
+    {
+      "id": "p918",
+      "name": "Porshe 918 spyder E-hybrid",
+      "author": "SHOCKzzz (SHOCKzz) / srush651",
+      "source": "https://sketchfab.com/3d-models/porshe-918-spyder-e-hybrid-c7bdf18235134d8b8cf27c782879bb48",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/p918.json",
+      "triangles": [
+        14335,
+        1618
+      ]
+    },
+    {
+      "id": "chiron",
+      "name": "Free Bugatti Chiron",
+      "author": "ALIEEEN",
+      "source": "https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/chiron.json",
+      "triangles": [
+        13468,
+        1498
+      ]
+    },
+    {
+      "id": "senna",
+      "name": "McLaren Senna",
+      "author": "LiteBeet",
+      "source": "https://sketchfab.com/3d-models/mclaren-senna-42a67f79f3d64ba58c7746b6d48d0ab7",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/senna.json",
+      "triangles": [
+        13531,
+        1423
+      ]
+    },
+    {
+      "id": "zonda",
+      "name": "Pagani Zonda Revolucion",
+      "author": "Tiaan.Pretorius",
+      "source": "https://sketchfab.com/3d-models/pagani-zonda-revolucion-1160b2c5cccb46ab9bdb88e01842ed7a",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "garageRecord": "../../../models/zonda.json",
+      "triangles": [
+        13350,
+        1580
+      ]
+    }
+  ]
+}

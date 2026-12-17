@@ -1,0 +1,4417 @@
+{
+  "sources": {
+    "sh2026": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "esri": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+    "pumingDesign": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_xzsp/2023/111/309427.html",
+    "pumingInventory": "https://lhsr.sh.gov.cn/cmsres/13/139f7e108bfc4a9ba3bfc8d510af78ae/e05b484ea71c4cbfefd8b52ac8d7097c.pdf#page=5",
+    "centuryTraffic": "https://gaj.sh.gov.cn/pdga/list/toGjDetail?pa=c756679f93e8708f68e23c5741a4c76ff71fa6875c58b84d4cd5ca5d4885063a",
+    "hongkouWork": "https://www.shhk.gov.cn/xwzx/002003/20180301/1df5410d-2547-42cf-858e-160c5f9a755d.html",
+    "streetDesign": "https://www.shanghai.gov.cn/gwk/search/content/84848e9fbfc94652bb5d5d6a276cc287",
+    "wuzhou": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230311/ebc2adf4-2bab-4ba6-be2b-769a034f69e8.html",
+    "eastDaming": "https://gaj.sh.gov.cn/hkga/list/toGjDetail?pa=c756679f93e8708f205d2d39646a11898254c8195c2212e3e336074c942377c8",
+    "jinganShaanxi": "https://www.jingan.gov.cn/govxxgk/JA0/2024-06-05/b5736290-e20b-4536-86c1-55daa3b042ef.html",
+    "shanghaiCycleRenewal": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20261126/bd1ed96f85d14156b5ab35680d18c67e.html",
+    "longwuHuafaCount": "https://gaj.sh.gov.cn/xhga/list/toGjDetail?pa=c756679f93e8708f9875cfe3fb676d3f7a5aa9a17053dd19b8c4b9c7c9735e6c",
+    "jinkeCrossSection": "https://gaj.sh.gov.cn/pdga/list/toGjDetail?pa=c756679f93e8708f68e23c5741a4c76f408045aaef7a5f91a9e788e0791c6339",
+    "shangnanDesign": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_xzsp/2022/310/264639.html",
+    "xuhuiStreetInventory2024": "https://jpg.zfcg.sh.gov.cn/sh-gov-open-doc/1014AN/undefined/319900/2100000000055115/20247/4df270a7-d898-4c61-b6d6-30f075d46ffd.pdf",
+    "hpBaotunPolice": "https://gaj.sh.gov.cn/hpga/list/toGjDetail?pa=c756679f93e8708fdf14606f4a80939daf7c9cc2f02c8fd60523e8759313e4d3",
+    "hkDongshahonggangAsBuilt": "https://www.shhk.gov.cn/xwzx/002008/002008040/20221115/32adc0b6-09bd-4f0a-85e0-762ced29c907.html",
+    "jaPingluOpen": "https://www.jingan.gov.cn/rmtzx/003001/20240104/3ddb492d-68da-4606-9de3-89960dfa510f.html",
+    "jaPingluSection": "https://ghzyj.sh.gov.cn/cmsres/c7/c7a34fe449b9421aae92fe6cd3ac9506/705976151dc103e710056005de36706e.pdf#page=70",
+    "pdGuangcanMaintenance": "https://www.pudong.gov.cn/pudong-interaction-front/collect/detail/8e62cc40affd477295b0717acb920aac",
+    "pumingTransfer": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_gysy/2025/210/342830.html",
+    "pdYanchaoCrossing": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_gysy/2024/72/324625.html",
+    "xhLinglingPolice": "https://gaj.sh.gov.cn/xhga/list/toGjDetail?pa=c756679f93e8708f6cb9a01bf7249cd824f1334e6ddb3eab8ebd47b51fc47e89",
+    "xhNorthSouthOneWay": "https://gaj.sh.gov.cn/xhga/list/toGjDetail?pa=c756679f93e8708f4374b3fdc35b87774acbc0592a2f574e659b888b81d1443f",
+    "xhWuxuanDesign": "https://www.xuhui.gov.cn/xuhui-front/web/spgs?pageNo=876",
+    "xhWuxuanPolice": "https://finance.sina.cn/2024-03-20/detail-inanxhhc6477963.d.html",
+    "xhSouthTianyaoqiao": "https://www.shanghai.gov.cn/gwk/search/content/89d7a404ad954a47b16a93fd0f2c3c8d",
+    "jaGuangyanAsBuilt": "https://www.jingan.gov.cn/xxgk/002022/20200927/0b485947-ae4a-4bdc-8ebe-695d347f5e5a.html",
+    "hpFengyangPolice": "https://gaj.sh.gov.cn/hpga/list/toGjDetail?pa=c756679f93e8708fdf14606f4a80939dd910b2feaf0d14f995caf16af77183b7",
+    "hkChifengStreet": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230808/5a68eb89-c1b6-4d36-b724-7bd7915bfaea.html",
+    "hkChifengAsBuilt": "https://www.shhk.gov.cn/xwzx/002005/20231009/4f2dae3f-4963-4832-99d9-8230f6c420b5.html",
+    "hkChifengMaintenance": "https://www.shhk.gov.cn/xwzx/002005/20260225/3cda9fd1-8d6f-4e9b-8ae2-d789818d1230.html",
+    "xhGuilinTrafficSurvey": "https://www.chinautc.com/upload/accessorychinautc/20166/20166141041583597947.pdf#page=4",
+    "xhWuxuanChannelDiagram": "https://imagepphcloud.thepaper.cn/pph/image/296/642/267.jpg",
+    "pdPublicJiangshanSegments": "https://jtw.sh.gov.cn/cmsres/12/1287c1b362804e6db18f420ab5e4373f/3e51826a2278a36b76ecb29ed2e71ae1.pdf#page=40",
+    "pdFactoryContinuation": "https://www.openstreetmap.org/way/907920271/history",
+    "sh2025": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2025/MapServer",
+    "sh2024": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2024/MapServer",
+    "pdLujiazuiPoles": "https://www.pudong.gov.cn/zwgk/14486.gkml_ywl_xmsp/2026/251/359642.html",
+    "pdRiverside": "https://www.pudong.gov.cn/zwgk/cxjsgl-ljzjdzdgz/2023/201/312786.html",
+    "pdShibuStreet": "https://gaj.sh.gov.cn/shga/wzXxfbGj/detail?pa=d1ffe296054c3558f89cd8d0bb43e938",
+    "pdFerryBus": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_jtys/2026/71/352891.html",
+    "dongchangViews": "https://www.gooood.cn/dongchang-elevated-passage-by-atelier-z.htm"
+  },
+  "method": "Sample stations in metres from the first OSM node. Representative widths rounded mainly to 0.5 m from kerbs, median faces or visible paved edge in the Shanghai orthophoto and Esri imagery. Observable approaches can vary along one way. Established route surveys take precedence on their full detailed mesh. Puming uses the published motor cross section; two wheel/pedestrian spaces are outside it.",
+  "ways": {
+    "12595547": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "pumingInventory",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "东昌路至浦电路采用14米机动车道，人非共板在机动车道外。图示街段北起东昌路，南至张杨路。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "964420116": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "pumingInventory",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "东昌路至浦电路采用14米机动车道，人非共板在机动车道外。图示街段北起东昌路，南至张杨路。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "1126659001": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "pumingInventory",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "东昌路至浦电路采用14米机动车道，人非共板在机动车道外。图示街段北起东昌路，南至张杨路。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "1298040460": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "pumingInventory",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "东昌路至浦电路采用14米机动车道，人非共板在机动车道外。图示街段北起东昌路，南至张杨路。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "1217052985": {
+      "street": "世纪大道",
+      "source": [
+        "sh2026",
+        "esri",
+        "centuryTraffic"
+      ],
+      "width": 14.5,
+      "sampleStations": [
+        129,
+        283
+      ]
+    },
+    "1262057023": {
+      "street": "世纪大道",
+      "source": [
+        "sh2026",
+        "esri",
+        "centuryTraffic"
+      ],
+      "width": 14.5,
+      "sampleStations": [
+        96,
+        210
+      ]
+    },
+    "1211164730": {
+      "street": "陆家嘴环路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 10,
+      "sampleStations": [
+        87,
+        190
+      ]
+    },
+    "40784707": {
+      "street": "花园石桥路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 9,
+      "sampleStations": [
+        81,
+        177
+      ],
+      "lanes": [
+        2,
+        0
+      ]
+    },
+    "1192417731": {
+      "street": "东泰路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8.5,
+      "sampleStations": [
+        52,
+        113
+      ],
+      "lanes": [
+        2,
+        0
+      ]
+    },
+    "958766049": {
+      "street": "银城中路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 10.5,
+      "sampleStations": [
+        79,
+        173
+      ]
+    },
+    "168899776": {
+      "street": "浦城路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12.5,
+      "sampleStations": [
+        106,
+        231
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "1202688180": {
+      "street": "浦城路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12,
+      "sampleStations": [
+        61,
+        133
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "872834745": {
+      "street": "东昌路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14,
+      "sampleStations": [
+        113,
+        247
+      ],
+      "lanes": [
+        2,
+        2
+      ]
+    },
+    "12655537": {
+      "street": "东昌路·东泰路至银城中路北幅",
+      "width": 7.4,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles"
+      ],
+      "notes": "复查2026年可辨的中央黄线、机动车道虚线、路口分流线，原图西向轴偏向停车带。按两列机动车道估读，外侧停靠和人行铺装另计。"
+    },
+    "47279979": {
+      "street": "商城路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8,
+      "sampleStations": [
+        152,
+        333
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "12627066": {
+      "street": "商城路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 6.5,
+      "sampleStations": [
+        108,
+        236
+      ]
+    },
+    "237271814": {
+      "street": "乳山路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 11,
+      "sampleStations": [
+        89,
+        196
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "24462312": {
+      "street": "东方路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 7.5,
+      "sampleStations": [
+        153,
+        335
+      ]
+    },
+    "1256479010": {
+      "street": "东方路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 13.5,
+      "sampleStations": [
+        104,
+        227
+      ],
+      "lanes": [
+        4,
+        0
+      ]
+    },
+    "1213743248": {
+      "street": "张杨路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14,
+      "sampleStations": [
+        177,
+        387
+      ]
+    },
+    "1269024666": {
+      "street": "张杨路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14,
+      "sampleStations": [
+        98,
+        215
+      ]
+    },
+    "237271804": {
+      "street": "崂山路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8.5,
+      "sampleStations": [
+        112,
+        246
+      ],
+      "lanes": [
+        2,
+        0
+      ]
+    },
+    "47279971": {
+      "street": "崂山路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 10,
+      "sampleStations": [
+        111,
+        244
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "49233715": {
+      "street": "浦东南路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14.5,
+      "sampleStations": [
+        144,
+        314
+      ]
+    },
+    "8793027": {
+      "street": "浦东南路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14,
+      "sampleStations": [
+        123,
+        270
+      ]
+    },
+    "558885224": {
+      "street": "海伦路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 11,
+      "sampleStations": [
+        123,
+        269
+      ],
+      "lanes": [
+        3,
+        0
+      ]
+    },
+    "39689040": {
+      "street": "海拉尔路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 16,
+      "sampleStations": [
+        62,
+        136
+      ],
+      "lanes": [
+        2,
+        2
+      ]
+    },
+    "175985052": {
+      "street": "四川北路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 13,
+      "sampleStations": [
+        152,
+        332
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "1091862750": {
+      "street": "四川北路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12,
+      "sampleStations": [
+        108,
+        237
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "35422924": {
+      "street": "东长治路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 9.5,
+      "sampleStations": [
+        294,
+        642
+      ]
+    },
+    "168993867": {
+      "street": "东长治路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 9,
+      "sampleStations": [
+        69,
+        151
+      ],
+      "lanes": [
+        2,
+        0
+      ]
+    },
+    "41890514": {
+      "street": "武进路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8.5,
+      "sampleStations": [
+        76,
+        166
+      ]
+    },
+    "1068139765": {
+      "street": "天潼路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 15,
+      "sampleStations": [
+        69,
+        151
+      ],
+      "lanes": [
+        2,
+        2
+      ]
+    },
+    "428147193": {
+      "street": "曲阳路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 10,
+      "sampleStations": [
+        198,
+        434
+      ],
+      "lanes": [
+        3,
+        0
+      ]
+    },
+    "177573609": {
+      "street": "四平路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 14,
+      "sampleStations": [
+        182,
+        397
+      ],
+      "lanes": [
+        4,
+        0
+      ]
+    },
+    "986834714": {
+      "street": "周家嘴路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12.5,
+      "sampleStations": [
+        198,
+        433
+      ]
+    },
+    "178441747": {
+      "street": "广东路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 7,
+      "sampleStations": [
+        281,
+        614
+      ]
+    },
+    "1074771164": {
+      "street": "福州路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8.5,
+      "sampleStations": [
+        124,
+        271
+      ]
+    },
+    "11624985": {
+      "street": "福州路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8.5,
+      "sampleStations": [
+        110,
+        241
+      ]
+    },
+    "33683398": {
+      "street": "中华路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12.5,
+      "sampleStations": [
+        199,
+        435
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "999502007": {
+      "street": "中华路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 13.5,
+      "sampleStations": [
+        146,
+        320
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "46975377": {
+      "street": "河南中路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 9,
+      "sampleStations": [
+        134,
+        293
+      ]
+    },
+    "730661155": {
+      "street": "北京东路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12,
+      "sampleStations": [
+        148,
+        325
+      ],
+      "lanes": [
+        2,
+        1
+      ]
+    },
+    "1074409255": {
+      "street": "西藏中路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 13,
+      "sampleStations": [
+        105,
+        230
+      ],
+      "lanes": [
+        4,
+        0
+      ]
+    },
+    "1067953239": {
+      "street": "复兴东路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 11,
+      "sampleStations": [
+        108,
+        237
+      ]
+    },
+    "40140141": {
+      "street": "南昌路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8,
+      "sampleStations": [
+        494,
+        1081
+      ],
+      "lanes": [
+        1,
+        0
+      ]
+    },
+    "968332515": {
+      "street": "西藏南路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 11.5,
+      "sampleStations": [
+        118,
+        258
+      ],
+      "lanes": [
+        3,
+        0
+      ]
+    },
+    "968332507": {
+      "street": "陆家浜路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 12,
+      "sampleStations": [
+        150,
+        328
+      ],
+      "lanes": [
+        3,
+        0
+      ]
+    },
+    "150943904": {
+      "street": "四川中路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 8,
+      "sampleStations": [
+        99,
+        216
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "33683439": {
+      "street": "人民路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 13,
+      "sampleStations": [
+        160,
+        350
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "24446738": {
+      "street": "瑞虹路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 15,
+      "sampleStations": [
+        233
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "24465651": {
+      "street": "天虹路",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 15,
+      "sampleStations": [
+        142
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "40784602": {
+      "street": "百步街",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 9,
+      "sampleStations": [
+        0
+      ],
+      "lanes": [
+        1,
+        1
+      ]
+    },
+    "168993860": {
+      "street": "东大名路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 16.5,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        1.1,
+        1.0
+      ],
+      "notes": "通行和专门模型使用北外滩独立连续断面；此处为跨场景的代表断面。"
+    },
+    "1533388565": {
+      "street": "东大名路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 18.4,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        1.9,
+        2.1
+      ],
+      "notes": "通行和专门模型使用北外滩独立连续断面；此处为跨场景的代表断面。"
+    },
+    "1298335708": {
+      "street": "东大名路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 16.3,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        1.0,
+        0.9
+      ],
+      "notes": "通行和专门模型使用北外滩独立连续断面；此处为跨场景的代表断面。"
+    },
+    "1298040489": {
+      "street": "东大名路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 17.1,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.8,
+        1.9
+      ],
+      "notes": "通行和专门模型使用北外滩独立连续断面；此处为跨场景的代表断面。"
+    },
+    "1101727304": {
+      "street": "东大名路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 17.1,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        1.2,
+        1.5
+      ],
+      "notes": "通行和专门模型使用北外滩独立连续断面；此处为跨场景的代表断面。"
+    },
+    "39693566": {
+      "street": "海门路",
+      "source": [
+        "eastDaming",
+        "sh2026"
+      ],
+      "width": 10.2,
+      "lanes": [
+        2,
+        1
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ]
+    },
+    "83563432": {
+      "street": "陕西北路",
+      "source": [
+        "jinganShaanxi"
+      ],
+      "width": 8.5,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        1.5,
+        0
+      ],
+      "sidewalk": [
+        2,
+        2
+      ],
+      "notes": "新闸路至北京西路，机动车道7米、左侧逆向非机动车道1.5米。两侧人行道名义各2米，沿线设施会影响净宽。"
+    },
+    "439015791": {
+      "street": "万航渡路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "margins": [
+        0.3,
+        1.5
+      ],
+      "notes": "乌鲁木齐北路至北京西路。每幅靠路缘一侧1.5米机非共板非机动车道，内侧路缘余量估算。"
+    },
+    "448934514": {
+      "street": "万航渡路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "margins": [
+        0.3,
+        1.5
+      ],
+      "notes": "乌鲁木齐北路至北京西路。每幅靠路缘一侧1.5米机非共板非机动车道，内侧路缘余量估算。"
+    },
+    "151369007": {
+      "street": "中兴路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "lanes": [
+        5,
+        0
+      ],
+      "separatedCycleTrack": 2.5,
+      "notes": "恒丰路至大统路标准段双向十车道，分幅按5+5建模。外侧另有2.5米独立非机动车道。普善路路口有可变车道。"
+    },
+    "1074409235": {
+      "street": "中兴路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "lanes": [
+        5,
+        0
+      ],
+      "separatedCycleTrack": 2.5,
+      "notes": "恒丰路至大统路标准段双向十车道，分幅按5+5建模。外侧另有2.5米独立非机动车道。普善路路口有可变车道。"
+    },
+    "1150332608": {
+      "street": "中兴路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "lanes": [
+        5,
+        0
+      ],
+      "separatedCycleTrack": 2.5,
+      "notes": "恒丰路至大统路标准段双向十车道，分幅按5+5建模。外侧另有2.5米独立非机动车道。普善路路口有可变车道。"
+    },
+    "1235082256": {
+      "street": "中兴路",
+      "source": [
+        "shanghaiCycleRenewal"
+      ],
+      "lanes": [
+        5,
+        0
+      ],
+      "separatedCycleTrack": 2.5,
+      "notes": "恒丰路至大统路标准段双向十车道，分幅按5+5建模。外侧另有2.5米独立非机动车道。普善路路口有可变车道。"
+    },
+    "1206661042": {
+      "street": "龙吴路（华发路北进口）",
+      "source": [
+        "longwuHuafaCount",
+        "sh2026",
+        "esri"
+      ],
+      "lanes": [
+        5,
+        0
+      ],
+      "width": 18,
+      "approach": true,
+      "sampleStations": [
+        29,
+        78,
+        117,
+        172
+      ],
+      "notes": "徐汇公安现场记录为北向南停车线四直一右，指路标志位于约60米前。18米是该进口分隔带至车行道外缘的航片代表值；横断面宽度和车道数仅用于该进口。"
+    },
+    "275515199": {
+      "street": "金科路",
+      "source": [
+        "jinkeCrossSection",
+        "sh2026",
+        "esri"
+      ],
+      "lanes": [
+        3,
+        0
+      ],
+      "width": 12.5,
+      "sampleStations": [
+        93,
+        232,
+        371
+      ],
+      "notes": "华夏中路至高科中路，公安资料明确双向六条机动车道（含公交车道）。此处为南、北分幅，航片中从内侧至右侧实线的代表宽约12.5米。"
+    },
+    "275515200": {
+      "street": "金科路",
+      "source": [
+        "jinkeCrossSection",
+        "sh2026",
+        "esri"
+      ],
+      "lanes": [
+        3,
+        0
+      ],
+      "width": 12.5,
+      "sampleStations": [
+        93,
+        232,
+        371
+      ],
+      "notes": "华夏中路至高科中路，公安资料明确双向六条机动车道（含公交车道）。此处为南、北分幅，航片中从内侧至右侧实线的代表宽约12.5米。"
+    },
+    "1126610722": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        91,
+        190
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "1213514626": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        124,
+        276
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "640331797": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        165,
+        385
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "1102887651": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        50,
+        107
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "1126610721": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        77,
+        147
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "148211335": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        83,
+        162
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "1102887641": {
+      "street": "上南路",
+      "source": [
+        "shangnanDesign",
+        "sh2026"
+      ],
+      "width": 14.5,
+      "widthBasis": "design",
+      "sampleStations": [
+        112,
+        215
+      ],
+      "notes": "林海公路至沪南公路标准机动车横断面设计值。道路中心线为双向四车道；两侧非机动车道和人行道另列。桥梁、短渠化段不套用这个值。"
+    },
+    "10260585": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "张杨路—潍坊西路—浦电路。浦建委综规〔2023〕40号机动车道14米，两侧人非共板另计；2026影像抽核8处横断面。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "1155731222": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "张杨路—潍坊西路—浦电路。浦建委综规〔2023〕40号机动车道14米，两侧人非共板另计；2026影像抽核8处横断面。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "1202688183": {
+      "street": "浦明路",
+      "source": [
+        "pumingDesign",
+        "sh2026",
+        "pumingTransfer"
+      ],
+      "width": 14,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "张杨路—潍坊西路—浦电路。浦建委综规〔2023〕40号机动车道14米，两侧人非共板另计；2026影像抽核8处横断面。",
+      "sidewalk": [
+        6,
+        6
+      ],
+      "sidewalkUse": "东昌路—浦电路标准断面为两侧各6米人非共板，绿化带另计；出入口和路口以实际可铺空间裁切。"
+    },
+    "253924915": {
+      "street": "虹漕路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          180,
+          47,
+          "漕宝路",
+          "田林路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1237136557": {
+      "street": "虹漕路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          181,
+          47,
+          "宜山路",
+          "钦江路"
+        ]
+      ],
+      "width": 15.1
+    },
+    "492979885": {
+      "street": "虹漕南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          183,
+          47,
+          "江安路",
+          "浦北路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "492979890": {
+      "street": "虹漕南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          184,
+          47,
+          "百花街",
+          "钦州南路"
+        ],
+        [
+          186,
+          47,
+          "浦北路",
+          "百花街"
+        ]
+      ],
+      "width": 15.0
+    },
+    "70989481": {
+      "street": "龙川路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          231,
+          49,
+          "罗秀路",
+          "罗香路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "1326193781": {
+      "street": "龙水南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          250,
+          50,
+          "天钥桥南路",
+          "临江路"
+        ]
+      ],
+      "width": 14.2
+    },
+    "1227641605": {
+      "street": "龙水南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          251,
+          50,
+          "临江路",
+          "云锦路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "1307776529": {
+      "street": "龙水南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          251,
+          50,
+          "临江路",
+          "云锦路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "1474610048": {
+      "street": "龙水南路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          251,
+          50,
+          "临江路",
+          "云锦路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "1100831001": {
+      "street": "斜土路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          312,
+          52,
+          "大木桥路",
+          "小木桥路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "655451194": {
+      "street": "斜土路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          313,
+          52,
+          "天钥桥路",
+          "零陵路"
+        ]
+      ],
+      "width": 14.2
+    },
+    "1064340575": {
+      "street": "斜土路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          313,
+          52,
+          "天钥桥路",
+          "零陵路"
+        ]
+      ],
+      "width": 14.2
+    },
+    "147711046": {
+      "street": "斜土路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          314,
+          52,
+          "茶陵北路",
+          "大木桥路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "135626788": {
+      "street": "钦州北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          363,
+          54,
+          "桂箐路",
+          "桂平路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "655451186": {
+      "street": "苍梧路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          394,
+          56,
+          "宜山路",
+          "钦江路"
+        ]
+      ],
+      "width": 9.0
+    },
+    "68313224": {
+      "street": "苍梧路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          395,
+          56,
+          "钦江路",
+          "钦州北路"
+        ]
+      ],
+      "width": 9.0
+    },
+    "72083056": {
+      "street": "茶陵北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          405,
+          56,
+          "斜土路",
+          "茶陵路"
+        ]
+      ],
+      "width": 11.5
+    },
+    "1235145926": {
+      "street": "茶陵路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          408,
+          56,
+          "零陵北路",
+          "茶陵北路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "1100831018": {
+      "street": "茶陵路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          408,
+          56,
+          "零陵北路",
+          "茶陵北路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "1211499387": {
+      "street": "茶陵路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          409,
+          56,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "1131957515": {
+      "street": "长桥路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          418,
+          57,
+          "罗香路",
+          "罗秀路"
+        ]
+      ],
+      "width": 8.2
+    },
+    "1131957519": {
+      "street": "长桥路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          418,
+          57,
+          "罗香路",
+          "罗秀路"
+        ]
+      ],
+      "width": 8.2
+    },
+    "1131957516": {
+      "street": "长桥路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          418,
+          57,
+          "罗香路",
+          "罗秀路"
+        ]
+      ],
+      "width": 8.2
+    },
+    "1288259451": {
+      "street": "枫林路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          448,
+          58,
+          "龙华中路",
+          "瑞宁路"
+        ]
+      ],
+      "width": 17.5
+    },
+    "654530837": {
+      "street": "古美路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          465,
+          58,
+          "田林路",
+          "田州路"
+        ],
+        [
+          464,
+          58,
+          "田州路",
+          "漕宝路"
+        ]
+      ],
+      "width": 15.0
+    },
+    "1110457981": {
+      "street": "古美路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          466,
+          58,
+          "宜山路",
+          "田林路"
+        ]
+      ],
+      "width": 15.4
+    },
+    "1330568390": {
+      "street": "桂江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          487,
+          59,
+          "浦北路",
+          "桂江支路"
+        ]
+      ],
+      "width": 9.0
+    },
+    "1117800959": {
+      "street": "桂江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          488,
+          59,
+          "江安路",
+          "浦北路"
+        ]
+      ],
+      "width": 9.0
+    },
+    "1273405468": {
+      "street": "桂江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          490,
+          59,
+          "沪闵路",
+          "百花街"
+        ]
+      ],
+      "width": 9.0
+    },
+    "230491006": {
+      "street": "桂江支路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          491,
+          59,
+          "桂江路",
+          "虹梅路"
+        ]
+      ],
+      "width": 9.1
+    },
+    "492979894": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          497,
+          60,
+          "钦州南路",
+          "浦北路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "655451183": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          498,
+          60,
+          "贺阀路",
+          "钦州北路"
+        ],
+        [
+          504,
+          60,
+          "钦江路",
+          "贺阀路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "253924914": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          499,
+          60,
+          "漕宝路",
+          "全州路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1273405477": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          500,
+          60,
+          "全州路",
+          "田林路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1273405480": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          500,
+          60,
+          "全州路",
+          "田林路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1273405478": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          500,
+          60,
+          "全州路",
+          "田林路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1007518373": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          502,
+          60,
+          "平果路",
+          "宜山路"
+        ],
+        [
+          501,
+          60,
+          "田林路",
+          "平果路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "655451182": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          503,
+          60,
+          "宜山路",
+          "钦江路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "38853662": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          505,
+          60,
+          "浦北路",
+          "江安路"
+        ]
+      ],
+      "width": 13.1
+    },
+    "1117800968": {
+      "street": "桂平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          505,
+          60,
+          "浦北路",
+          "江安路"
+        ]
+      ],
+      "width": 13.1
+    },
+    "654530831": {
+      "street": "桂箐路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          511,
+          60,
+          "宜山路",
+          "钦江路"
+        ]
+      ],
+      "width": 12.2
+    },
+    "1327168509": {
+      "street": "华容路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          518,
+          61,
+          "龙华路",
+          "双峰路"
+        ]
+      ],
+      "width": 11.6
+    },
+    "72083031": {
+      "street": "华容路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          518,
+          61,
+          "龙华路",
+          "双峰路"
+        ]
+      ],
+      "width": 11.6
+    },
+    "72083077": {
+      "street": "合宝路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          522,
+          61,
+          "斜土路",
+          "正阳路"
+        ]
+      ],
+      "width": 7.5
+    },
+    "1117800965": {
+      "street": "江安路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          547,
+          62,
+          "桂平路",
+          "桂江路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "1231937669": {
+      "street": "江安路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          547,
+          62,
+          "桂平路",
+          "桂江路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "38853649": {
+      "street": "江安路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          548,
+          62,
+          "虹漕南路",
+          "百花街"
+        ],
+        [
+          549,
+          62,
+          "百花街",
+          "桂平路"
+        ]
+      ],
+      "width": 12.2
+    },
+    "72083069": {
+      "street": "零陵北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          571,
+          63,
+          "零陵路",
+          "茶陵路"
+        ]
+      ],
+      "width": 13.0
+    },
+    "70989332": {
+      "street": "罗香路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          598,
+          64,
+          "老沪闵路",
+          "龙临路"
+        ]
+      ],
+      "width": 8.1
+    },
+    "1077019228": {
+      "street": "罗香路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          599,
+          64,
+          "龙临路",
+          "长桥路"
+        ]
+      ],
+      "width": 8.1
+    },
+    "70989755": {
+      "street": "梅陇路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          611,
+          64,
+          "天等路",
+          "龙州路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "230349953": {
+      "street": "平果路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          621,
+          65,
+          "桂箐路",
+          "桂平路"
+        ],
+        [
+          622,
+          65,
+          "桂平路",
+          "桂果路"
+        ]
+      ],
+      "width": 9.2
+    },
+    "39961040": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          627,
+          65,
+          "桂平路",
+          "桂江路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "230244500": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          628,
+          65,
+          "百花街",
+          "桂平路"
+        ],
+        [
+          629,
+          65,
+          "虹漕南路",
+          "百花街"
+        ]
+      ],
+      "width": 12.0
+    },
+    "1324706235": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          632,
+          65,
+          "柳州路",
+          "桂林东街"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1324706237": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          632,
+          65,
+          "柳州路",
+          "桂林东街"
+        ]
+      ],
+      "width": 12.1
+    },
+    "131465613": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          633,
+          65,
+          "柳州路",
+          "钦州路"
+        ]
+      ],
+      "width": 16.2
+    },
+    "1237136558": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          635,
+          65,
+          "苍梧路",
+          "虹漕路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "655451185": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          636,
+          65,
+          "桂林路",
+          "苍梧路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "1273405472": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          637,
+          65,
+          "桂箐路",
+          "上林路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "135626769": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          638,
+          65,
+          "上林路",
+          "桂平路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1273405470": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          638,
+          65,
+          "上林路",
+          "桂平路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "655451184": {
+      "street": "钦江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          640,
+          65,
+          "桂平路",
+          "桂果路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "230350700": {
+      "street": "全州路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          656,
+          66,
+          "桂箐路",
+          "桂平路"
+        ]
+      ],
+      "width": 8.7
+    },
+    "448953261": {
+      "street": "三汇路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          658,
+          66,
+          "漕溪路",
+          "中山西路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "72083018": {
+      "street": "三角东街",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          660,
+          66,
+          "零陵路",
+          "影业街"
+        ]
+      ],
+      "width": 11.0
+    },
+    "38866846": {
+      "street": "田林路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          703,
+          68,
+          "桂箐路",
+          "桂平路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "492981119": {
+      "street": "田林路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          704,
+          68,
+          "苍梧路",
+          "虹漕路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "492979896": {
+      "street": "田林路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          705,
+          68,
+          "桂林路",
+          "苍梧路"
+        ]
+      ],
+      "width": 12.1
+    },
+    "1074722375": {
+      "street": "吴中东路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          724,
+          69,
+          "中山西路",
+          "古宜路"
+        ]
+      ],
+      "width": 15.5
+    },
+    "230350699": {
+      "street": "梅果路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          810,
+          72,
+          "桂果路",
+          "虹梅路"
+        ]
+      ],
+      "width": 16.0
+    },
+    "1254816448": {
+      "street": "龙兰路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          823,
+          73,
+          "丰谷路",
+          "云锦路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "1255200915": {
+      "street": "龙兰路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          823,
+          73,
+          "丰谷路",
+          "云锦路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "1211527375": {
+      "street": "昭平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          826,
+          73,
+          "华山路",
+          "天平路"
+        ]
+      ],
+      "width": 12.0
+    },
+    "130927588": {
+      "street": "昭平路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          827,
+          73,
+          "华山路",
+          "恭城路"
+        ]
+      ],
+      "width": 10.0
+    },
+    "1152301358": {
+      "street": "虹漕路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          179,
+          47,
+          "田林路",
+          "宜山路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            479986580,
+            10569486857
+          ],
+          "width": 12.1,
+          "row": 179
+        }
+      ]
+    },
+    "100323305": {
+      "street": "百花街",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          381,
+          55,
+          "桂江路",
+          "桂平支路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            1159926345,
+            479979484
+          ],
+          "width": 6.0,
+          "row": 381
+        }
+      ]
+    },
+    "39961169": {
+      "street": "百花街",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          382,
+          55,
+          "浦北路",
+          "虹漕南路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            479978516,
+            479979433
+          ],
+          "width": 6.0,
+          "row": 382
+        }
+      ]
+    },
+    "1100831019": {
+      "street": "茶陵路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          406,
+          56,
+          "大木桥路",
+          "零陵北路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            4225546021,
+            3026466100
+          ],
+          "width": 9.1,
+          "row": 406
+        }
+      ]
+    },
+    "72083061": {
+      "street": "茶陵路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          407,
+          56,
+          "茶陵北路",
+          "零陵路"
+        ],
+        [
+          409,
+          56,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            3026466102,
+            3026466099
+          ],
+          "width": 11.0,
+          "row": 407
+        },
+        {
+          "between": [
+            3026466099,
+            856908810
+          ],
+          "width": 14.0,
+          "row": 409
+        }
+      ]
+    },
+    "1388704689": {
+      "street": "船厂路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          420,
+          57,
+          "中山南二路",
+          "龙华中路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            2412404188,
+            2412404178
+          ],
+          "width": 14.0,
+          "row": 420
+        }
+      ]
+    },
+    "47226028": {
+      "street": "枫林路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          447,
+          58,
+          "中山南二路",
+          "龙华中路"
+        ],
+        [
+          442,
+          58,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            714019439,
+            714016206
+          ],
+          "width": 17.3,
+          "row": 447
+        },
+        {
+          "between": [
+            714016203,
+            622623813
+          ],
+          "width": 9.1,
+          "row": 442
+        }
+      ]
+    },
+    "95775639": {
+      "street": "桂果路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          480,
+          59,
+          "平果路",
+          "宜山路"
+        ],
+        [
+          483,
+          59,
+          "田林路",
+          "平果路"
+        ],
+        [
+          482,
+          59,
+          "全州路",
+          "田林路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            10569486853,
+            2388619236
+          ],
+          "width": 9.2,
+          "row": 480
+        },
+        {
+          "between": [
+            2388619236,
+            1110091505
+          ],
+          "width": 9.2,
+          "row": 483
+        },
+        {
+          "between": [
+            1110091505,
+            1110091506
+          ],
+          "width": 9.2,
+          "row": 482
+        }
+      ]
+    },
+    "38853645": {
+      "street": "桂江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          486,
+          59,
+          "桂江支路",
+          "钦州南路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            2389906308,
+            461453250
+          ],
+          "width": 9.0,
+          "row": 486
+        }
+      ]
+    },
+    "38853654": {
+      "street": "桂江路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          490,
+          59,
+          "沪闵路",
+          "百花街"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            11825057463,
+            479979484
+          ],
+          "width": 9.0,
+          "row": 490
+        }
+      ]
+    },
+    "654530834": {
+      "street": "桂箐路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          509,
+          60,
+          "贺阀路",
+          "钦州北路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            2388615487,
+            1110091959
+          ],
+          "width": 12.2,
+          "row": 509
+        }
+      ]
+    },
+    "664078701": {
+      "street": "桂箐路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          510,
+          60,
+          "田林路",
+          "平果路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            840450724,
+            2388619238
+          ],
+          "width": 12.2,
+          "row": 510
+        }
+      ]
+    },
+    "47226033": {
+      "street": "嘉善路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          533,
+          61,
+          "复兴中路",
+          "永康路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            601681509,
+            601669728
+          ],
+          "width": 9.1,
+          "row": 533
+        }
+      ]
+    },
+    "50417195": {
+      "street": "凯进路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          553,
+          62,
+          "宜山路",
+          "中山西路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            10578094810,
+            640589370
+          ],
+          "width": 8.2,
+          "row": 553
+        }
+      ]
+    },
+    "492979882": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          630,
+          65,
+          "桂林西街",
+          "虹漕南路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            479973607,
+            479976237
+          ],
+          "width": 12.0,
+          "row": 630
+        }
+      ]
+    },
+    "230244499": {
+      "street": "浦北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          634,
+          65,
+          "桂林东街",
+          "桂林路"
+        ],
+        [
+          632,
+          65,
+          "柳州路",
+          "桂林东街"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            479964239,
+            479977026
+          ],
+          "width": 17.0,
+          "row": 634
+        },
+        {
+          "between": [
+            479977026,
+            11425939829
+          ],
+          "width": 12.1,
+          "row": 632
+        }
+      ]
+    },
+    "72084609": {
+      "street": "文定路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          719,
+          69,
+          "中山西路",
+          "田川路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            9827312496,
+            856925879
+          ],
+          "width": 14.0,
+          "row": 719
+        }
+      ]
+    },
+    "72084644": {
+      "street": "徐虹北路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          769,
+          71,
+          "柿子湾路",
+          "凯旋路"
+        ],
+        [
+          768,
+          71,
+          "南丹路",
+          "柿子湾路"
+        ],
+        [
+          767,
+          71,
+          "虹桥路",
+          "南丹路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            640589428,
+            1679025087
+          ],
+          "width": 13.5,
+          "row": 769
+        },
+        {
+          "between": [
+            1679025087,
+            376509792
+          ],
+          "width": 13.5,
+          "row": 768
+        },
+        {
+          "between": [
+            376509792,
+            287798244
+          ],
+          "width": 11.5,
+          "row": 767
+        }
+      ]
+    },
+    "230477506": {
+      "street": "宜州路",
+      "source": [
+        "xuhuiStreetInventory2024"
+      ],
+      "maintenanceRows": [
+        [
+          778,
+          71,
+          "宜山路",
+          "田林路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            10569486856,
+            2389795324
+          ],
+          "width": 6.3,
+          "row": 778
+        }
+      ]
+    },
+    "835645753": {
+      "street": "保屯路",
+      "source": [
+        "hpBaotunPolice"
+      ],
+      "ranges": [
+        {
+          "between": [
+            7799862920,
+            619530378
+          ],
+          "width": 8.5
+        }
+      ],
+      "notes": "瞿溪路—斜土东路。黄浦公安实地踏勘车行道8–9米，取中值8.5米，包括双向非机动车通行空间；机动车向北单向。南侧至中山南路不外推。"
+    },
+    "39693799": {
+      "street": "东沙虹港路",
+      "source": [
+        "hkDongshahonggangAsBuilt"
+      ],
+      "width": 12,
+      "sidewalk": [
+        4,
+        4
+      ],
+      "notes": "四平路—曲阳南路竣工标准断面。主段两侧人行各4米，车行12米；保留端部分流支线本身的宽度。"
+    },
+    "1241652740": {
+      "street": "平陆路",
+      "source": [
+        "jaPingluOpen",
+        "jaPingluSection"
+      ],
+      "width": 12,
+      "widthBasis": "design",
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        2.5,
+        2.5
+      ],
+      "notes": "已通车，双向2快2慢。标准断面机动车道7米、两侧非机动车各2.5米。绿地内部曲线步道单独定位。"
+    },
+    "1081835760": {
+      "street": "光灿路",
+      "source": [
+        "pdGuangcanMaintenance"
+      ],
+      "width": 14,
+      "notes": "高东镇公布的现状14米车行道。只登记樱花园—外环线范围内的完整中间两段；绿化与人行面积单独计算。"
+    },
+    "47277958": {
+      "street": "光灿路",
+      "source": [
+        "pdGuangcanMaintenance"
+      ],
+      "width": 14,
+      "notes": "高东镇公布的现状14米车行道。只登记樱花园—外环线范围内的完整中间两段；绿化与人行面积单独计算。"
+    },
+    "226902646": {
+      "street": "盐朝公路跨G1503桥",
+      "source": [
+        "sh2026",
+        "esri",
+        "pdYanchaoCrossing"
+      ],
+      "width": 12.5,
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        2.5,
+        2.5
+      ],
+      "structureWidth": 13,
+      "sampleStations": [
+        8,
+        30,
+        58,
+        96,
+        125,
+        167,
+        191,
+        225,
+        265,
+        287
+      ],
+      "edgeTransects": [
+        [
+          8,
+          12.8
+        ],
+        [
+          30,
+          12.5
+        ],
+        [
+          58,
+          13.3
+        ],
+        [
+          96,
+          12.8
+        ],
+        [
+          125,
+          12.6
+        ],
+        [
+          167,
+          12.5
+        ],
+        [
+          191,
+          13
+        ],
+        [
+          225,
+          13
+        ],
+        [
+          265,
+          13.1
+        ],
+        [
+          287,
+          12.5
+        ]
+      ],
+      "notes": "按西桥头沿导航轴向东量测。表列距西桥头米数和两侧护栏亮暗界之间的估读宽度。结构边界约13米，去除边桁、缘石取可铺装宽12.5米。机动车中心黄线与两侧纵向白线间隔分别约3.6至3.8米，双侧外缘各约2.5米；未将桥外北侧连续阴影或外缘铺装算成机动车道。2026市测绘院正射与Esri独立时相复核，单条边界读图误差约0.3至0.6米。浦东建交委文件仅用于定位盐朝公路G1503跨线桥。"
+    },
+    "226902657": {
+      "street": "盐朝公路西引道",
+      "source": [
+        "sh2026",
+        "esri",
+        "pdYanchaoCrossing"
+      ],
+      "ranges": [
+        {
+          "between": [
+            2356294504,
+            2356294523
+          ],
+          "startInset": 28,
+          "width": 12.5
+        }
+      ],
+      "marginsAtWidth": [
+        12.5,
+        2.5,
+        2.5
+      ],
+      "sampleStations": [
+        37,
+        54,
+        68,
+        91
+      ],
+      "notes": "西引道东向。按正射连续可辨缘石，仅更新本路线起点以东28米至2356294523西桥头，保留首段树影和支路口原资料。两侧白边以外为连续铺装边带。"
+    },
+    "226902656": {
+      "street": "盐朝公路东引道",
+      "source": [
+        "sh2026",
+        "esri",
+        "pdYanchaoCrossing"
+      ],
+      "ranges": [
+        {
+          "between": [
+            2356294478,
+            2356294571
+          ],
+          "width": 12.5
+        }
+      ],
+      "marginsAtWidth": [
+        12.5,
+        2.5,
+        2.5
+      ],
+      "sampleStations": [
+        8,
+        30,
+        60,
+        73
+      ],
+      "notes": "东桥头至2356294571节点约88米。其东有交叉出入口、高架和树影，路面收窄，沿用原资料。两侧白边以外为连续铺装边带。"
+    },
+    "1005410830": {
+      "street": "宛平南路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhNorthSouthOneWay"
+      ],
+      "maintenanceRows": [
+        [
+          295,
+          52,
+          "中山南二路",
+          "龙华路"
+        ]
+      ],
+      "width": 15.4
+    },
+    "1068879776": {
+      "street": "宛平南路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhNorthSouthOneWay"
+      ],
+      "maintenanceRows": [
+        [
+          296,
+          52,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "width": 20.0
+    },
+    "38867851": {
+      "street": "柳州路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          353,
+          54,
+          "宜山路",
+          "钦州北路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "1256763488": {
+      "street": "柳州路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          353,
+          54,
+          "宜山路",
+          "钦州北路"
+        ]
+      ],
+      "width": 14.0
+    },
+    "1225879526": {
+      "street": "武宣路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhWuxuanDesign",
+        "xhWuxuanPolice",
+        "xhWuxuanChannelDiagram"
+      ],
+      "maintenanceRows": [
+        [
+          368,
+          55,
+          "石龙路",
+          "南宁路"
+        ]
+      ],
+      "width": 21.0,
+      "lanes": [
+        2,
+        2
+      ],
+      "motorDirection": "both",
+      "notes": "2024交警实拍确认双向运行。一般路段双向四道，石龙路北进口局部调整为三进一出。",
+      "turnApproach": {
+        "axis": 1,
+        "fromEndM": [
+          135,
+          105
+        ],
+        "lanes": [
+          3,
+          1
+        ],
+        "movement": [
+          "left",
+          "left:no_u_turn",
+          "right"
+        ],
+        "basis": "交警2024年3月公布的渠化图和完工照片、2026正射。距石龙路交叉中心约135–105米双黄线横移；渠化处单侧3条机动车道，另一方向1条。正射中斑马线中心距道路南端约18.5米，停止线约25米。",
+        "markings": {
+          "stopFromEnd": 25,
+          "innerStopSetback": 1.8,
+          "crossingFromEnd": 18.5,
+          "crossingDepth": 3.8,
+          "crossingSkew": -0.09,
+          "arrowFromEnd": 34
+        }
+      },
+      "margins": [
+        3.5,
+        3.5
+      ],
+      "marginBasis": "与交警渠化图、现场照片和正射对照：两侧非机动车通行带各约3.5米，21米养护铺面内，机动车一般断面约14米。为影像估值。"
+    },
+    "1225879512": {
+      "street": "武宣路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhWuxuanDesign",
+        "xhWuxuanPolice",
+        "xhWuxuanChannelDiagram"
+      ],
+      "maintenanceRows": [
+        [
+          368,
+          55,
+          "石龙路",
+          "南宁路"
+        ]
+      ],
+      "width": 21.0,
+      "lanes": [
+        2,
+        2
+      ],
+      "motorDirection": "both",
+      "notes": "2024交警实拍确认双向运行。一般路段双向四道，石龙路北进口局部调整为三进一出。",
+      "margins": [
+        3.5,
+        3.5
+      ],
+      "marginBasis": "与交警渠化图、现场照片和正射对照：两侧非机动车通行带各约3.5米，21米养护铺面内，机动车一般断面约14米。为影像估值。"
+    },
+    "1326193782": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          576,
+          63,
+          "东安路",
+          "枫林路"
+        ]
+      ],
+      "width": 9.0
+    },
+    "1337646282": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhLinglingPolice"
+      ],
+      "maintenanceRows": [
+        [
+          577,
+          63,
+          "宛平南路",
+          "东安路"
+        ]
+      ],
+      "width": 9.0,
+      "lanes": [
+        1,
+        0
+      ],
+      "notes": "徐汇公安明确宛平南路至东安路由西向东一根机动车道。路面宽另含非机通行带。"
+    },
+    "655451193": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          581,
+          63,
+          "斜土路",
+          "漕溪北路"
+        ]
+      ],
+      "width": 19.8
+    },
+    "1332638367": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          581,
+          63,
+          "斜土路",
+          "漕溪北路"
+        ]
+      ],
+      "width": 19.8
+    },
+    "1005410831": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          582,
+          63,
+          "天钥桥路",
+          "斜土路"
+        ]
+      ],
+      "width": 19.8
+    },
+    "47005632": {
+      "street": "华发路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          836,
+          73,
+          "龙吴路",
+          "长华路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "1227641667": {
+      "street": "华发路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          836,
+          73,
+          "龙吴路",
+          "长华路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "1227641668": {
+      "street": "华发路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          836,
+          73,
+          "龙吴路",
+          "长华路"
+        ]
+      ],
+      "width": 11.0
+    },
+    "655451190": {
+      "street": "桂林路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhGuilinTrafficSurvey"
+      ],
+      "maintenanceRows": [
+        [
+          154,
+          46,
+          "田林路",
+          "宜山路"
+        ],
+        [
+          155,
+          46,
+          "田林路",
+          "宜山路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          154,
+          "东侧",
+          12.0
+        ],
+        [
+          155,
+          "西侧",
+          12.0
+        ]
+      ],
+      "width": 24.0,
+      "lanes": [
+        2,
+        2
+      ],
+      "notes": "沪闵路至宜山路机动车道调查双向四道。现状核对田林路两侧一般路段的分道线，清扫路面含两侧边带。"
+    },
+    "1005421109": {
+      "street": "桂林路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhGuilinTrafficSurvey"
+      ],
+      "maintenanceRows": [
+        [
+          156,
+          46,
+          "漕宝路",
+          "田林路"
+        ],
+        [
+          157,
+          46,
+          "漕宝路",
+          "田林路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          156,
+          "东侧",
+          13.5
+        ],
+        [
+          157,
+          "西侧",
+          13.5
+        ]
+      ],
+      "width": 27.0,
+      "lanes": [
+        2,
+        2
+      ],
+      "notes": "沪闵路至宜山路机动车道调查双向四道。现状核对田林路两侧一般路段的分道线，清扫路面含两侧边带。"
+    },
+    "233150147": {
+      "street": "天钥桥路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhNorthSouthOneWay"
+      ],
+      "maintenanceRows": [
+        [
+          682,
+          67,
+          "零陵路",
+          "中山南二路"
+        ],
+        [
+          683,
+          67,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          682,
+          "东侧",
+          9.8
+        ],
+        [
+          683,
+          "西侧",
+          9.8
+        ]
+      ],
+      "width": 19.6
+    },
+    "1238528031": {
+      "street": "天钥桥路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhNorthSouthOneWay"
+      ],
+      "maintenanceRows": [
+        [
+          682,
+          67,
+          "零陵路",
+          "中山南二路"
+        ],
+        [
+          683,
+          67,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          682,
+          "东侧",
+          9.8
+        ],
+        [
+          683,
+          "西侧",
+          9.8
+        ]
+      ],
+      "width": 19.6
+    },
+    "1117776188": {
+      "street": "天钥桥路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026",
+        "xhNorthSouthOneWay"
+      ],
+      "maintenanceRows": [
+        [
+          682,
+          67,
+          "零陵路",
+          "中山南二路"
+        ],
+        [
+          683,
+          67,
+          "零陵路",
+          "中山南二路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          682,
+          "东侧",
+          9.8
+        ],
+        [
+          683,
+          "西侧",
+          9.8
+        ]
+      ],
+      "width": 19.6
+    },
+    "72083066": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          575,
+          63,
+          "枫林路",
+          "小木桥路"
+        ],
+        [
+          580,
+          63,
+          "大木桥路",
+          "小木桥路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            622623813,
+            3026283738
+          ],
+          "width": 9.0
+        },
+        {
+          "between": [
+            3026283738,
+            4225546015
+          ],
+          "width": 13.0
+        }
+      ]
+    },
+    "422825800": {
+      "street": "零陵路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          579,
+          63,
+          "零陵北路",
+          "大木桥路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            4225546016,
+            3026470525
+          ],
+          "width": 9.0
+        }
+      ]
+    },
+    "232920702": {
+      "street": "小木桥路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          760,
+          70,
+          "中山南二路",
+          "龙华中路"
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            603837162,
+            714020732
+          ],
+          "width": 10.5
+        }
+      ]
+    },
+    "49026812": {
+      "street": "小木桥路",
+      "source": [
+        "xuhuiStreetInventory2024",
+        "sh2026"
+      ],
+      "maintenanceRows": [
+        [
+          748,
+          70,
+          "斜土路",
+          "零陵路"
+        ],
+        [
+          755,
+          70,
+          "斜土路",
+          "零陵路"
+        ]
+      ],
+      "maintenanceSides": [
+        [
+          748,
+          "西侧",
+          5.0
+        ],
+        [
+          755,
+          "东侧",
+          5.1
+        ]
+      ],
+      "ranges": [
+        {
+          "between": [
+            605419515,
+            3026283738
+          ],
+          "width": 10.1
+        }
+      ]
+    },
+    "1251516388": {
+      "street": "天钥桥南路",
+      "source": [
+        "xhSouthTianyaoqiao",
+        "sh2026"
+      ],
+      "width": 13,
+      "widthBasis": "design",
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        3,
+        3
+      ],
+      "sidewalk": [
+        3,
+        3
+      ],
+      "sidewalkUse": "批复两侧分别4米、3米。两侧记录可核实的连续3米，在无法辨认外侧界线处保留现场既有的人行铺面。",
+      "notes": "黄石路—龙耀路，机动车双向两道，非机动车双向两道。按两侧绿地和沿街建筑物边界剪裁。"
+    },
+    "1251516389": {
+      "street": "天钥桥南路",
+      "source": [
+        "xhSouthTianyaoqiao",
+        "sh2026"
+      ],
+      "width": 13,
+      "widthBasis": "design",
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        3,
+        3
+      ],
+      "sidewalk": [
+        3,
+        3
+      ],
+      "sidewalkUse": "批复两侧分别4米、3米。两侧记录可核实的连续3米，在无法辨认外侧界线处保留现场既有的人行铺面。",
+      "notes": "黄石路—龙耀路，机动车双向两道，非机动车双向两道。按两侧绿地和沿街建筑物边界剪裁。"
+    },
+    "836310575": {
+      "street": "广延路",
+      "source": [
+        "jaGuangyanAsBuilt",
+        "sh2026"
+      ],
+      "width": 12,
+      "sidewalk": [
+        4,
+        4
+      ],
+      "sidewalkUse": "竣工范围彭江路至蚂蚁浜河长317.8米，人行道总宽8米；地面两侧以4米标准断面配对并据真实沿街用地裁切，桥跨单独处理。"
+    },
+    "437452571": {
+      "street": "凤阳路",
+      "source": [
+        "hpFengyangPolice",
+        "sh2026"
+      ],
+      "width": 9,
+      "notes": "成都北路东侧至黄河路，公安实测路面8–10米，取代表值9米；机动车单向，非机动车双向。"
+    },
+    "1214520065": {
+      "street": "凤阳路",
+      "source": [
+        "hpFengyangPolice",
+        "sh2026"
+      ],
+      "ranges": [
+        {
+          "between": [
+            5211671439,
+            638736480
+          ],
+          "width": 9
+        }
+      ],
+      "notes": "成都北路至黄河路的实测8–10米取中值9米。黄河路以东保留既有值。"
+    },
+    "39838854": {
+      "street": "新昌路",
+      "source": [
+        "hpFengyangPolice",
+        "sh2026"
+      ],
+      "ranges": [
+        {
+          "between": [
+            477589255,
+            477589181
+          ],
+          "width": 6.5
+        }
+      ],
+      "notes": "公安记录南京西路至凤阳路最窄处6–7米。只登记凤阳路以南、影像能辨识两侧车行边缘的两个连续短段，合约83米。"
+    },
+    "1093112871": {
+      "street": "赤峰路626弄",
+      "source": [
+        "hkChifengStreet",
+        "hkChifengAsBuilt",
+        "hkChifengMaintenance",
+        "sh2026"
+      ],
+      "width": 5,
+      "sidewalk": [
+        2,
+        0
+      ],
+      "flushWalk": {
+        "side": "left",
+        "color": "#558cb8"
+      },
+      "notes": "虹口建成项目约380米，5米车行、2米单侧步行。按从赤峰路向北的方向，校方一侧设置齐平彩色步行带，出入口与交叉车道留通。",
+      "pedestrianLinks": [
+        {
+          "width": 3.0,
+          "color": "#b7b1a4",
+          "points": [
+            [
+              121.48124327,
+              31.28745237
+            ],
+            [
+              121.48148221,
+              31.28745094
+            ],
+            [
+              121.48163702,
+              31.28744806
+            ],
+            [
+              121.48179183,
+              31.28744518
+            ],
+            [
+              121.48198534,
+              31.28744374
+            ]
+          ],
+          "basis": "中山北二路南侧；两期正射均可辨识的连续东西向浅色步道，扣除内环匝道和实际沿街用地。"
+        },
+        {
+          "width": 2.0,
+          "color": "#b7b1a4",
+          "points": [
+            [
+              121.48161178,
+              31.28742216
+            ],
+            [
+              121.48161683,
+              31.28743367
+            ],
+            [
+              121.48162693,
+              31.28744806
+            ]
+          ],
+          "basis": "接北口蓝色人行带与南侧步道的过渡平台，未见可证实的高差或车道开口。"
+        }
+      ]
+    },
+    "1338068672": {
+      "street": "江山路（正嘉路口东侧）",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 28,
+      "lanes": [
+        3,
+        3
+      ],
+      "margins": [
+        2.8,
+        2.8
+      ],
+      "outsideBoundaryConnection": true,
+      "edgeTransects": [
+        {
+          "stationM": 24,
+          "esriOffsetsM": [
+            -13.8,
+            14.1
+          ],
+          "municipalOffsetsM": [
+            -14.6,
+            15.0
+          ]
+        }
+      ],
+      "notes": "正嘉路交叉中心至西桥台25.05米。浦东区界以西3.5米的同一连续引道，入库但不计入浦东区内数。交叉口内部不延伸桥面车道分隔线。"
+    },
+    "1229490503": {
+      "street": "江山路正嘉路东侧跨河桥",
+      "source": [
+        "sh2026",
+        "esri"
+      ],
+      "width": 28,
+      "lanes": [
+        3,
+        3
+      ],
+      "margins": [
+        2.8,
+        2.8
+      ],
+      "edgeTransects": [
+        {
+          "fromWestJunctionM": 30,
+          "esriOffsetsM": [
+            -14,
+            14.2
+          ],
+          "municipalOffsetsM": [
+            -12.7,
+            15.4
+          ]
+        },
+        {
+          "fromWestJunctionM": 35,
+          "esriOffsetsM": [
+            -14.1,
+            14.3
+          ],
+          "municipalOffsetsM": [
+            -12.6,
+            15.1
+          ]
+        },
+        {
+          "fromWestJunctionM": 40,
+          "esriOffsetsM": [
+            -14,
+            14.2
+          ],
+          "municipalOffsetsM": [
+            -12.7,
+            15
+          ]
+        },
+        {
+          "fromWestJunctionM": 45,
+          "esriOffsetsM": [
+            -14.1,
+            14
+          ],
+          "municipalOffsetsM": [
+            -12.4,
+            15.2
+          ]
+        },
+        {
+          "fromWestJunctionM": 51,
+          "esriOffsetsM": [
+            -14.2,
+            14
+          ],
+          "municipalOffsetsM": [
+            -12.9,
+            15
+          ]
+        }
+      ],
+      "notes": "桥长34.06米。横向对照共十道断面；中心黄线两侧各两条白色虚分隔线。28米为车行铺装，外侧浅色设施通行带各约3米，整个桥面约34米。两组影像的轴线有约1米配准差。"
+    },
+    "1229490502": {
+      "street": "江山路东岸厂区门前",
+      "source": [
+        "sh2026",
+        "esri",
+        "pdPublicJiangshanSegments",
+        "pdFactoryContinuation"
+      ],
+      "ranges": [
+        {
+          "between": [
+            11401325196,
+            11401325197
+          ],
+          "startInset": 27.9,
+          "width": 28
+        }
+      ],
+      "notes": "仅将东桥台以东约7.5米仍能辨清的连续铺装登记为28米。其后实景为分流岗亭、货车等候和控制出入口；不将桥上的车道数或公众通行权延伸进门区。",
+      "accessEvidence": {
+        "node": 11401325196,
+        "onlyContinuation": 907920271,
+        "access": "customers",
+        "snapshot": "2026-12-04",
+        "notes": "车行门禁服务入口，车辆限有场地权限者。市交通委公布的江山路对公众开放测试段止于正嘉路，另一起点位于厂区以东的云水路。"
+      }
+    },
+    "10639405": {
+      "street": "富城路·陆家嘴西路至名商路",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles",
+        "pdRiverside"
+      ],
+      "width": 7.6,
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "按正大广场滨江一侧的车道分界和道口估读，桥下及树冠遮挡处按前后连续车行面内插。采用常态道路，不套用临时步行街时段。"
+    },
+    "1211164737": {
+      "street": "富城路·名商路至拾步街",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles",
+        "pdRiverside"
+      ],
+      "width": 9.2,
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "ranges": [
+        {
+          "between": [
+            495636197,
+            84487949
+          ],
+          "width": 7.6
+        },
+        {
+          "between": [
+            893859987,
+            84488167
+          ],
+          "startInset": 34,
+          "width": 10.6
+        }
+      ],
+      "notes": "沿原图折线逐米核对。名商路至震旦公共通道较窄；震旦、汤臣一品前的宽度包含断续绿化分车带。拾步街口前渐宽。分车带端头、开口及车道净宽按多期影像估读。"
+    },
+    "10211620": {
+      "street": "拾步街·陆家嘴环路至富城路",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdShibuStreet",
+        "dongchangViews"
+      ],
+      "width": 12.4,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "环路侧按同向双箭头和白色分道线估读。富城路侧按陈颢摄影的北引桥远观实景，两左转和一右转；树下过渡段位置按多期影像内插。不将外侧建筑出入口计入通行宽度。",
+      "turnApproach": {
+        "axis": 1,
+        "fromEndM": [
+          73.1,
+          52.7
+        ],
+        "lanes": [
+          3,
+          1
+        ],
+        "movement": [
+          "left",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "1126658977": {
+      "street": "拾步街·陆家嘴环路两幅之间",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdShibuStreet"
+      ],
+      "width": 12.4,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "路口共用铺装的短连接，沿用南侧横断面，不在环路中央画分道线。"
+    },
+    "1126658976": {
+      "street": "富城路·拾步街至东昌路渡口站",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles",
+        "pdFerryBus"
+      ],
+      "width": 12.8,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "按道口及中段可辨分隔线估读双向四车道。滨江侧停靠带和路缘另作处理，不把停靠带算作连续通行车道。"
+    },
+    "1298335698": {
+      "street": "富城路·渡口站至东昌路北幅",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdFerryBus"
+      ],
+      "width": 12.8,
+      "lanes": [
+        2,
+        2
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "衔接同一路段路口斑马线与相邻通行断面，站区人行铺装未计入。"
+    },
+    "1192341096": {
+      "street": "富城路·东昌路南北幅之间",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdFerryBus"
+      ],
+      "width": 10.6,
+      "lanes": [
+        1,
+        1
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "东昌路端部弯道，保留原图通行方向，车行宽度按转弯轨迹和边线近似。"
+    },
+    "961322851": {
+      "street": "东昌路·陆家嘴环路至渡口公交枢纽北侧",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdFerryBus"
+      ],
+      "width": 9.8,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "按枢纽北侧进站行车面与两列进路估读。站台和中间调度铺装另计。"
+    },
+    "1192341097": {
+      "street": "东昌路·渡口站北侧至富城路",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdFerryBus"
+      ],
+      "width": 9.8,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "同向连接，路宽参照站台北侧行车面，转弯区边缘另补。"
+    },
+    "961322853": {
+      "street": "东昌路·渡口公交枢纽南侧",
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdFerryBus"
+      ],
+      "width": 10.6,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "notes": "沿用单向出口，参照出站车行面宽度，独立中部调度区不作为平行贯通车道。"
+    },
+    "1255166880": {
+      "street": "东昌路·浦明路至东泰路南幅",
+      "width": 7.4,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles"
+      ],
+      "notes": "中段同一断面，与北幅共用标线分隔，原图轴位于南侧绿地。两端路口内弧线按转弯衔接估计。"
+    },
+    "1126658995": {
+      "street": "东昌路·银城中路路口内西行",
+      "width": 7.4,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles"
+      ],
+      "notes": "沿用西向进口的宽度，路口内共用黑色铺装。"
+    },
+    "1126658996": {
+      "street": "东昌路·银城中路路口内东行",
+      "width": 7.4,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles"
+      ],
+      "notes": "沿用东向出口的宽度，路口内共用黑色铺装。"
+    },
+    "47283775": {
+      "street": "浦明路·东昌路口北行",
+      "width": 7,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles",
+        "pumingDesign",
+        "pumingTransfer"
+      ],
+      "notes": "设计总宽14米，主路以每向7米衔接两幅，北口的展宽和渠化按影像另计。"
+    },
+    "47283776": {
+      "street": "浦明路·东昌路口南行",
+      "width": 7,
+      "lanes": [
+        2,
+        0
+      ],
+      "margins": [
+        0.3,
+        0.3
+      ],
+      "source": [
+        "sh2026",
+        "sh2025",
+        "sh2024",
+        "pdLujiazuiPoles",
+        "pumingDesign",
+        "pumingTransfer"
+      ],
+      "notes": "与北行同一断面，不把西侧公交停靠和调度场地算作浦明路的通行车道。"
+    }
+  },
+  "municipalWidthMethod": "徐汇区2024环境卫生作业服务清单逐行列路面宽与两侧人行面积。maintenanceRows为行号、PDF页码、起点、终点。以道路同名且两端交叉节点可核、道路长度与台账相符的街段登记总铺装宽。区域清扫面积不等于每侧净宽，未据此推算车道数或分侧宽。ranges只作用于两节点之间的同名街块。 maintenanceSides列出同一路段两侧分别养护的行号、方位、宽度；只在端点重合、长度一致、单幅轴线和正射均能核对时相加。"
+}

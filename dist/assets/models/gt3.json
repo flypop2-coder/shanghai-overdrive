@@ -1,0 +1,133 @@
+{
+  "id": "gt3",
+  "vehicle": "Porsche 911 GT3 RS",
+  "title": "Porsche 911 GT3 RS (992)",
+  "variant": "911 GT3 RS (992.1), coupe, 7-speed PDK",
+  "modelYear": 2023,
+  "author": "Black Snow",
+  "creator": "Black Snow",
+  "authorUrl": "https://sketchfab.com/BlackSnow02",
+  "source": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+  "download": "https://raw.githubusercontent.com/Gourab775/porsche-gt3/01c903d86a00b264f5223e9fda2e5b9152642ac3/porsche_gt3_rs.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Porsche GT3 RS by Black Snow, licensed CC BY 4.0. Original model distributed via Gourab775/porsche-gt3. Shanghai Overdrive reoriented and uniformly scaled the complete car, regrouped its original wheels, brakes and doors for gameplay, and rendered the selection card from the same model.",
+  "reference": "https://download.newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf",
+  "references": [
+    "https://download.newsroom.porsche.com/dam/jcr%3A1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf",
+    "https://newsroom.porsche.com/en/2022/products/porsche-911-gt3-rs-world-premiere-29177.html"
+  ],
+  "geometrySources": [
+    {
+      "title": "Porsche GT3 RS",
+      "author": "Black Snow",
+      "url": "https://sketchfab.com/3d-models/porsche-gt3-rs-e738eae819c34d19a31dd066c45e0f3d",
+      "download": "https://raw.githubusercontent.com/Gourab775/porsche-gt3/01c903d86a00b264f5223e9fda2e5b9152642ac3/porsche_gt3_rs.glb",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sha256": "e1cf7d3e04aaaf27cfec6363de5f6427b87c997993f9de0f54ec5549b68b8f96",
+      "use": "Complete car, tyres, brakes, wheels, doors, glass, cabin and original textures."
+    }
+  ],
+  "modifications": [
+    "Uniformly oriented, centred and scaled the original vehicle to a 2.457 m wheelbase.",
+    "Placed existing geometry under wheel, caliper and door pivots. Lossless meshopt compression."
+  ],
+  "front": "-Z",
+  "preserveOriginalMaterials": true,
+  "factoryDimensionsMeters": {
+    "length": 4.572,
+    "widthWithoutMirrors": 1.9,
+    "widthIncludingMirrors": 2.027,
+    "height": 1.322
+  },
+  "dimensionsMeters": {
+    "widthIncludingMirrors": 2.0306756103786388,
+    "height": 1.40470990171163,
+    "length": 4.574507213660557
+  },
+  "wheelbaseMeters": 2.457,
+  "trackMeters": {
+    "front": 1.5403215690613696,
+    "rear": 1.5403215690613696
+  },
+  "factoryTrackMeters": {
+    "front": 1.63,
+    "rear": 1.582
+  },
+  "uniformScale": 1.0006285426920307,
+  "tyres": {
+    "front": "275/35 ZR20",
+    "rear": "335/30 ZR21"
+  },
+  "wheelRadiusMeters": 0.38807412199411473,
+  "rearWheelRadiusMeters": 0.38807412199411473,
+  "paintMaterials": [
+    "TwiXeR_992_carPaint.003",
+    "TwiXeR_992_carPaint.008"
+  ],
+  "windowMaterials": [
+    "TwiXeR_992_glass.004",
+    "TwiXeR_992_glass_int.001"
+  ],
+  "cockpitHiddenMaterials": [],
+  "headlightMaterials": [
+    "TwiXeR_992_led_lights.001",
+    "TwiXeR_992_headlight_high.001"
+  ],
+  "taillightMaterials": [
+    "TwiXeR_992_taillight_running.001",
+    "TwiXeR_992_brakelight_1.002"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "driverDoorNode": "DriverDoor",
+  "passengerDoorNode": "PassengerDoor",
+  "driverCabin": {
+    "hinge": "swing",
+    "seat": [
+      -0.34421624254290156,
+      0.4528480132789628,
+      0.1740263211497849
+    ],
+    "wheel": [
+      -0.34421624254290156,
+      0.8561013159838512,
+      -0.27625652306162896
+    ],
+    "pivot": [
+      -0.7594770877600944,
+      0.7260196054338872,
+      -0.671504797424981
+    ],
+    "handle": [
+      -0.8675449703708337,
+      0.7820548038246409,
+      0.36114385863319465
+    ],
+    "ceiling": 1.3143891885368013,
+    "outside": [
+      -1.4709239816141282,
+      0.0,
+      0.19503952054631757
+    ]
+  },
+  "driverEye": [
+    -0.34421624254290156,
+    1.0472213676380289,
+    0.11799112275903119
+  ],
+  "triangles": 368800,
+  "materials": 88,
+  "embeddedTextures": 13,
+  "bytes": 12581124
+}

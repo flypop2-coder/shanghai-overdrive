@@ -1,0 +1,47 @@
+{
+  "file": "riverbank.flac",
+  "revision": "56708512b812",
+  "sampleRate": 24000,
+  "guardFrames": 128,
+  "tracks": [
+    {
+      "id": "lapNorth",
+      "startFrame": 128,
+      "frames": 388080
+    },
+    {
+      "id": "lapSouth",
+      "startFrame": 388464,
+      "frames": 463440
+    },
+    {
+      "id": "openNorth",
+      "startFrame": 852160,
+      "frames": 321840
+    },
+    {
+      "id": "openSouth",
+      "startFrame": 1174256,
+      "frames": 424080
+    }
+  ],
+  "sources": [
+    {
+      "name": "Water_Lapping_River.wav",
+      "author": "ceich93",
+      "place": "美国哈得孙河卵石岸，夜间",
+      "page": "https://freesound.org/people/ceich93/sounds/318064/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "WavesOnTheShore.wav",
+      "author": "richardemoore",
+      "place": "美国波特兰哥伦比亚河船坞",
+      "page": "https://freesound.org/people/richardemoore/sounds/260263/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "processing": "从两份立体声实录分别选取拍岸和较远的水流片段。校准动态、淡化循环接缝，并按各片段约 95 毫秒的局部水声，仅平滑中高频中突出的短促水滴声。上海岸线的声场位置和混音由游戏生成。"
+}

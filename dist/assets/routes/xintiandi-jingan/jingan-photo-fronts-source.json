@@ -1,0 +1,109 @@
+{
+  "title": "淮海中路的两处实拍历史建筑街面",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "credit": "Photos by Livelikerw, Fayhoo and jiang-wen-jie. Adaptations CC BY-SA 3.0. Geometry registration based on Rob Li and © OpenStreetMap contributors.",
+  "photos": [
+    {
+      "file": "bearn-0.jpg",
+      "title": "Beam Apartments Shanghai.JPG",
+      "author": "Livelikerw",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Beam_Apartments_Shanghai.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Beam_Apartments_Shanghai.JPG",
+      "captured": "2014-01-16",
+      "sha256": "a6fb3f466caed99b0cf28257d360b2bbc1bd75300af04ed1a3953ee5f049e57b",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "cen-4.jpg",
+      "title": "The Municipal Council Building of the French Concession.jpg",
+      "author": "Fayhoo",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/The_Municipal_Council_Building_of_the_French_Concession.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Municipal_Council_Building_of_the_French_Concession.jpg",
+      "uploaded": "2014-10-31",
+      "sha256": "b35809d311d7da87e76b858cc0e55a943d25e79b4558a3a6aab31fd9f26290d3",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "cen-5.jpg",
+      "title": "淮海中路Scenery in ShangHai, China - panoramio (9).jpg",
+      "author": "jiang-wen-jie",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%E6%B7%AE%E6%B5%B7%E4%B8%AD%E8%B7%AFScenery_in_ShangHai%2C_China_-_panoramio_%289%29.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E6%B7%AE%E6%B5%B7%E4%B8%AD%E8%B7%AFScenery_in_ShangHai,_China_-_panoramio_(9).jpg",
+      "captured": "2005-06-12",
+      "sha256": "2a0026361e1f4ad4f2386c6e365307c406aaa17d533feb5c534ee46460b66f30",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  ],
+  "buildings": [
+    {
+      "name": "中环广场 · 原法租界公董局北立面",
+      "osmWay": 494306232,
+      "address": "淮海中路381号（原375号）",
+      "stationMetres": [
+        547,
+        600
+      ],
+      "driveView": {
+        "station": 527,
+        "aim": [
+          -2636.7,
+          4.9,
+          195.8
+        ]
+      },
+      "sources": [
+        "https://www.shkp.com/en-US/our-business/mainland-and-other-properties/shanghai-central-plaza",
+        "https://www.biwuke.com/076/fuwuinfo/2.html"
+      ],
+      "identification": "The historic two-storey brick podium faces Middle Huaihai Road. The 381 address is visible on the original entrance sign. Photograph-based central stone arch and entrance, red-brick shop bays, stone cornice, steps, paved entrance forecourt and hipped roof on the original author mesh.",
+      "limits": "Only the northern street face is photo-textured. A visible shop bay is repeated where individual bays are concealed or lost to perspective, and the roof rise and stone trim depths are estimated. Shopfront imagery predates later renovation."
+    },
+    {
+      "name": "培文公寓 · 淮海中路及重庆南路转角",
+      "osmWay": 372180397,
+      "address": "淮海中路449–465号，重庆南路口",
+      "stationMetres": [
+        749,
+        850
+      ],
+      "driveView": {
+        "station": 718,
+        "aim": [
+          -2808.3,
+          9.4,
+          265.9
+        ]
+      },
+      "sources": [
+        "https://www.thepaper.cn/newsDetail_forward_26592977",
+        "https://m.thepaper.cn/baijiahao_9162556"
+      ],
+      "identification": "The numbered footprint matches the distinctive curved north-east corner and long Huaihai Rd frontage. The authored 3D model supplies the shell and actual mapped corner vertices. The additional front follows the original wall faces. Visible main eaves have five residential floors above shopfronts. A setback top floor wraps the east corner and the middle has a nine-storey stepped crown.",
+      "limits": "The 3D footprint is registered but individual bay widths, eaves, setback depths and cornice projection have been estimated from the photographs and floor-count record. Unseen parts use repeated bays sampled from this building instead of filling them with unrelated street images. It represents the photographed historic facade and does not verify present tenants."
+    }
+  ],
+  "registeredBase": {
+    "title": "1960s JingAn area of Shanghai",
+    "author": "Rob Li (LiBinZyu)",
+    "source": "https://sketchfab.com/3d-models/1960s-jingan-area-of-shanghai-4a2e5e14ec964a94b40689e8ab5e2bdb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "footprintMap": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+  "modifications": "Cropped and perspective-corrected the original photographs, inpainted transient holiday decorations on repeated retail bays and removed traffic/bridge interference by sampling other visible parts of the same elevation, adjusted exposure and white balance, packed a shared JPEG atlas and UV-projected it onto the matched north and north-east building elevations. The curved corner, cornices, steps, hipped roof and tower setbacks use the original author footprint and floor counts with publicly documented roof forms. Roof colours, bay dimensions, height in metres and depths are estimated.",
+  "output": {
+    "sha256": "ae183f5febb0eab60e1a393ed11b1e480b2639eecfaf8cb00b3c2aee06c86076",
+    "bytes": 890888,
+    "triangles": 1339,
+    "materials": 1,
+    "drawCalls": 2,
+    "streamCell": [
+      -6,
+      0
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "visiongt",
+  "vehicle": "小米 Vision Gran Turismo",
+  "variant": "Vision Gran Turismo · 2026 concept",
+  "title": "Xiaomi Vision Gt",
+  "author": "hartwelkisaka",
+  "source": "https://sketchfab.com/3d-models/xiaomi-vision-gt-a464599492e94e508b999b4775141727",
+  "download": "https://github.com/spiderX-art/-/blob/01b151701c182a34ea7ece0259d945fcb4738cc8/public/assets/car_models/xiaomi_vision_gt.glb",
+  "reference": "https://www.xiaomiauto.com/global/xiaomivgt",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": [
+    "从 CC BY 4.0 作者原始高密度网格重新导入车体、透明件、轮组与座舱，重建立体车门、米制转向轴和轻量网格。",
+    "依照小米公开展车影像设置浅银色车漆、深色座舱、固定式吸积轮罩与轮桥字标。保留车轮独立滚动及前罩随转向，重新制作头灯水平导光条、织纹碳纤和尾部气动微孔材质。",
+    "对照小米公开的展车图像，沿灯环后方重建左右封闭风道、深处的细密芯体和中央横梁字标，使风道接上原有分流结构。单独调校风道内壁、碳纤扩散器和环形尾灯。"
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 5.44409,
+    "widthIncludingMirrors": 2.65648,
+    "height": 1.18654
+  },
+  "paintMaterials": [
+    "accent"
+  ],
+  "windowMaterials": [
+    "glass"
+  ],
+  "headlightMaterials": [
+    "emit"
+  ],
+  "taillightMaterials": [
+    "material"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.39654,
+  "driverEye": [
+    -0.34,
+    0.91,
+    0.05
+  ],
+  "triangles": 160679,
+  "materials": 22,
+  "embeddedTextures": 7,
+  "bytes": 3979600,
+  "rearWheelRadiusMeters": 0.4267,
+  "driverDoorNode": "DriverDoorPanel",
+  "sourceAssetSha256": "c91dd45fa5484c499d853dd0b00736e5fb0694fbd951971d3ebb092a00346b7a",
+  "sourceTriangles": 1337880,
+  "revision": "10a99f497e97",
+  "sha256": "10a99f497e9702976951cdd4afa70c7c9c4abed9fe33e0d573bacbb67e15b418",
+  "wordmarkReference": "https://commons.wikimedia.org/wiki/File:Xiaomi_New_Font_wordmark_print_version.svg"
+}

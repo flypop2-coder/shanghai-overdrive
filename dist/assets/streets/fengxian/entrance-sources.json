@@ -1,0 +1,24 @@
+{
+  "westGate": {
+    "name": "上海电子信息职业技术学院奉贤校区教学区西门",
+    "address": "上海市奉贤区奉城镇瓦洪公路3098号",
+    "educationAuthority": "https://edu.sh.gov.cn/jyzt_2021sxszc/20210409/82f60db274ae45b498c14835a8376f0b.html",
+    "photograph": "https://www.eol.cn/e_df/shanghai/html/2024yzft_dzxx/pc/images/timg1.png",
+    "interview": "https://www.eol.cn/e_df/shanghai/html/2024yzft_dzxx/pc/index.html",
+    "historicalAppearance": "https://www.gx211.cn/UploadImage/FckUpImg/2022070530.jpg",
+    "observations": "依据2024年招生访谈照片表现灰白石材分缝、架空矩形压梁、低花台与金色书法校名。校门靠瓦洪公路教学区一侧。照片及卫星影像仅用来对照比例和位置。",
+    "surveyLimits": "门墙、门框和花台的位置由正射影像判读，高度、进深及花卉布置按照片估计。门墙前铺装按可辨认边线重建。"
+  },
+  "library": {
+    "name": "图文信息中心",
+    "footprint": "https://www.openstreetmap.org/way/538415289",
+    "photograph": "https://www.gx211.cn/UploadImage/FckUpImg/2022070536.jpg",
+    "photoPage": "https://www.gx211.cn/collegemanage/content1778_04.shtml",
+    "library": "https://tsg.stiei.edu.cn/main.htm",
+    "observations": "结合真实建筑轮廓、屋顶航片和入口实拍重建圆形馆体、西北向入口、灰色石板门套、蓝字玻璃门厅，黄色饰面及南侧条状连廊。两排窗带、入口挑檐和屋面采光条为可辨外观。",
+    "surveyLimits": "外径和翼楼朝向按测绘与影像定位；各处高度、背立面、窗框的细部分格由照片比例估计。"
+  },
+  "imageryReference": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+  "lettering": "两组题字均由 Ma Shan Zheng 字体重新排字并烘焙浮雕明暗，字体文件未随游戏分发。",
+  "fontSource": "https://github.com/google/fonts/tree/main/ofl/mashanzheng"
+}

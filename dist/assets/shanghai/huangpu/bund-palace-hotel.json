@@ -1,0 +1,382 @@
+{
+  "id": "bund-palace-hotel",
+  "name": "汇中饭店（和平饭店南楼）",
+  "address": "上海市黄浦区南京东路23号（外滩19号）",
+  "district": "Huangpu · the Bund",
+  "origin": [
+    -1062,
+    -1625
+  ],
+  "siteOsm": "w177998982",
+  "arrival": {
+    "point": [
+      -996.55,
+      -1634.27
+    ],
+    "way": 448931481,
+    "course": "bund-lujiazui",
+    "street": "中山东一路"
+  },
+  "replaceIds": [
+    177998982
+  ],
+  "buildings": [
+    {
+      "id": "w177998982",
+      "name": "汇中饭店（和平饭店南楼）",
+      "height": 32.0,
+      "ring": [
+        [
+          -1099.5,
+          -1626.2
+        ],
+        [
+          -1106.3,
+          -1624.6
+        ],
+        [
+          -1105.9,
+          -1622.7
+        ],
+        [
+          -1103.3,
+          -1610.8
+        ],
+        [
+          -1096.7,
+          -1612.2
+        ],
+        [
+          -1096.0,
+          -1609.4
+        ],
+        [
+          -1090.1,
+          -1610.7
+        ],
+        [
+          -1089.1,
+          -1607.5
+        ],
+        [
+          -1086.9,
+          -1605.4
+        ],
+        [
+          -1083.6,
+          -1604.4
+        ],
+        [
+          -1080.1,
+          -1604.6
+        ],
+        [
+          -1077.4,
+          -1605.8
+        ],
+        [
+          -1074.8,
+          -1608.3
+        ],
+        [
+          -1073.7,
+          -1611.4
+        ],
+        [
+          -1074.2,
+          -1614.1
+        ],
+        [
+          -1054.2,
+          -1618.7
+        ],
+        [
+          -1017.8,
+          -1626.7
+        ],
+        [
+          -1018.1,
+          -1638.8
+        ],
+        [
+          -1017.4,
+          -1639.9
+        ],
+        [
+          -1017.2,
+          -1641.0
+        ],
+        [
+          -1017.7,
+          -1642.7
+        ],
+        [
+          -1018.4,
+          -1644.0
+        ],
+        [
+          -1019.7,
+          -1645.1
+        ],
+        [
+          -1021.1,
+          -1645.4
+        ],
+        [
+          -1022.8,
+          -1645.2
+        ],
+        [
+          -1023.7,
+          -1644.7
+        ],
+        [
+          -1024.4,
+          -1643.8
+        ],
+        [
+          -1024.3,
+          -1642.9
+        ],
+        [
+          -1092.5,
+          -1627.6
+        ],
+        [
+          -1093.5,
+          -1628.5
+        ],
+        [
+          -1094.6,
+          -1629.1
+        ],
+        [
+          -1096.0,
+          -1629.4
+        ],
+        [
+          -1097.6,
+          -1629.0
+        ],
+        [
+          -1098.7,
+          -1628.1
+        ],
+        [
+          -1099.4,
+          -1627.1
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    [
+      0,
+      32.0,
+      [
+        [
+          -1099.5,
+          -1626.2
+        ],
+        [
+          -1106.3,
+          -1624.6
+        ],
+        [
+          -1105.9,
+          -1622.7
+        ],
+        [
+          -1103.3,
+          -1610.8
+        ],
+        [
+          -1096.7,
+          -1612.2
+        ],
+        [
+          -1096.0,
+          -1609.4
+        ],
+        [
+          -1090.1,
+          -1610.7
+        ],
+        [
+          -1089.1,
+          -1607.5
+        ],
+        [
+          -1086.9,
+          -1605.4
+        ],
+        [
+          -1083.6,
+          -1604.4
+        ],
+        [
+          -1080.1,
+          -1604.6
+        ],
+        [
+          -1077.4,
+          -1605.8
+        ],
+        [
+          -1074.8,
+          -1608.3
+        ],
+        [
+          -1073.7,
+          -1611.4
+        ],
+        [
+          -1074.2,
+          -1614.1
+        ],
+        [
+          -1054.2,
+          -1618.7
+        ],
+        [
+          -1017.8,
+          -1626.7
+        ],
+        [
+          -1018.1,
+          -1638.8
+        ],
+        [
+          -1017.4,
+          -1639.9
+        ],
+        [
+          -1017.2,
+          -1641.0
+        ],
+        [
+          -1017.7,
+          -1642.7
+        ],
+        [
+          -1018.4,
+          -1644.0
+        ],
+        [
+          -1019.7,
+          -1645.1
+        ],
+        [
+          -1021.1,
+          -1645.4
+        ],
+        [
+          -1022.8,
+          -1645.2
+        ],
+        [
+          -1023.7,
+          -1644.7
+        ],
+        [
+          -1024.4,
+          -1643.8
+        ],
+        [
+          -1024.3,
+          -1642.9
+        ],
+        [
+          -1092.5,
+          -1627.6
+        ],
+        [
+          -1093.5,
+          -1628.5
+        ],
+        [
+          -1094.6,
+          -1629.1
+        ],
+        [
+          -1096.0,
+          -1629.4
+        ],
+        [
+          -1097.6,
+          -1629.0
+        ],
+        [
+          -1098.7,
+          -1628.1
+        ],
+        [
+          -1099.4,
+          -1627.1
+        ]
+      ],
+      []
+    ]
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap contributors · 独立建筑地面轮廓，ODbL",
+      "url": "https://www.openstreetmap.org/way/177998982"
+    },
+    {
+      "title": "中山东一路 · 赛道所在南向车道",
+      "url": "https://www.openstreetmap.org/way/448931481"
+    },
+    {
+      "title": "Suicasmo · Shanghai Palace Hotel 20250501.jpg，CC0。已裁切与透视校正；改编纹理沿用原许可。",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Palace_Hotel_20250501.jpg",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    {
+      "title": "业主斯沃琪 · 建筑沿革与原设计师 Walter Scott",
+      "url": "https://www.swatch-art-peace-hotel.com/en/history"
+    },
+    {
+      "title": "业主发布的酒店图册 · 第5–6页南京东路立面与屋顶实景",
+      "url": "https://www.swatch-art-peace-hotel.com/sites/default/files/files/module/file-box/peacehotel_2018_web.pdf#page=5"
+    },
+    {
+      "title": "上海市民政局 · 六层汇中饭店与外滩风貌",
+      "url": "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_9195.html"
+    },
+    {
+      "title": "Supanut Arunoprayote · 南京东路2025年11月实拍，CC BY 4.0。窗间雕饰、中央山花和店铺实拍已校正、遮挡修复并贴合三维结构。",
+      "url": "https://commons.wikimedia.org/wiki/File:Peace_Hotel_-_The_Swatch_Art_Peace_Hotel_20251127.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "title": "Livelikerw · 上海汇中饭店转角及长立面实景参考",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Palace_Hotel_1.JPG"
+    },
+    {
+      "title": "Chainwit. · 2023年南京东路西端窗套、砖饰实景参考",
+      "url": "https://commons.wikimedia.org/wiki/File:Palace_Hotel_Shanghai_(2023)_-_IMG_01.jpg"
+    }
+  ],
+  "limits": "依据实景照片、街侧轮廓及图示重建。屋顶构件深度与侧后墙开间、楼高及窗内照明为估算，未取得竣工测绘或建筑师原始模型。",
+  "nanjingPhoto": {
+    "author": "Supanut Arunoprayote",
+    "title": "Peace Hotel – The Swatch Art Peace Hotel, 27 November 2025",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Peace_Hotel_-_The_Swatch_Art_Peace_Hotel_20251127.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Peace_Hotel_-_The_Swatch_Art_Peace_Hotel_20251127.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "f8ffcbc914c011db044305c6f80fac658513fc9068de7e965f53d5d7553626a0",
+    "changes": "Scaled, perspective-mapped, masked at pavement level and at the foreground lamp. Adapted wing textures extend the photographed central elevation.",
+    "file": "179503322.jpg"
+  },
+  "cornerPhoto": {
+    "author": "Suicasmo",
+    "title": "Shanghai Palace Hotel, 1 May 2025",
+    "file": "164811462.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Shanghai_Palace_Hotel_20250501.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_Palace_Hotel_20250501.jpg",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "62850f3a23303c4b358037b3deed4c84091b4fbc0240afab1159538d115073ea",
+    "changes": "Rectified the photographed corner window bay and wrapped it around the two mapped corners."
+  }
+}

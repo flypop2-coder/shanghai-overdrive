@@ -1,0 +1,812 @@
+{
+  "coordinates": "Local meters, east/up/south. GLB north is -Z. All exterior orientation is baked.",
+  "projectOriginWGS84": [
+    121.496,
+    31.226
+  ],
+  "coordinateTransform": "x=(longitude-121.496) * 111195 * cos(31.226°), z=(31.226-latitude) * 111195",
+  "mapData": "© OpenStreetMap contributors, ODbL 1.0. Geometry snapshot 2026-11-30T15:28:20Z",
+  "landmarks": [
+    {
+      "id": "oriental-pearl",
+      "name": "东方明珠电视塔",
+      "file": "oriental-pearl.glb",
+      "heightMeters": 468,
+      "wgs84LonLat": [
+        121.4952605,
+        31.2418925
+      ],
+      "projectXZ": [
+        -70.32,
+        -1767.16
+      ],
+      "coordinateSystem": "Local meters, +X east, +Y up, +Z south. Ground origin at tower axis or footprint centroid. North alignment baked into mesh. Runtime scale=1 and rotationY=0.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/40778038",
+      "anchorOSM": "way/524270641",
+      "osmSource": "https://www.openstreetmap.org/way/40778038",
+      "sourceModel": "Lujiazui",
+      "author": "nevermo",
+      "authorUrl": "https://sketchfab.com/nevermo",
+      "source": "https://sketchfab.com/3d-models/lujiazui-eeebbe4a87bf4310aee806692552e5d0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lujiazui by nevermo (CC BY 4.0), adapted for Shanghai Overdrive. Placement © OpenStreetMap contributors (ODbL).",
+      "changes": "Retained the registered entrance. Reconstructed the three concrete shafts and inclined struts, silver-clad spheres, separately glazed observation decks, suspended pods and aerial.",
+      "originalTriangleCount": 9617,
+      "triangles": 36108,
+      "materialDraws": 9,
+      "fitRmsMeters": null,
+      "boundsMeters": [
+        [
+          -115.505,
+          0.0,
+          -89.365
+        ],
+        [
+          98.081,
+          468.0,
+          92.874
+        ]
+      ],
+      "bytes": 1370688,
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/eeebbe4a87bf4310aee806692552e5d0.glb",
+      "architectureReferences": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34847",
+        "https://www.cnssce.org/50/201308/1220.html",
+        "https://www.cnssce.org/52/201102/1152.html",
+        "https://www.cnssce.org/38/202010/2537.html",
+        "https://www.jfdaily.com/wx/detail.do?id=12785",
+        "https://www.archina.com/index.php?a=show&g=works&id=16804&m=index",
+        "https://whlyj.sh.gov.cn/cysc/20250909/1572aca0c1ec4ea5b98c5a41b9a5e9e2.html",
+        "https://www.jhotel-shanghai.com/en/shanghai-destination/",
+        "https://commons.wikimedia.org/wiki/File:Shanghai_Oriental_Pearl_Tower-20150516-RM-130617.jpg",
+        "https://lhsr.sh.gov.cn/ywdt/20230607/7f6a917e-ee2d-418e-ac52-1aa83275b9bb.html",
+        "https://www.smg.cn/review/201405/0163837.html",
+        "https://commons.wikimedia.org/wiki/File:2014.11.15.193321_Oriental_Pearl_Tower_at_night_Pudong_Shanghai.jpg",
+        "https://news.sohu.com/20041118/n223053317.shtml",
+        "https://www.opg.cn/cn/newsCenter/newsInfo/1861309550878580736.html"
+      ],
+      "sha256": "ad6bb905ad41c13b82d40e8ed8fa434cc1824bf3821ecd837c157460ea6c986b",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "geometryType": "Registered architectural reconstruction",
+      "finishEdition": "oriental-pearl-glazing-media-3",
+      "finishSourceSHA256": "93101fa5fadf83c09e03c1d1182cc3e0e3ef19e87212f490ccfa04697effd010",
+      "finishReferences": [
+        {
+          "credit": "上海市土木工程学会 · 东方明珠工程结构与三大球直径",
+          "url": "https://www.cnssce.org/50/201308/1220.html"
+        },
+        {
+          "credit": "上海市土木工程学会 · 三筒支撑体系与斜撑角度",
+          "url": "https://www.cnssce.org/52/201102/1152.html"
+        },
+        {
+          "credit": "建筑师沈立东访谈 · 三根竖筒与七组横梁",
+          "url": "https://www.cnssce.org/38/202010/2537.html"
+        },
+        {
+          "credit": "华东建筑设计院设计团队 · 斜筒布置和球体",
+          "url": "https://www.jfdaily.com/wx/detail.do?id=12785"
+        },
+        {
+          "credit": "华建集团环境院 · 339 至 351 米太空舱改造",
+          "url": "https://www.archina.com/index.php?a=show&g=works&id=16804&m=index"
+        },
+        {
+          "credit": "上海市文化和旅游局 · 塔身、横梁、上球和下球实景",
+          "url": "https://whlyj.sh.gov.cn/cysc/20250909/1572aca0c1ec4ea5b98c5a41b9a5e9e2.html"
+        },
+        {
+          "credit": "J Hotel 上海中心 · 东方明珠下球近照",
+          "url": "https://www.jhotel-shanghai.com/en/shanghai-destination/"
+        },
+        {
+          "credit": "上海东方明珠 2015-05-16 · 白天远摄，球面、天线和横梁",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Oriental_Pearl_Tower-20150516-RM-130617.jpg"
+        },
+        {
+          "credit": "上海市绿化市容局 · 东方明珠和陆家嘴媒体立面",
+          "url": "https://lhsr.sh.gov.cn/ywdt/20230607/7f6a917e-ee2d-418e-ac52-1aa83275b9bb.html"
+        },
+        {
+          "credit": "上海广播电视台 · 实拍下球灯带、玻璃和分区投光",
+          "url": "https://www.smg.cn/review/201405/0163837.html"
+        },
+        {
+          "credit": "外滩隔江实拍 · 两球点光源和观景层底托，2014-11-15",
+          "url": "https://commons.wikimedia.org/wiki/File:2014.11.15.193321_Oriental_Pearl_Tower_at_night_Pudong_Shanghai.jpg"
+        },
+        {
+          "credit": "上海青年报现场报道 · 下球十周年点阵字幕",
+          "url": "https://news.sohu.com/20041118/n223053317.shtml"
+        },
+        {
+          "credit": "东方明珠运营方 · 三十周年及塔身主题亮灯活动",
+          "url": "https://www.opg.cn/cn/newsCenter/newsInfo/1861309550878580736.html"
+        }
+      ],
+      "finishDescription": "Silver weather skin, rose-coated lower observation belts and separately faceted upper dome. Independently addressable lamps, architectural washes and original show artwork follow the cladding.",
+      "geometryAttributeSHA256": "392ce59daeda4511f983453356aad926541d0036eed423ae1f36290dade6f4a5",
+      "finishEvidence": "Engineering dimensions and published photographs; cladding, exact colour and the in-game night programme are visual estimates.",
+      "finishMaterialRoles": {
+        "0": "podium",
+        "1": "concrete",
+        "2": "pearl-shell",
+        "3": "lower-pearl-glass",
+        "4": "upper-pearl-glass",
+        "5": "observation-ring",
+        "6": "deck-edge",
+        "7": "capsule",
+        "8": "antenna"
+      }
+    },
+    {
+      "id": "jin-mao",
+      "name": "金茂大厦",
+      "file": "jin-mao.glb",
+      "heightMeters": 420.5,
+      "wgs84LonLat": [
+        121.5013966,
+        31.2372515
+      ],
+      "projectXZ": [
+        513.14,
+        -1251.11
+      ],
+      "coordinateSystem": "Local meters, +X east, +Y up, +Z south. Ground origin at tower axis or footprint centroid. North alignment baked into mesh. Runtime scale=1 and rotationY=0.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/376075961",
+      "anchorOSM": "way/376016312",
+      "osmSource": "https://www.openstreetmap.org/way/376075961",
+      "sourceModel": "Lujiazui",
+      "author": "nevermo",
+      "authorUrl": "https://sketchfab.com/nevermo",
+      "source": "https://sketchfab.com/3d-models/lujiazui-eeebbe4a87bf4310aee806692552e5d0",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lujiazui by nevermo (CC BY 4.0), adapted for Shanghai Overdrive. Placement © OpenStreetMap contributors (ODbL).",
+      "changes": "Selected original landmark geometry; calibrated surveyed placement, outline alignment and height; added original night glazing/illumination materials, UVs, and mobile mesh packing. Retained the named Jin Mao tower from the district model, with the detached podium and basemap omitted.",
+      "originalTriangleCount": 6890,
+      "triangles": 8858,
+      "materialDraws": 3,
+      "fitRmsMeters": null,
+      "boundsMeters": [
+        [
+          -29.503,
+          0.0,
+          -29.383
+        ],
+        [
+          29.384,
+          420.5,
+          29.514
+        ]
+      ],
+      "bytes": 552288,
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/eeebbe4a87bf4310aee806692552e5d0.glb",
+      "architectureReferences": [
+        "https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0324/2020032400295.pdf",
+        "https://www.skyscrapercenter.com/shanghai/jin-mao-tower/189"
+      ],
+      "sha256": "bd1ebcb2babffe6f4832cdb69b3316e2e38b3def672508b0734733fc41333d05",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "geometryType": "Artist-modelled full exterior, adapted from externally sourced glTF geometry.",
+      "finishEdition": "lujiazui-evening-facades-1",
+      "finishSourceSHA256": "b5ca4fe7792034e9ed0adaca7965de397c6b0b0abca455edd6f9c27561d5cf1f",
+      "finishReferences": [
+        {
+          "credit": "SOM, project photographs by Tim Griffith, Nick Merrick/Hedrich Blessing and the owner",
+          "url": "https://www.som.com/projects/jin-mao-tower/"
+        },
+        {
+          "credit": "Gartner / Permasteelisa, installed unitised curtain wall, fins and terrace cladding",
+          "url": "https://www.permasteelisagroup.com/historic-project/jin-mao-tower/"
+        },
+        {
+          "credit": "Roleds, installed narrow-angle architectural floodlights",
+          "url": "https://m.roleds.com/en/cases/show2-24.html"
+        },
+        {
+          "credit": "DvTor8303, river panorama at 20:02 on 17 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg"
+        },
+        {
+          "credit": "Larry Qian, China 2017, Pudong from the Bund",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"
+        },
+        {
+          "credit": "Yumeto, 23:11 street-to-river view on 21 June 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Quintin Soloviev, daylight photograph on 7 April 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg"
+        },
+        {
+          "credit": "DvTor8303, Century Avenue, 18 April 2026, close-range daytime and evening views",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Tower_at_night_20260418_(2).jpg"
+        },
+        {
+          "credit": "DvTor8303, Jin Mao facade in daylight on 18 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Jin_Mao_Tower_20260418.jpg"
+        }
+      ],
+      "finishDescription": "Octagonal stepped metal-and-glass tower. Champagne-white vertical ribs and softly washed terrace returns stand forward of occupied suites.",
+      "geometryAttributeSHA256": "14eaa6851e8a28db30d8128d5d51e36d5c98e63bd2d44d2b115f437aa612758b",
+      "finishEvidence": "Facade material systems and photographic lighting character follow the cited project records. The static night, tenancy, fixture levels and pane roughness are artistic reconstructions.",
+      "finishMaterialRoles": {
+        "0": "curtain-glass",
+        "1": "curtain-glass",
+        "2": "metal-rib",
+        "3": "lit-setback"
+      },
+      "fineRibTriangles": 1968
+    },
+    {
+      "id": "shanghai-tower",
+      "name": "上海中心大厦",
+      "file": "shanghai-tower.glb",
+      "heightMeters": 632,
+      "wgs84LonLat": [
+        121.5012688,
+        31.2355537
+      ],
+      "projectXZ": [
+        500.99,
+        -1062.33
+      ],
+      "coordinateSystem": "Local meters, +X east, +Y up, +Z south. Ground origin at tower axis or footprint centroid. North alignment baked into mesh. Runtime scale=1 and rotationY=0.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/165792123",
+      "anchorOSM": "way/165792123",
+      "osmSource": "https://www.openstreetmap.org/way/165792123",
+      "sourceModel": "Shanghai Tower",
+      "author": "NanoRay",
+      "authorUrl": "https://sketchfab.com/NanoRay",
+      "source": "https://sketchfab.com/3d-models/shanghai-tower-e24fd5a66bbb4faaa7a8e26d3e7478fa",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Shanghai Tower by NanoRay (CC BY 4.0), adapted for Shanghai Overdrive. Placement © OpenStreetMap contributors (ODbL).",
+      "changes": "Reconstructed the continuous tapering double envelope and its recessed V-shaped strike from mapped geometry and Gensler's design study.",
+      "originalTriangleCount": 121254,
+      "triangles": 50660,
+      "materialDraws": 7,
+      "fitRmsMeters": 11.36,
+      "boundsMeters": [
+        [
+          -51.565,
+          0.0,
+          -55.114
+        ],
+        [
+          51.118,
+          632.0,
+          40.836
+        ]
+      ],
+      "bytes": 1200164,
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-138/e24fd5a66bbb4faaa7a8e26d3e7478fa.glb",
+      "architectureReferences": [
+        "https://www.gensler.com/projects/shanghai-tower",
+        "https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf",
+        "https://na.traxon-ecue.com/project/shanghai-tower/",
+        "https://www.openstreetmap.org/way/165792123",
+        "https://www.openstreetmap.org/way/1573423826",
+        "https://www.deyicc.com/shdb/259.html",
+        "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg",
+        "https://commons.wikimedia.org/wiki/File:Pudong_Skyline_from_The_Bund_20260417.jpg",
+        "https://www.shanghaitower.com/skylobby.html",
+        "https://www.jhotel-shanghai.com/en/shanghai-hotel-fine-dining/lobby-lounge/",
+        "https://www.jhotel-shanghai.com/en/shanghai-luxury-hotel-rooms-and-suites/"
+      ],
+      "sha256": "87173f926434bd9fea7a76502ff75ae4c4a79bdb5af379b6cf23ba409e5002d2",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "geometryType": "Registered architectural reconstruction",
+      "finishEdition": "shanghai-tower-crown-media-3",
+      "finishReferences": [
+        {
+          "credit": "Gensler, facade geometry and two glass enclosures",
+          "url": "https://www.gensler.com/uploads/document/242/file/Shanghai_Tower_Facade_Design_Process_11_10_2011.pdf"
+        },
+        {
+          "credit": "Gensler, finished tower photographs",
+          "url": "https://www.gensler.com/projects/shanghai-tower"
+        },
+        {
+          "credit": "Traxon e:cue, installed crown video dots and RGBAW media tubes",
+          "url": "https://na.traxon-ecue.com/project/shanghai-tower/"
+        },
+        {
+          "credit": "Advertising media inventory, Shanghai Tower screen dimensions and installation photo",
+          "url": "https://www.deyicc.com/shdb/259.html"
+        },
+        {
+          "credit": "Shanghai Tower, sky lobbies and three sky gardens per level",
+          "url": "https://www.shanghaitower.com/skylobby.html"
+        },
+        {
+          "credit": "J Hotel, floor 101 lobby at 469 metres",
+          "url": "https://www.jhotel-shanghai.com/en/shanghai-hotel-fine-dining/lobby-lounge/"
+        },
+        {
+          "credit": "J Hotel, guestrooms and suites on levels 86–98",
+          "url": "https://www.jhotel-shanghai.com/en/shanghai-luxury-hotel-rooms-and-suites/"
+        },
+        {
+          "credit": "Lujiazui photographed from the Bund on June 21, 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Daytime skyline photographed from the Bund on April 17, 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_Skyline_from_The_Bund_20260417.jpg"
+        },
+        {
+          "credit": "Mapped footprint",
+          "url": "https://www.openstreetmap.org/way/165792123"
+        },
+        {
+          "credit": "Mapped crown",
+          "url": "https://www.openstreetmap.org/way/1573423826"
+        }
+      ],
+      "finishDescription": "Double skin with separate daytime and nighttime glazing response, recessed rooms, a 16.4-metre V-strike and a 49.4-metre crown display with original artwork.",
+      "geometryAttributeSHA256": "52bf2df5b8a9e19bd062e5a02eca1868d207fcaa6646688496d481f9e1fd6b8c",
+      "finishEvidence": "Engineering dimensions and published photographs; cladding, exact colour and the in-game night programme are visual estimates.",
+      "finishMaterialRoles": {
+        "0": "outer-glass",
+        "1": "inner-glass",
+        "2": "spiral-light",
+        "3": "crown-media",
+        "4": "crown-frame",
+        "5": "service-floor",
+        "6": "fold-glass"
+      }
+    },
+    {
+      "id": "world-financial-center",
+      "name": "上海环球金融中心",
+      "file": "world-financial-center.glb",
+      "heightMeters": 492,
+      "wgs84LonLat": [
+        121.5030405,
+        31.2365768
+      ],
+      "projectXZ": [
+        669.46,
+        -1176.09
+      ],
+      "coordinateSystem": "Local meters, +X east, +Y up, +Z south. Ground origin at tower axis or footprint centroid. North alignment baked into mesh. Runtime scale=1 and rotationY=0.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/10691100",
+      "anchorOSM": "way/10691100",
+      "osmSource": "https://www.openstreetmap.org/way/10691100",
+      "sourceModel": "Shanghai WFC",
+      "author": "NanoRay",
+      "authorUrl": "https://sketchfab.com/NanoRay",
+      "source": "https://sketchfab.com/3d-models/shanghai-wfc-ce4389da68b54732b216fc04f765d4db",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Shanghai WFC by NanoRay (CC BY 4.0), adapted for Shanghai Overdrive. Placement © OpenStreetMap contributors (ODbL).",
+      "changes": "Selected original landmark geometry; calibrated surveyed placement, outline alignment and height; added original night glazing/illumination materials, UVs, and mobile mesh packing.",
+      "originalTriangleCount": 6950,
+      "triangles": 6950,
+      "materialDraws": 4,
+      "fitRmsMeters": 1.42,
+      "boundsMeters": [
+        [
+          -31.775,
+          0.0,
+          -33.192
+        ],
+        [
+          31.775,
+          492.0,
+          33.197
+        ]
+      ],
+      "bytes": 439320,
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-148/ce4389da68b54732b216fc04f765d4db.glb",
+      "architectureReferences": [
+        "https://www.kpf.com/project/shanghai-world-financial-center",
+        "https://www.swfc-shanghai.com/pdf/swfc_project_brochure_cn.pdf"
+      ],
+      "sha256": "08291360f7427cb346f4a3284b4b10c1e580831c90aca13e5e9ebbcb25e3a793",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "geometryType": "Artist-modelled full exterior, adapted from externally sourced glTF geometry.",
+      "finishEdition": "lujiazui-evening-facades-1",
+      "finishSourceSHA256": "818402bddd6ff143924e0608ea97bbaee0bc97473591c33b639dc639950e345f",
+      "finishReferences": [
+        {
+          "credit": "Kohn Pedersen Fox, project photographs, elevation and sky portal",
+          "url": "https://www.kpf.com/project/shanghai-world-financial-center"
+        },
+        {
+          "credit": "Mori Building / SWFC, building brochure",
+          "url": "https://www.swfc-shanghai.com/pdf/swfc_project_brochure_cn.pdf"
+        },
+        {
+          "credit": "DvTor8303, river panorama at 20:02 on 17 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg"
+        },
+        {
+          "credit": "Larry Qian, China 2017, Pudong from the Bund",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"
+        },
+        {
+          "credit": "Yumeto, 23:11 street-to-river view on 21 June 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Quintin Soloviev, daylight photograph on 7 April 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg"
+        },
+        {
+          "credit": "DvTor8303, Century Avenue, 18 April 2026, close-range daytime and evening views",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Tower_at_night_20260418_(2).jpg"
+        },
+        {
+          "credit": "DvTor8303, Jin Mao facade in daylight on 18 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Jin_Mao_Tower_20260418.jpg"
+        }
+      ],
+      "finishDescription": "Flat silver-blue mirror planes follow the squared prism and curved edges. Cool light traces the actual crown opening. Upper hotel suites differ from the office floors.",
+      "geometryAttributeSHA256": "9e169c1445ebd7bb048464fb76ebf95d828967cf05a4ad8065f970a2625131da",
+      "finishEvidence": "Facade material systems and photographic lighting character follow the cited project records. The static night, tenancy, fixture levels and pane roughness are artistic reconstructions.",
+      "finishMaterialRoles": {
+        "0": "curtain-glass",
+        "1": "curtain-glass",
+        "2": "metal-return",
+        "3": "aperture"
+      }
+    },
+    {
+      "id": "convention-center",
+      "name": "上海国际会议中心",
+      "file": "convention-center.glb",
+      "heightMeters": 51,
+      "projectXZ": [
+        -341.97,
+        -1723.19
+      ],
+      "wgs84LonLat": [
+        121.4924036,
+        31.241497
+      ],
+      "coordinateSystem": "Meters +X east, +Y up, +Z south; north alignment baked in.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/40778072",
+      "anchorOSM": "way/40778072",
+      "osmSource": "https://www.openstreetmap.org/way/40778072",
+      "domeOSM": [
+        "way/164972678",
+        "way/164972685"
+      ],
+      "sourceModel": "Lujiazui",
+      "source": "https://sketchfab.com/3d-models/lujiazui-eeebbe4a87bf4310aee806692552e5d0",
+      "author": "nevermo",
+      "authorUrl": "https://sketchfab.com/nevermo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Extracted only SICC geometry from the Lujiazui model; aligned both globe centers to OSM, calibrated globe diameters to 50 m and exposed top elevations to 38 and 51 m. Replaced source imagery with original window and globe glass treatments.",
+      "attribution": "Lujiazui by nevermo (CC BY 4.0), adapted for Shanghai Overdrive. Globe continents: Natural Earth (public domain). Placement: © OpenStreetMap contributors, ODbL.",
+      "geography": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "architecture": "https://expo.sww.sh.gov.cn/browser/detail.jspx?code=402881e144722a710144762b4a07000c",
+      "triangles": 2098,
+      "originalTriangleCount": 2171,
+      "materialDraws": 5,
+      "boundsMeters": [
+        [
+          -81.993,
+          -0.0,
+          -76.748
+        ],
+        [
+          82.359,
+          51.0,
+          77.473
+        ]
+      ],
+      "bytes": 260032,
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/eeebbe4a87bf4310aee806692552e5d0.glb",
+      "architectureReferences": [
+        "https://expo.sww.sh.gov.cn/browser/detail.jspx?code=402881e144722a710144762b4a07000c"
+      ],
+      "sha256": "c468680f298699b3859a2b651a9859cc1bb5754567bb2662977d3c23b0bb4f31",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "geometryType": "Artist-modelled full exterior, adapted from externally sourced glTF geometry.",
+      "globes": [
+        {
+          "osm": "way/164972678",
+          "projectXZ": [
+            -398.96,
+            -1670.72
+          ],
+          "centerYMeters": 13,
+          "diameterMeters": 50,
+          "topMeters": 38
+        },
+        {
+          "osm": "way/164972685",
+          "projectXZ": [
+            -325.52,
+            -1770.96
+          ],
+          "centerYMeters": 26,
+          "diameterMeters": 50,
+          "topMeters": 51
+        }
+      ],
+      "finishEdition": "lujiazui-evening-facades-1",
+      "finishSourceSHA256": "aeca94bea0e8bc0938aa78dfef9b2e3fb2a7dc5537de4703dd537511adda0a26",
+      "finishReferences": [
+        {
+          "credit": "Shanghai Municipal Commission of Commerce, two world-map glass globes and stone/aluminium facade",
+          "url": "https://expo.sww.sh.gov.cn/browser/detail.jspx?code=402881e144722a710144762b4a07000c"
+        },
+        {
+          "credit": "Natural Earth, existing public-domain globe geography",
+          "url": "https://www.naturalearthdata.com/about/terms-of-use/"
+        },
+        {
+          "credit": "DvTor8303, river panorama at 20:02 on 17 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg"
+        },
+        {
+          "credit": "Larry Qian, China 2017, Pudong from the Bund",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"
+        },
+        {
+          "credit": "Yumeto, 23:11 street-to-river view on 21 June 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Quintin Soloviev, daylight photograph on 7 April 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg"
+        }
+      ],
+      "finishDescription": "Blue and pale-green world-map glazing on the two spheres, separate stainless grid, limestone podium and intermittently illuminated entrance arcade.",
+      "geometryAttributeSHA256": "914b0b9deec2c38a1c0e4f2ee447c5291c4c157cef1aae25f0f2fc615f1eed01",
+      "finishEvidence": "Facade material systems and photographic lighting character follow the cited project records. The static night, tenancy, fixture levels and pane roughness are artistic reconstructions.",
+      "finishMaterialRoles": {
+        "0": "globe-glass",
+        "1": "arcade-glass",
+        "2": "zinc-roof",
+        "3": "limestone",
+        "4": "globe-grid"
+      }
+    },
+    {
+      "id": "super-brand-mall",
+      "name": "正大广场",
+      "file": "super-brand-mall.glb",
+      "heightMeters": 57.18,
+      "projectXZ": [
+        -114.75,
+        -1412.12
+      ],
+      "wgs84LonLat": [
+        121.4947932,
+        31.2386995
+      ],
+      "coordinateSystem": "Meters +X east, +Y up, +Z south; north alignment baked in.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/40779113",
+      "anchorOSM": "way/40779113",
+      "osmSource": "https://www.openstreetmap.org/way/40779113",
+      "sourceModel": "Lujiazui",
+      "source": "https://sketchfab.com/3d-models/lujiazui-eeebbe4a87bf4310aee806692552e5d0",
+      "author": "nevermo",
+      "authorUrl": "https://sketchfab.com/nevermo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/eeebbe4a87bf4310aee806692552e5d0.glb",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "changes": "Isolated the original SuperBrandMall exterior, including its cylindrical river entrance, colonnade, atrium rings, stepped retail decks and recessed porticos. Registered six perimeter breaks and the two round roofs against OSM. Rebuilt shop windows, terracotta and bronze fascia, bilingual signs and night materials from original artwork.",
+      "attribution": "Lujiazui by nevermo (CC BY 4.0), adapted for Shanghai Overdrive. Placement and parts: © OpenStreetMap contributors, ODbL.",
+      "triangles": 2274,
+      "originalTriangleCount": 2156,
+      "materialDraws": 8,
+      "boundsMeters": [
+        [
+          -124.876,
+          0.0,
+          -95.374
+        ],
+        [
+          112.194,
+          57.18,
+          99.516
+        ]
+      ],
+      "architectureReferences": [
+        "https://www.jerde.com/projects/8354/super-brand-mall",
+        "https://www.superbrandmall.com/cn/about-us"
+      ],
+      "geometryType": "Artist-modelled full exterior, adapted from exterior 3D geometry in the Lujiazui source scene.",
+      "sourceNode": "SuperBrandMall",
+      "osmParts": [
+        {
+          "osm": "way/165166863",
+          "levels": 8
+        },
+        {
+          "osm": "way/165166872",
+          "levels": 8
+        },
+        {
+          "osm": "way/165166873",
+          "levels": 8
+        },
+        {
+          "osm": "way/165166875",
+          "levels": 8
+        },
+        {
+          "osm": "way/520958000",
+          "levels": 6
+        },
+        {
+          "osm": "way/520958001",
+          "levels": 6
+        }
+      ],
+      "roundRoofControls": [
+        "way/165166875",
+        "way/165166863"
+      ],
+      "registrationErrorMetersRms": 0.04,
+      "heightBasis": "Roof geometry and relative elevations from the artist model in metres; OSM distinguishes six- and eight-level volumes, without metric height tags for these parts.",
+      "facadeBasis": "Historical artist-model exterior with independently drawn materials informed by JERDE project views. All embedded bitmap artwork is original to this adaptation.",
+      "bytes": 513272,
+      "sha256": "b177bd53be99802102148ce14138e7c1a6881f25acbaad67c011f2a28cdb8b90",
+      "finishEdition": "lujiazui-evening-facades-1",
+      "finishSourceSHA256": "5a90197c419f4152a8cd354e2f5a2be6339f869dda043aa9397f05f4fca2e3d5",
+      "finishReferences": [
+        {
+          "credit": "JERDE, original building and exterior at night",
+          "url": "https://www.jerde.com/projects/8354/super-brand-mall"
+        },
+        {
+          "credit": "Super Brand Mall, operator",
+          "url": "https://www.superbrandmall.com/cn/about-us"
+        },
+        {
+          "credit": "DvTor8303, river panorama at 20:02 on 17 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg"
+        },
+        {
+          "credit": "Larry Qian, China 2017, Pudong from the Bund",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"
+        },
+        {
+          "credit": "Yumeto, 23:11 street-to-river view on 21 June 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Quintin Soloviev, daylight photograph on 7 April 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg"
+        }
+      ],
+      "finishDescription": "Terracotta piers, bronze shop bands, blue curtain walls, polished entrance stone and the existing bilingual signs. Individual shop bays have recessed ceilings, display furniture and local lighting.",
+      "geometryAttributeSHA256": "008702d999dace2c3b434221ec237491c4cf572f1601940650adf811e6b4aa37",
+      "finishEvidence": "Facade material systems and photographic lighting character follow the cited project records. The static night, tenancy, fixture levels and pane roughness are artistic reconstructions.",
+      "finishMaterialRoles": {
+        "0": "retail-glass",
+        "1": "retail-glass",
+        "2": "retail-glass",
+        "3": "zinc-roof",
+        "4": "bronze-cap",
+        "5": "granite",
+        "6": "sign",
+        "7": "sign"
+      }
+    },
+    {
+      "id": "bank-of-china",
+      "name": "中银大厦",
+      "file": "bank-of-china.glb",
+      "heightMeters": 258.0,
+      "projectXZ": [
+        277.19,
+        -1617.26
+      ],
+      "wgs84LonLat": [
+        121.4989151,
+        31.2405444
+      ],
+      "coordinateSystem": "Meters +X east, +Y up, +Z south; north alignment baked in.",
+      "rotationYRadians": 0,
+      "scale": 1,
+      "osmid": "way/164957811",
+      "anchorOSM": "way/164957811",
+      "osmSource": "https://www.openstreetmap.org/way/164957811",
+      "sourceModel": "Lujiazui",
+      "source": "https://sketchfab.com/3d-models/lujiazui-eeebbe4a87bf4310aee806692552e5d0",
+      "author": "nevermo",
+      "authorUrl": "https://sketchfab.com/nevermo",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceDownload": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-006/eeebbe4a87bf4310aee806692552e5d0.glb",
+      "mapLicenseUrl": "https://www.openstreetmap.org/copyright",
+      "changes": "Extracted the named SH_BOC_Tower exterior, retaining the curving footprint, tapered shoulders, narrow oval office shaft, illuminated crown, podium and roof spire. Reconstructed the missing connection between lantern and spire. Aligned podium and shaft to separate OSM footprints, and calibrated roof and tip to 226.1 and 258 m. Replaced all original imagery with independently drawn glass, LED ribbons and fluted lantern materials.",
+      "attribution": "Lujiazui by nevermo (CC BY 4.0), adapted for Shanghai Overdrive. Placement and parts: © OpenStreetMap contributors, ODbL.",
+      "triangles": 596,
+      "originalTriangleCount": 524,
+      "materialDraws": 5,
+      "boundsMeters": [
+        [
+          -48.066,
+          0.0,
+          -43.247
+        ],
+        [
+          44.1,
+          258.0,
+          49.326
+        ]
+      ],
+      "architectureReferences": [
+        "https://www.nikken.co.jp/en/projects/office/bank_of_china_tower_shanghai.html",
+        "https://www.skyscrapercenter.com/building/bank-of-china-tower/1164"
+      ],
+      "geometryType": "Artist-modelled full exterior, adapted from exterior 3D geometry in the Lujiazui source scene.",
+      "sourceNode": "SH_BOC_Tower",
+      "osmParts": [
+        {
+          "osm": "way/164957792",
+          "levels": 53,
+          "heightMeters": 226
+        }
+      ],
+      "mainRoofMeters": 226.1,
+      "heightBasis": "Nikken Sekkei lists the building to 226.10 m. CTBUH lists the architectural top at 258 m including the spire.",
+      "towerFootprintRmsMeters": 1.33,
+      "facadeBasis": "Independently drawn blue-glass floor ribbons and a continuous ring of warm fluted crown lighting informed by photos of the completed building on the architect project page.",
+      "bytes": 250040,
+      "sha256": "4d5fb4d3d6372fea049cd61c5f3e15994f2f338d9c17547db06259db625bb99c",
+      "finishEdition": "lujiazui-evening-facades-1",
+      "finishSourceSHA256": "710888ff655ea23f103abc1b8445e75c9504f578a63cfc03c11e873166fe5772",
+      "finishReferences": [
+        {
+          "credit": "Nikken Sekkei, as-built project photography by SS Co., Ltd.",
+          "url": "https://www.nikken.co.jp/en/projects/office/bank_of_china_tower_shanghai.html"
+        },
+        {
+          "credit": "DvTor8303, river panorama at 20:02 on 17 April 2026",
+          "url": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_night_from_Huangpu_River_20260417_(1).jpg"
+        },
+        {
+          "credit": "Larry Qian, China 2017, Pudong from the Bund",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg"
+        },
+        {
+          "credit": "Yumeto, 23:11 street-to-river view on 21 June 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:20240621_Lujiazui_seen_from_the_Bund.jpg"
+        },
+        {
+          "credit": "Quintin Soloviev, daylight photograph on 7 April 2024",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_China_skyline.jpg"
+        }
+      ],
+      "finishDescription": "Layered silver-blue glazing, a curved, lightly occupied gallery, a narrow warm fluted lantern and a low-intensity spire.",
+      "geometryAttributeSHA256": "0a67d1c5d118c346343bf34a091283f4537a8e14938713ee7ca761a955af853f",
+      "finishEvidence": "Facade material systems and photographic lighting character follow the cited project records. The static night, tenancy, fixture levels and pane roughness are artistic reconstructions.",
+      "finishMaterialRoles": {
+        "0": "curtain-glass",
+        "1": "arcade-glass",
+        "2": "lantern",
+        "3": "zinc-roof",
+        "4": "spire"
+      }
+    }
+  ],
+  "finishSourceRevision": "535beb34900f421d16ed2071cec6da7e9b408bde",
+  "finishEdition": "lujiazui-evening-facades-1"
+}

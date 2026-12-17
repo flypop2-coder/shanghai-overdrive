@@ -1,0 +1,1 @@
+var e={sf90:1755,jesko:1420,812:1630,f488:1475,revuelto:1946,laferrari:1585,yadea:75,ninebot:55,zx820rr:193,su7:2205,visiongt:1950,senna:1309,p1:1490,p918:1675,gt3:1450,veyron:1990,chiron:1995,zonda:1070,"xpeng-x2":680,"iron-man":190};function s(n){return Object.hasOwn(e,n)?e[n]:1500}export{s as a};

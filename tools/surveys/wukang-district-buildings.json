@@ -1,0 +1,90 @@
+{
+  "864823489": {
+    "endApproach": {"way": 227960116, "point": [-6753.6,793.6], "radius": 2.85},
+    "note": "The mapped public motor way terminates alongside the south facade. Allow a local vehicle-turning cap at the flat line endpoint within the footprint/orthophoto registration tolerance.",
+    "references": ["https://www.openstreetmap.org/way/227960116", "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer"]
+  },
+  "864843875": {
+    "endApproach": {"way": 913483333, "point": [-7495.2,1598.8], "radius": 2.85},
+    "note": "The mapped cul-de-sac reaches the side of a lane house. Keep car-width clearance at the line end while retaining the building.",
+    "references": ["https://www.openstreetmap.org/way/913483333", "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer"]
+  },
+  "1520582787": {
+    "endApproach": {"way": 1520590644, "point": [-6387.3,2477.1], "radius": 2.85},
+    "note": "The public service way terminates against the mapped frontage. The local cap follows the entrance and preserves the rest of the original building outline.",
+    "references": ["https://www.openstreetmap.org/way/1520590644", "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer"]
+  },
+  "173581802": {
+    "name": "上海交通大学中院", "height": 21.48,
+    "tags": {"levels": 3, "occupancy": "civic"},
+    "note": "Height and storeys from the campus museum. The building has been substantially restored.",
+    "references": ["https://museum.sjtu.edu.cn/info/1070/1592.htm"]
+  },
+  "173581810": {
+    "name": "上海交通大学老图书馆", "storey": 4.55,
+    "tags": {"levels": 3, "material": "brick", "wall": "#a9604a", "occupancy": "civic"},
+    "note": "Fair-faced red brick and third-storey museum are documented by the university. Storey height and colour value are approximations.",
+    "references": ["https://jjc.sjtu.edu.cn/info/1024/9031.htm", "https://news.sjtu.edu.cn/mtjj/20190914/110299.html"]
+  },
+  "173581806": {
+    "name": "上海交通大学体育馆", "storey": 5.5,
+    "tags": {"levels": 2, "material": "brick", "wall": "#a8614c", "roof": "gabled", "rise": 4, "occupancy": "civic"},
+    "note": "The school records two levels, exposed ochre-red brick and the gabled steel roof. Roof rise is estimated.",
+    "references": ["https://news.sjtu.edu.cn/jdjy/20180414/69175.html"]
+  },
+  "173576608": {
+    "name": "上海交通大学执信西斋",
+    "tags": {"material": "brick", "wall": "#a4604e", "occupancy": "home"},
+    "references": ["https://news.sjtu.edu.cn/jdjy/20180414/69175.html"]
+  },
+  "-5291331": {
+    "name": "上海交通大学工程馆", "storey": 4.35,
+    "tags": {"levels": 3, "material": "brick", "wall": "#a18a77", "occupancy": "civic"},
+    "note": "Three storeys since the 1960 addition. The painted colour value and floor spacing are approximate.",
+    "references": ["https://news.sjtu.edu.cn/jdjy/20180414/69175.html"]
+  },
+  "228965929": {
+    "name": "钱学森图书馆",
+    "tags": {"material": "brick", "wall": "#9a5a49", "finish": "screen", "occupancy": "civic"},
+    "note": "The documented red-ochre brick screen has closely spaced horizontal relief. Individual relief bricks are simplified.",
+    "references": ["https://news.sjtu.edu.cn/jdyw/20180405/238.html"]
+  },
+  "205186467": {
+    "name": "基督教国际礼拜堂", "height": 16,
+    "tags": {"material": "brick", "wall": "#a46551", "roof": "gabled", "rise": 6.4, "finish": "ogive", "occupancy": "civic"},
+    "note": "Documented 16 m hall and red-brick envelope. The pitched roof rise and pointed windows are approximated.",
+    "references": ["https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhqz/2015/12/07/d_105667.html", "https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/international-chapel-962107/"]
+  },
+  "430115768": {
+    "name": "上海交响乐团音乐厅·主厅", "height": 17,
+    "tags": {"material": "brick", "wall": "#946856", "finish": "screen", "occupancy": "civic"},
+    "references": ["https://www.pritzkerprize.com/sites/default/files/inline-files/2019PritzkerPrize_ImageBook_CN_030219_2.pdf#page=45", "https://www.thepaper.cn/newsDetail_forward_1265629"]
+  },
+  "430115769": {
+    "name": "上海交响乐团音乐厅·附厅",
+    "tags": {"material": "brick", "wall": "#946856", "finish": "screen", "occupancy": "civic"},
+    "references": ["https://www.pritzkerprize.com/sites/default/files/inline-files/2019PritzkerPrize_ImageBook_CN_030219_2.pdf#page=45"]
+  },
+  "293434188": {
+    "name": "上海图书馆淮海路馆", "storey": 4.1,
+    "tags": {"levels": 5, "occupancy": "civic", "wall": "#c6c4ae", "finish": "ribbon", "roof": "flat"},
+    "note": "Five-storey podium, southwest and northeast towers. Heights of 106.9 m and 58.8 m are published. Tower floorplates and setbacks were interpreted from the 2026 municipal orthophoto. Podium, intermediate setbacks and bay dimensions are estimates.",
+    "references": ["https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTItMjAxMOS4iua1t%2BWcluabuOmkqOS6pOa1geWgseWRijEyMTAucGRm&u=LzAwMS9VcGxvYWQvNDMwL3JlbGZpbGUvMzc1MjUvNzExNTExNi8yOTM1MDdiZS05ODY4LTQ2ZTctOGE0Mi05ZmE3MDFmOGVjNjcucGRm#page=5", "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer"],
+    "parts": [
+      {"base":20.5,"top":87,"ring":[[-5349,1853],[-5321,1833],[-5300,1862],[-5328,1882]],"tags":{"levels":15}},
+      {"base":87,"top":106.9,"documentedTop":true,"ring":[[-5342,1853],[-5321,1838],[-5306,1859],[-5327,1874]],"tags":{"levels":4}},
+      {"base":20.5,"top":46,"ring":[[-5289,1784],[-5264,1766],[-5246,1792],[-5271,1810]],"tags":{"levels":5}},
+      {"base":46,"top":58.8,"documentedTop":true,"ring":[[-5283,1785],[-5264,1772],[-5250,1790],[-5270,1804]],"tags":{"levels":2}}
+    ]
+  },
+  "-22308873": {
+    "name": "徐家汇圣依纳爵主教座堂", "height": 25,
+    "tags": {"material": "brick", "roof": "gabled", "bearing": 3, "rise": 8, "roofTint": "#65656a", "wall": "#a66e5d", "finish": "ogive", "occupancy": "civic"},
+    "note": "Xuhui records a 25 m ridge, east-facing twin 51.7 m bell towers, red-brick walls and slate roof. The tourism board gives 56.6 m including the crosses. Separate tower and cross positions follow the mapped eastern frontage and orthophoto. Spire springline and widths are estimated.",
+    "references": ["https://www.xuhui.gov.cn/xhda/xhda/xhbl/xhnj/2019/08/27/9f8086926cbda259016cd1aa7d45154b.html", "https://www.xuhui.gov.cn/xwzx_bmlf/20191009/132075.html", "https://www.meet-in-shanghai.net/cn/national-key-cultural-relics-protection-unit/xujiahui-catholic-church-320121/"],
+    "parts": [
+      {"base":17,"top":51.7,"documentedTop":true,"ring":[[-6100.9,3662.6],[-6091.8,3663.0],[-6092.4,3671.7],[-6101.5,3671.2]],"tags":{"roof":"spire","rise":17.7,"crossTop":56.6}},
+      {"base":17,"top":51.7,"documentedTop":true,"ring":[[-6101.8,3678.6],[-6092.8,3679.0],[-6093.4,3687.7],[-6102.4,3687.3]],"tags":{"roof":"spire","rise":17.7,"crossTop":56.6}}
+    ]
+  }
+}

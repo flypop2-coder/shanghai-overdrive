@@ -1,0 +1,100 @@
+{
+  "id": "zonda",
+  "vehicle": "Pagani Zonda Revolución",
+  "variant": "Pagani Zonda Revolución",
+  "title": "Pagani Zonda Revolucion",
+  "author": "Tiaan.Pretorius",
+  "creator": "Tiaan.Pretorius",
+  "source": "https://sketchfab.com/3d-models/pagani-zonda-revolucion-1160b2c5cccb46ab9bdb88e01842ed7a",
+  "authorUrl": "https://sketchfab.com/Tiaan.Pretorius",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-041/1160b2c5cccb46ab9bdb88e01842ed7a.glb",
+  "sourceSha256": "15accedf1b910c9c1aef67acac3e9dd0c51c04b84c4b06a033fea518ee7a3e37",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Pagani Zonda Revolucion by Tiaan.Pretorius (CC BY 4.0), adapted for Shanghai Overdrive.",
+  "changes": [
+    "Replaced the complete vehicle with the Tiaan.Pretorius Revolución, including its front arch vents, individual round projectors, independent brake discs and calipers, DRS rear wing, diffuser and four central exhausts.",
+    "Retained the detailed race cockpit, textured gauges, gear paddles, steering-wheel switches, side-window vent, carbon seat shells and their upholstery. Cut the actual left door assembly, fitted the 1.80 m driver and eye point to the bucket and original rim through both steering stops, and registered wheels and brakes with their hubs.",
+    "Reconstructed the debut red, ivory and gold nose, dorsal and sill livery from Pagani photography. Retained the weave normals, mapped Pirelli sidewalls and alpha-masked metal grilles. Recessed the cooler cores and fitted rolled rims and dark bores to all four source exhaust mouth profiles. Removed the studio ground and lighting meshes."
+  ],
+  "reference": "https://www.pagani.com/zonda-revolucion/",
+  "dimensionReference": "https://www.pagani.com/news/pagani-zonda-revolucion-at-the-9-pagani-gathering-press-release/",
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "widthIncludingMirrors": 2.014,
+    "height": 1.141,
+    "length": 4.886
+  },
+  "wheelbaseMeters": 2.785,
+  "paintMaterials": [
+    "Revolucion factory ribbon",
+    "Revolucion sill tricolore",
+    "Revolucion clear resin carbon",
+    "Revolucion lacquered aero panels",
+    "Revolucion lacquered body"
+  ],
+  "windowMaterials": [
+    "Revolucion polycarbonate glazing"
+  ],
+  "headlightMaterials": [
+    "Revolucion projector optics"
+  ],
+  "taillightMaterials": [
+    "Revolucion rear LED optics"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.3327,
+  "rearWheelRadiusMeters": 0.3527,
+  "driverDoorNode": "DriverDoor",
+  "driverCabin": {
+    "seat": [
+      -0.3,
+      0.296,
+      -0.24
+    ],
+    "wheel": [
+      -0.295,
+      0.69,
+      -0.514
+    ],
+    "pivot": [
+      -0.74,
+      0.578,
+      -0.795
+    ],
+    "handle": [
+      -0.753,
+      0.731,
+      0.204
+    ],
+    "outside": [
+      -1.38,
+      0.0,
+      -0.04
+    ],
+    "ceiling": 1.037,
+    "hinge": "swing"
+  },
+  "driverEye": [
+    -0.3,
+    0.9066,
+    0.0192
+  ],
+  "sourceVehicleTriangles": 157188,
+  "materials": 41,
+  "embeddedTextures": 51,
+  "bytes": 6963064,
+  "triangles": 157516
+}

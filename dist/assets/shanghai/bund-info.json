@@ -1,0 +1,125 @@
+{
+  "id": "bund-info",
+  "name": "外滩info · 陈毅广场旅游咨询服务中心",
+  "sourceBuildingId": "w160033736",
+  "originXZ": [
+    -951.3281,
+    -1728.223
+  ],
+  "floorY": 0.53,
+  "yawBakedRadians": -1.769807394,
+  "placement": "The GLB root already applies the Y rotation. Position its scene at [originXZ[0],floorY,originXZ[1]].",
+  "sourceFeature": "n4451279453",
+  "sourceAddress": "n4451279454",
+  "address": "中山东一路341号",
+  "skipRoadside": [
+    [
+      "frontage",
+      "n4451279453"
+    ],
+    [
+      "address",
+      "n4451279454"
+    ]
+  ],
+  "originalHeight": 17.1,
+  "originalHeightBasis": "CNBH-2020",
+  "retainedPoly": [
+    [
+      [
+        [
+          -935.3,
+          -1813.4
+        ],
+        [
+          -940.3,
+          -1790.5
+        ],
+        [
+          -947.4,
+          -1747.7
+        ],
+        [
+          -950.306,
+          -1733.2909
+        ],
+        [
+          -933.886,
+          -1729.9793
+        ],
+        [
+          -931.6,
+          -1748.2
+        ],
+        [
+          -928.3,
+          -1777.5
+        ],
+        [
+          -923.7,
+          -1801.7
+        ],
+        [
+          -915.9,
+          -1839.8
+        ],
+        [
+          -929.1,
+          -1841.7
+        ]
+      ]
+    ]
+  ],
+  "replacementFootprint": [
+    [
+      -952.2,
+      -1723.9
+    ],
+    [
+      -935.0,
+      -1721.1
+    ],
+    [
+      -933.886,
+      -1729.9793
+    ],
+    [
+      -950.306,
+      -1733.2909
+    ]
+  ],
+  "frontageWidthMetres": 8.4,
+  "claddingHeightMetresAboveFloor": 4.83,
+  "parapetTopMetresAboveFloor": 5.84,
+  "railTopMetresAboveFloor": 5.63,
+  "shapeBasis": "The independently mapped information-office node and number 341 sit in the southernmost west-facing bay of OSM way 160033736. The facade follows the southwest exterior segment. Its street width and its original location between the south corner and the adjacent shop at no.345 constrain the modeled frontage.",
+  "heightBasis": "The operator’s dated front-view photo shows both arches, the broad open retail entrance, the height of standing visitors, a low parapet and horizontal rail against the sky. Approximate frontage width 8.4 m, entrance head 2.9 m, roof fascia 4.83 m, upper parapet 5.84 m. These dimensions are photographic estimates, not surveyed elevations. An unbroken 17.1 m slab behind the photographed frontage would obscure the documented open sky.",
+  "occlusion": "The standalone visitor centre occupies the southern 9.58 m bay and its side-stair return. The rest of way 160033736 is covered by the timber viewing terrace and shopfronts in the observation-deck model. The low-detail city tile uses retainedPoly until the detailed public space is loaded.",
+  "sources": [
+    {
+      "title": "Shanghai Municipal Administration of Culture and Tourism / Shanghai tourism promotion portal, 2026-01-03",
+      "url": "https://www.meet-in-shanghai.net/cn/news/shanghai-tourism-public-service-companion-every-journey-the-bund-info-made-a-shining-appearance-415236/",
+      "use": "Published name, address and visual architectural reference only."
+    },
+    {
+      "title": "Exterior photograph, Shanghai Tourism Promotion portal",
+      "url": "https://obj.shine.cn/files/2026/01/03/1300e7d9-915f-4cc5-bef0-63dfe854879a_0.jpg",
+      "use": "Proportions/material reference only. No pixels or traced image textures redistributed."
+    },
+    {
+      "title": "OpenStreetMap contributors · building footprint",
+      "url": "https://www.openstreetmap.org/way/160033736"
+    },
+    {
+      "title": "OpenStreetMap contributors · information office",
+      "url": "https://www.openstreetmap.org/node/4451279453"
+    }
+  ],
+  "authoring": "Original authored mesh, materials, fixtures, wordmarks and shop interior representations. The rear room, roof and side-stair dimensions are reconstructed from limited views. Geographic data © OpenStreetMap contributors, ODbL 1.0.",
+  "triangles": 18490,
+  "file": "bund-info.glb",
+  "referenceUse": "No source-photo texels are included. Readable lettering is original typesetting, with physical extrusion for primary signs. Small reflected screens, sculpture and interior appointments are simplified reconstructions.",
+  "skipReason": "The public name is built into the photographed fascia. The 341 address is verified, but a separate number plaque is not legible on that frontage; generic interpolation on this long multi-tenant OSM wall would place it on a neighbouring shop.",
+  "retainedRoofHeight": 6.37,
+  "retainedHeightBasis": "滨江低层商铺沿用相邻341号屋檐的照片估算标高，沿街各开间未逐间测量。"
+}

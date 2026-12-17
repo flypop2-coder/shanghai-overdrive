@@ -1,0 +1,135 @@
+{
+  "name": "上海国际赛车场主直道建筑群",
+  "origin": [
+    -26244,
+    -12565
+  ],
+  "coordinateSystem": "GLB metres east/up/south relative to track.siteOrigin",
+  "groups": [
+    {
+      "id": "sic-main-stand",
+      "name": "A 看台 · 双层坐席、虹柱与灯笼天棚",
+      "replaceIds": [
+        107371135,
+        1371942058,
+        1372574252,
+        1372574253,
+        1372574254
+      ],
+      "roots": [
+        0
+      ],
+      "bounds": [
+        -26356.761,
+        -12410.272,
+        -25964.416,
+        -12273.234
+      ],
+      "triangles": 21082
+    },
+    {
+      "id": "sic-east-airbridge",
+      "name": "东侧跨线建筑与管理塔",
+      "replaceIds": [
+        1371942059,
+        1371943623
+      ],
+      "roots": [
+        1
+      ],
+      "bounds": [
+        -26025.222,
+        -12494.76,
+        -25963.662,
+        -12351.968
+      ],
+      "triangles": 3968
+    },
+    {
+      "id": "sic-west-airbridge",
+      "name": "西侧跨线建筑与控制塔",
+      "replaceIds": [
+        1371942060,
+        1371943624
+      ],
+      "roots": [
+        2
+      ],
+      "bounds": [
+        -26375.899,
+        -12411.53,
+        -26314.567,
+        -12270.685
+      ],
+      "triangles": 3968
+    },
+    {
+      "id": "sic-pit-building",
+      "name": "维修工作楼与车库",
+      "replaceIds": [
+        156328694,
+        1371944279,
+        1371944280,
+        1371944281,
+        1371944282,
+        1371944283,
+        1371944284,
+        1371944285
+      ],
+      "roots": [
+        3
+      ],
+      "bounds": [
+        -26340.176,
+        -12476.995,
+        -26014.184,
+        -12356.712
+      ],
+      "triangles": 9086
+    },
+    {
+      "id": "sic-start-gantry",
+      "name": "发车信号灯架",
+      "replaceIds": [],
+      "roots": [
+        4
+      ],
+      "bounds": [
+        -26189.516,
+        -12389.005,
+        -26183.714,
+        -12365.773
+      ],
+      "triangles": 696
+    }
+  ],
+  "sha256": "ae1f94c68dcdbfd0330ef724c6a710d340e721e8c40a9cf1df4c80a77e7c33c3",
+  "groundLevel": 0.45,
+  "sources": [
+    {
+      "title": "© OpenStreetMap contributors · 17 mapped main-straight building and roof outlines, ODbL",
+      "url": "https://www.openstreetmap.org/way/107371135"
+    },
+    {
+      "title": "OSM · pit building and surveyed rooftop hospitality sections",
+      "url": "https://www.openstreetmap.org/way/156328694"
+    },
+    {
+      "title": "Tilke Engineers & Architects · Shanghai circuit, architectural portfolio p.32 (section, lantern apertures, glass bridges)",
+      "url": "https://tilke.de/wp-content/uploads/2025/05/2025-Tilke-Portfolio-Architecture-LQ-1.pdf"
+    },
+    {
+      "title": "Shanghai Municipal Administration of Culture and Tourism · race control tower, administration tower and twin red columns",
+      "url": "https://www.meet-in-shanghai.net/cn/tourist-attraction/shanghai-international-circuit-tourist-attraction-114342/"
+    },
+    {
+      "title": "FIA · Chinese GP official media kit and circuit description",
+      "url": "https://www.fia.com/sites/default/files/media_kit_-_chinese_gp.pdf"
+    },
+    {
+      "title": "Toyota Gazoo Racing WEC photograph · pit terrace, six roof pavilions, glazed cylinder and window structure",
+      "url": "https://formula1-data.com/media/20911"
+    }
+  ],
+  "accuracy": "Source footprint geometry, building-part elevations and circuit alignment are mapped. Roof apertures, seat blocks, cladding divisions, temporary screens, garage numbering and gantry equipment are visual reconstructions. This is an original reconstruction, not circuit CAD."
+}

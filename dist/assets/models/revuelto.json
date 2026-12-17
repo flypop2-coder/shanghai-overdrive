@@ -1,0 +1,58 @@
+{
+  "id": "revuelto",
+  "vehicle": "Lamborghini Revuelto",
+  "variant": "Standard V12 HPEV coupe",
+  "title": "Free Lamborghini Revuelto",
+  "author": "ALIEEEN",
+  "creator": "ALIEEEN",
+  "authorUrl": "https://sketchfab.com/ALIEEEN",
+  "source": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+  "download": "https://github.com/uriel-garage-empire/garage-empire-demo/tree/a2d7cb43c9402c8d3b313ebef499f6b4a04fa25a/assets/models",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "“Free Lamborghini Revuelto” by ALIEEEN, CC BY 4.0. Adapted for Shanghai Overdrive.",
+  "changes": [
+    "Preserved the full exterior, V12, seats, steering wheel, instrument cluster, four wheel and brake assemblies and the embedded source textures.",
+    "Scaled and grounded the model in meters, batched meshes by material and gave the front wheels and calipers separate steering pivots.",
+    "Added Verde Mantis-style green paint, matching interior and caliper accents, and tuned the lens and LED materials for night driving.",
+    "Calibrated the transverse body panels (2.033 m), mirrors (2.266 m), wheel tracks (1.720/1.701 m), nominal tyre widths (0.265/0.345 m) and caliper positions against the 2024 Lamborghini Revuelto technical brochure. Retained the original longitudinal geometry and axle spacing.",
+    "Fitted the original left seat, upholstery and headrest on their rails for the 1.80 m driver."
+  ],
+  "front": "+Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.947,
+    "widthIncludingMirrors": 2.266,
+    "height": 1.234,
+    "bodyWidth": 2.033
+  },
+  "paintMaterials": [
+    "Revuelto Verde Mantis"
+  ],
+  "headlightMaterials": [
+    "Light",
+    "Headlight_light"
+  ],
+  "taillightMaterials": [
+    "Tail_light",
+    "Tail_light_brake",
+    "Taillight_rear"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.3702,
+  "triangles": 91561,
+  "materials": 36,
+  "embeddedTextures": 9,
+  "bytes": 4591692
+}

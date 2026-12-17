@@ -1,0 +1,87 @@
+{
+  "vehicle": "雅迪 G5",
+  "variant": "G5 electric moped · pearl white, European 45 km/h specification",
+  "title": "雅迪 G5 · 车型参考复原",
+  "author": "沪上狂飙 · 三维制作",
+  "creator": "Shanghai Overdrive",
+  "source": "https://www.yadea.it/g5/",
+  "authorUrl": "",
+  "modelOrigin": "original",
+  "license": "游戏原创模型",
+  "licenseUrl": null,
+  "attribution": "Original 雅迪 G5 reference reconstruction for Shanghai Overdrive. Original mesh and material artwork: Shanghai Overdrive. Vehicle and brand names belong to their respective owners.",
+  "assetType": "original-reference-reconstruction",
+  "referenceUrls": [
+    "https://www.yadea.it/g5/",
+    "https://yadea.es/wp-content/uploads/2022/07/manual_usuario_g5.pdf",
+    "https://www.yadea.it/wp-content/uploads/2022/02/Cartella-UM-Gamma-YADEA-G5_220228.pdf",
+    "https://www.beckers-group.com/applications/references/yadea-g5-e-scooter/"
+  ],
+  "wheelCount": 2,
+  "paintMaterials": [
+    "G5 Taffeta Pearl"
+  ],
+  "headlightMaterials": [
+    "White headlamp LED",
+    "Position cool LED"
+  ],
+  "taillightMaterials": [
+    "Red tail lens",
+    "Red tail LED"
+  ],
+  "changes": [
+    "按 G5 用户手册的整车侧视和尺寸定位 12 英寸前后轮、低置横向三格大灯、折线前围、座桶、轮毂电机、双后减震与铝制抓把。",
+    "游戏独立建模。公开照片和尺寸图用作外形核对，下载的 GLB 不含第三方照片或厂家 CAD。前叉、大灯外壳、轮组、卡钳及各层外壳均为立体结构。"
+  ],
+  "id": "yadea",
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 1.81,
+    "widthIncludingMirrors": 0.7,
+    "height": 1.15
+  },
+  "manufacturerDimensionsMeters": {
+    "length": 1.81,
+    "width": 0.7,
+    "height": 1.15
+  },
+  "wheelbaseMeters": 1.27,
+  "wheelNodes": [
+    "Wheel_F",
+    "Wheel_R"
+  ],
+  "steeringNodes": [
+    "Axle_F"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.2336,
+  "rearWheelRadiusMeters": 0.2326,
+  "triangles": 60770,
+  "materials": 36,
+  "embeddedTextures": 1,
+  "bytes": 1463240,
+  "riderFit": {
+    "seat": [
+      0.0002,
+      0.7246,
+      0.2069
+    ],
+    "grip": [
+      0.3187,
+      0.9498,
+      -0.3291
+    ],
+    "foot": [
+      0.1104,
+      0.3343,
+      -0.1271
+    ]
+  },
+  "driverEye": [
+    0.0002,
+    1.5413,
+    0.0759
+  ]
+}

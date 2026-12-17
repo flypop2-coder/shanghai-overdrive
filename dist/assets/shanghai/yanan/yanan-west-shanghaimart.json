@@ -1,0 +1,265 @@
+{
+  "id": "yanan-west-shanghaimart",
+  "name": "上海世贸商城",
+  "street": "延安西路2299号 · 虹桥开发区",
+  "origin": [
+    -9492,
+    2482
+  ],
+  "replaceIds": [],
+  "siteOsmWay": 1473566353,
+  "officeOsmNode": 4744980224,
+  "arrival": {
+    "point": [
+      -9483,
+      2553
+    ],
+    "street": "延安西路 · 虹桥开发区"
+  },
+  "floors": [
+    {
+      "name": "上海世贸大厦",
+      "floorsAboveGround": 30,
+      "height": 141,
+      "source": "https://www.shanghaimart.com/en/Lease/lease_office.aspx",
+      "heightBasis": "CTBUH architectural height 141 m and 31 structural floors; property operator calls the uppermost office level 30F."
+    },
+    {
+      "name": "常年展贸中心与展览裙楼",
+      "floorsAboveGround": 11,
+      "source": "https://www.siud.com/upload/file/Investor_Simp/201411/LTN20141111240_C.pdf#page=88",
+      "use": "Year-round Mart 2–11F. Expo has 1–4F and 7F within this connected podium. One recorded first-floor hall is 8 m clear."
+    }
+  ],
+  "sources": [
+    {
+      "name": "上海世贸商城 · 办公及楼层导览",
+      "url": "https://www.shanghaimart.com/floor/floor_index.aspx",
+      "use": "Current podium uses up to 11F and 30F tower, main and auxiliary entrances."
+    },
+    {
+      "name": "上海世贸商城 · 展厅参数",
+      "url": "https://www.shanghaimart.com/Lease/lease_meeting.aspx",
+      "use": "High first-floor exhibit hall, 8 m height and split-level exhibition use."
+    },
+    {
+      "name": "上实城开 · 上海世贸商城物业估值报告",
+      "url": "https://www.siud.com/upload/file/Investor_Simp/201411/LTN20141111240_C.pdf#page=88",
+      "use": "11-storey exhibition podium, offices L13–L30, trade mart L2–L11, Expo 1–4F and 7F."
+    },
+    {
+      "name": "上实城开 · 物业全貌夜间实景",
+      "url": "https://www.siud.com/upload/file/Investor_En/20189/e_00563ar-20180904.pdf#page=25",
+      "use": "Reference photograph for light-grey long podium, glazed central entrance, west end tower and roof signage."
+    },
+    {
+      "name": "CTBUH / Council on Vertical Urbanism · Shanghai Mart",
+      "url": "https://www.skyscrapercenter.com/shanghai/shanghai-mart/9312/",
+      "use": "141 m architectural height and 31 structural floors; property use is indexed to the owner's 30F directory."
+    },
+    {
+      "name": "OpenStreetMap · 世贸商业宗地及办公入口",
+      "url": "https://www.openstreetmap.org/way/1473566353",
+      "use": "Land-use parcel and office node 4744980224; building perimeters are absent here in the November 2026 OSM extract and reconstructed independently."
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 年正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "use": "Level 18 in CGCS2000. Cross-check road-side limits, roofs, terrace setbacks and skylight locations. The high roofs have relief displacement; municipal pixels are not distributed."
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Independent aerial reference, level 19. Check ground anchors against opposite apparent high-roof displacement."
+    },
+    {
+      "name": "上海市绿化和市容管理局 · 延安高架沿线景观照明方案与实施导则",
+      "url": "https://lhsr.sh.gov.cn/cmsres/47/47d40e75dc9f43afb9fc8fa1a5bdf488/c0450514c2a40f3bd24b3c89fb948ce3.pdf",
+      "use": "Normal-operation lighting and separate special-event proposals. PDF pages 15–17, 23–24, 67, 69, 74–75. An illustrated proposal is not a survey of occupied rooms."
+    }
+  ],
+  "accuracy": "宗地只有商用地边界与办公点位；塔楼、裙房、设备院和两条采光顶按两套航片与业主实景复建。办公及展贸楼层与塔高有独立记录，逐层室内开灯状况为使用情景。",
+  "bounds": [
+    -9621.49,
+    2398.64,
+    -9364.63,
+    2567.45
+  ],
+  "walls": [
+    [
+      0,
+      136,
+      [
+        [
+          -9601.078,
+          2566.021
+        ],
+        [
+          -9561.035,
+          2555.123
+        ],
+        [
+          -9558.226,
+          2550.213
+        ],
+        [
+          -9569.623,
+          2508.336
+        ],
+        [
+          -9574.533,
+          2505.527
+        ],
+        [
+          -9614.576,
+          2516.425
+        ],
+        [
+          -9617.385,
+          2521.335
+        ],
+        [
+          -9605.988,
+          2563.211
+        ]
+      ],
+      []
+    ],
+    [
+      136,
+      141,
+      [
+        [
+          -9598.144,
+          2556.62
+        ],
+        [
+          -9568.618,
+          2548.585
+        ],
+        [
+          -9567.494,
+          2546.621
+        ],
+        [
+          -9575.609,
+          2516.805
+        ],
+        [
+          -9577.573,
+          2515.681
+        ],
+        [
+          -9607.099,
+          2523.717
+        ],
+        [
+          -9608.222,
+          2525.681
+        ],
+        [
+          -9600.108,
+          2555.496
+        ]
+      ],
+      []
+    ],
+    [
+      0,
+      52.8,
+      [
+        [
+          -9607.576,
+          2562.711
+        ],
+        [
+          -9602.14,
+          2567.45
+        ],
+        [
+          -9364.775,
+          2502.85
+        ],
+        [
+          -9393.136,
+          2398.641
+        ],
+        [
+          -9589.011,
+          2451.949
+        ],
+        [
+          -9599.276,
+          2459.924
+        ],
+        [
+          -9621.493,
+          2511.571
+        ]
+      ],
+      []
+    ]
+  ],
+  "facadeProfiles": {
+    "世贸大厦 · 办公横窗": {
+      "levels": [
+        0.0,
+        8.5,
+        13.0,
+        17.5,
+        22.0,
+        26.15,
+        30.3,
+        36.8,
+        40.8,
+        44.8,
+        48.8,
+        52.8,
+        57.6,
+        61.756,
+        65.911,
+        70.067,
+        74.222,
+        78.378,
+        82.533,
+        86.689,
+        90.844,
+        95.0,
+        99.156,
+        103.311,
+        107.467,
+        111.622,
+        115.778,
+        119.933,
+        124.089,
+        128.244,
+        132.4
+      ],
+      "top": 141,
+      "baysPerReferenceSpan": 29,
+      "referenceSpan": 50
+    },
+    "世贸商城 · 展示与门厅": {
+      "levels": [
+        0.0,
+        8.5,
+        13.0,
+        17.5,
+        22.0,
+        26.15,
+        30.3,
+        36.8,
+        40.8,
+        44.8,
+        48.8,
+        52.8
+      ],
+      "top": 52.8,
+      "baysPerReferenceSpan": 35,
+      "referenceSpan": 65
+    }
+  },
+  "projection": "WGS84 121.496E, 31.226N; X east, Z south. All dimensions in metres.",
+  "sha256": "705cd59a6ee8f1d8638ce966f5ce191bcf20223f1cd86f6197e06449d2e3f7eb",
+  "license": "Original game mesh and procedural texture artwork; OSM building footprints © OpenStreetMap contributors, ODbL 1.0. Reference images are not embedded."
+}

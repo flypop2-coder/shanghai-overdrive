@@ -1,0 +1,158 @@
+{
+  "site": "上海戏剧学院华山路校区，华山路630号／延安西路355号",
+  "footprints": {
+    "reference": "https://www.openstreetmap.org/way/1199505658",
+    "attribution": "Building and plaza outlines and entrance driveway axes © OpenStreetMap contributors, ODbL. Shanghai extract dated 2026-11-29. Coordinates follow the game's WGS84 metre projection.",
+    "ways": {
+      "红楼": 1199510399,
+      "熊佛西楼": 490279570,
+      "端钧剧场": 1199510401,
+      "上戏实验剧院": 1264845153,
+      "剧院前广场": 1264845154,
+      "华山路入口车道": 490279573,
+      "延安西路入口车道": 1058065485,
+      "新实验空间": 1264845156,
+      "辅楼": 1264845157,
+      "七间房": 1264845155,
+      "健吾楼": 1199510407,
+      "仲彝楼": 1199510408,
+      "仞之楼": 1199510404,
+      "华山路校区图书馆": 1199510400,
+      "佐临楼": 1199510402,
+      "尚熙大厦": 1282208393
+    },
+    "additional": {
+      "1125899907553182": "毓琇楼既有3D-GloBFP图斑，对照市级正射和校方方位图。",
+      "497402359270062": "华山路门牌塔 Overture 矮小占地；原自动高度28米。",
+      "450763370886483": "入口停车区低矮蓝顶建筑 Overture 图斑；原自动高度21米。"
+    },
+    "sourceCredits": [
+      [
+        "Overture Maps Foundation",
+        "Buildings release 2026-11-18.0, GERS roofprints intersecting the AOI; ODbL. Original East Asian building vectors by Qian Shi et al., CC BY 4.0. IDs can be matched via the reproducible 48-bit hash.",
+        "https://docs.overturemaps.org/guides/buildings/",
+        "https://zenodo.org/records/8174931",
+        "buildings/overture-ids.json.gz"
+      ],
+      [
+        "Che et al.",
+        "3D-GloBFP v3 for 2020, tile 2435. Building outlines and model-estimated heights. Height transfer requires polygon IoU > 0.67. CC BY 4.0.",
+        "https://zenodo.org/records/15459025"
+      ]
+    ],
+    "streetCorner": "实验剧院向华山路伸出的东南角按2026市测绘正射纠偏。自建模型全部地面墙体距华山路实测OSM路轴至少11.1米。"
+  },
+  "campusPlan": "https://xw.sta.edu.cn/_upload/article/files/3d/32/603c940243b295820a41d1defda0/8e69234e-6814-4b41-b5f4-53167e4dd86a.pdf#page=24",
+  "orthophoto": {
+    "layer": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "use": "定位草坪、门厅与剧场前广场。草坪边缘在含树冠覆盖的影像上按可见范围勾绘。"
+  },
+  "references": [
+    {
+      "building": "华山路门牌、延安西路门楣",
+      "observation": "黄培传现场拍摄两侧校门。南门为分段竖向校名塔和门卫亭；北门石墙横向校名、石砌门楣。大门高度、构件间距按照片比例估算。",
+      "url": "https://www.thepaper.cn/newsDetail_forward_32037777"
+    },
+    {
+      "building": "红楼",
+      "observation": "四层；南向主立面参照校报正面照片处理深窗、分组金属遮阳架、中央灰带和五个老虎窗。",
+      "urls": [
+        "https://iti-apb.sta.edu.cn/_upload/article/files/74/bb/ab066fcb4c50b2700315592971c9/5db7eec8-23a9-4949-b409-dfb85cb8f632.pdf#page=42",
+        "https://www.sta.edu.cn/_upload/article/files/5a/d0/e2b1886d4c7cad6e8a99f2121396/661db1c8-063e-4b1d-8dc6-fe1cd2e249b1.pdf#page=4",
+        "https://www.sta.edu.cn/56/f5/c1546a22261/page.htm"
+      ]
+    },
+    {
+      "building": "熊佛西楼",
+      "observation": "两层外廊、四坡红瓦顶、砖墙横向青红砖带、柱础、木柱、五级入口台阶和阁楼窗。",
+      "urls": [
+        "https://fgj.sh.gov.cn/yxlsjz1/20200331/e3b99cf457ae48cab87ad5c02aa0fee3.html",
+        "https://www.sta.edu.cn/b7/bd/c1753a112573/page.htm",
+        "https://static.zhoudaosh.com/files/cnews/2019/20190507/6AA00AF5798B0FEAC7DEEC9A61D946A232AF033DB3CEE75B7C1514CEBBA7473E/1.html"
+      ]
+    },
+    {
+      "building": "上戏实验剧院",
+      "observation": "按校方公布的已验收形态还原。门厅钢框玻璃幕墙，灰门框、内层红色收边和门套，后置舞台塔，前广场保留开敞。校方记载两层观众席，舞台台口高7米。",
+      "urls": [
+        "https://www.sta.edu.cn/62/61/c1546a25185/page.htm",
+        "https://jwc.sta.edu.cn/68/b3/c4924a92339/page.htm"
+      ]
+    },
+    {
+      "building": "端钧剧场",
+      "observation": "两层前厅为展厅和排练教室。按弧形外轮廓、实拍的外挑挑檐、透光幕墙、深红色挂板制作。",
+      "urls": [
+        "https://jwc.sta.edu.cn/68/b4/c1159a92340/page.htm",
+        "https://www.thepaper.cn/newsDetail_forward_15088750"
+      ]
+    },
+    {
+      "building": "实验剧院拟改扩建",
+      "observation": "2026年9月文件为设计方案公示。作为版本依据单列。",
+      "url": "https://ghzyj.sh.gov.cn/nw2268/20260909/c4daf6f47dac40e2a2d074a8cc47ed21.html"
+    },
+    {
+      "building": "毓琇楼",
+      "observation": "上海市第五批优秀历史建筑5B039；校方方位图北门旁草坪和正射的单层红瓦屋面与已有建筑图斑吻合。南侧半圆形砖砌露台，中央玻璃廊、四级踏步参考修缮报道。草坪前已确认2026年新增顾毓琇像。",
+      "urls": [
+        "https://fgj.sh.gov.cn/yxlsjzcs/20200414/b9946bf8508e4b9689671fcd4146bb86.html",
+        "https://www.thepaper.cn/newsDetail_forward_15088750",
+        "https://xxgk.sta.edu.cn/f5/a4/c3330a128420/page.htm"
+      ]
+    },
+    {
+      "building": "健吾楼和仲彝楼",
+      "observation": "分别位于红楼背后、同一排院落。两层花园住宅、红坡屋面、凹凸两翼和浅色卵石外墙参考校方位置图与作者实拍。",
+      "urls": [
+        "https://xxgk.sta.edu.cn/57/46/c3457a22342/page.htm",
+        "https://www.thepaper.cn/newsDetail_forward_32037777"
+      ]
+    },
+    {
+      "building": "图书馆",
+      "observation": "校图书馆总馆、L形平面和草坪一侧位置可匹配。官方资料证实有三楼；模型四道立面层次参考校方图示，尚无楼层测绘表。",
+      "urls": [
+        "https://lib.sta.edu.cn/196/list.htm",
+        "https://jwc.sta.edu.cn/6e/32/c665a93746/page.htm"
+      ]
+    },
+    {
+      "building": "新实验空间",
+      "observation": "校方外景照片可辨两排深色木窗，红砖柱、灰砖墙、红砖窗拱、白色窗台、瓦坡面与老虎窗。",
+      "url": "https://jwc.sta.edu.cn/68/b5/c4924a92341/page.htm"
+    },
+    {
+      "building": "佐临楼、仞之楼、辅楼、七间房",
+      "observation": "佐临楼由原系部综合楼更名。校方地图比对相对位置、檐口、窗带和坡屋面。仞之楼、辅楼和七间房有OSM命名轮廓。佐临楼对应未命名图斑，匹配依据是红楼、端钧剧院、北门、健吾楼和毓琇楼的相对关系。",
+      "urls": [
+        "https://www.sta.edu.cn/c8/13/c1546a116755/page.htm",
+        "https://jwc.sta.edu.cn/a7/f3/c4906a108531/page.htm",
+        "https://www.thepaper.cn/newsDetail_forward_32037777"
+      ]
+    },
+    {
+      "building": "尚熙大厦 · 学生公寓及兰博基尼上海展厅",
+      "observation": "按 OSM 塔身占地对位，替换原高度栅格估计 26.9 米的通用壳体。校方资料记载国际学生住17、18楼，宿舍西门在延安西路355号北校门旁，底层设兰博基尼展厅。延安西路327号展厅招牌、横向窗带、灰石端部、圆窗湾及环形冠架按校方外观照片建模。",
+      "measurement": "地上18层。裙房层高、塔身约3.06米的层高、屋面设备、窗格分组和展车布置依街景与正射判读估算；公开资料未提供竣工图或实测总高。店内两辆游戏展车仅作演示。",
+      "urls": [
+        "https://www.openstreetmap.org/way/1282208393",
+        "https://xxgk.sta.edu.cn/af/f8/c3456a110584/page.htm",
+        "https://iso.sta.edu.cn/_upload/article/e5/e9/9f16f9244685a6f790d163f6165f/d6916838-90d4-4179-80bf-7491c28fc7f4.pdf#page=10",
+        "https://iso.sta.edu.cn/_upload/article/files/64/6d/65209ba24d05b978ff4e8ab72651/00241cad-5921-4dbe-a305-4eb86cef16e6.pdf#page=1",
+        "https://www.lamborghini.com/en-en/dealerships/lamborghini-shanghai",
+        "https://www.glorious-international.com/218.html"
+      ],
+      "exhibits": {
+        "title": "Free Lamborghini Revuelto",
+        "artist": "ALIEEEN",
+        "source": "https://sketchfab.com/3d-models/free-lamborghini-revuelto-cf52245eb68f48daa909c7ad2a8deaa3",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "为临街玻璃后的静态展车简化网格、重新配色，保留车型比例与外部结构。"
+      }
+    }
+  ],
+  "accuracy": "公开资料可核实建筑占地、入口、红楼和熊佛西楼的层数及两座剧场观众厅／门厅分层。檐高、次要立面开窗、幕墙分格、门牌字号、材料色值和夜间点灯范围按影像估算。室内亮光集中在大厅和相邻教室，未取得逐窗灯控数据。 校内其他低层建筑的屋脊、层高和办公室布置依据屋顶影像、同期建筑照片或校方图示估计。宿舍、二教及部分校缘建筑沿用项目现有数据。",
+  "assetRights": "Original architecture and drawn materials. Adapted display vehicles are credited and licensed in the Shangxi building reference. No published photograph or orthophoto is embedded."
+}

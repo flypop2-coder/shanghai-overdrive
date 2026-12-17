@@ -1,0 +1,90 @@
+{
+  "north-suzhou": {
+    "photos": [
+      {
+        "file": "church-3.jpg",
+        "title": "Union Church, Shanghai, front.jpg",
+        "author": "Difference engine",
+        "link": "https://commons.wikimedia.org/wiki/File:Union_Church,_Shanghai,_front.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Union_Church%2C_Shanghai%2C_front.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "captured": "2014:11:07 16:25:48",
+        "sha256": "06e6c4e57916257c1214ec8e68b5343c7430c140f7e83ec53cdbe0c9e24e4ff4"
+      },
+      {
+        "file": "church-4.jpg",
+        "title": "Union Church, Shanghai, side.jpg",
+        "author": "Difference engine",
+        "link": "https://commons.wikimedia.org/wiki/File:Union_Church,_Shanghai,_side.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Union_Church%2C_Shanghai%2C_side.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "captured": "2014:11:07 16:37:15",
+        "sha256": "5f57a7ab32d8a4dd48aef962bb797f65372a7fd4729d9b1048f17db2cebde501"
+      }
+    ],
+    "osmWay": 11636804,
+    "mappedFootprint": "https://www.openstreetmap.org/way/11636804",
+    "mapData": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+    "title": "原新天安堂 · 苏州河南岸",
+    "address": "南苏州路107号，圆明园路口",
+    "credit": "Photographs: Difference engine, CC BY-SA 4.0. Adapted photographic elevations and 3D architecture: CC BY-SA 4.0. Map © OpenStreetMap contributors, ODbL 1.0.",
+    "replaces": [
+      11636804
+    ],
+    "sighting": {
+      "stationMetres": 161,
+      "distanceToCourseMetres": 132.8,
+      "target": [
+        -1158.0,
+        13.0,
+        -2128.8
+      ]
+    },
+    "references": [
+      "https://www.archina.com/index.php?a=show&g=works&id=10185&m=index",
+      "https://ggw.tongji.edu.cn/index.php?classid=1215&newsid=4365&t=show"
+    ],
+    "geometry": "Whole cross-shaped mapped body using the surveyed shell, intersecting slate gables, lancet and rose-window transepts, projecting tower entrance, four belfry faces and a polygonal spire. The 33 m overall belfry height is documented by Tongji. Photographs were cropped and perspective-rectified from the physical building. All stone and roof faces are 3D geometry. The city orthophoto was inspected for outline orientation; no municipal imagery is embedded.",
+    "limits": "The two post-reconstruction photographs date from 2014. Eave and ridge heights, tower plan and interior roof junctions are photo estimates. Some unseen wall surfaces reuse other photographed faces of the same church. The building interior is not modelled."
+  },
+  "yuyuan-changle-huashan": {
+    "photos": [
+      {
+        "file": "lyceumfull-1.jpg",
+        "title": "Lyceum Theatre, Shanghai (20191114165625).jpg",
+        "author": "N509FZ",
+        "link": "https://commons.wikimedia.org/wiki/File:Lyceum_Theatre,_Shanghai_(20191114165625).jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Lyceum_Theatre%2C_Shanghai_%2820191114165625%29.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "captured": "2019:11:14 16:56:25",
+        "sha256": "598c0768cc6f0fe65744b8a1378d2e110d8e16816d4054949c83be18a361d225"
+      }
+    ],
+    "osmWay": 449067893,
+    "mappedFootprint": "https://www.openstreetmap.org/way/449067893",
+    "mapData": "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright",
+    "title": "兰心大戏院 · 长乐路与茂名南路转角",
+    "address": "茂名南路57号",
+    "credit": "Photograph: N509FZ, CC BY-SA 4.0. Adapted photographic elevation and new geometry: CC BY-SA 4.0. Registered against the building mesh by Rob Li (LiBinZyu), CC BY 4.0, and OpenStreetMap contributors, ODbL 1.0.",
+    "replaces": [],
+    "sighting": {
+      "stationMetres": 5958,
+      "distanceToCourseMetres": 22.7,
+      "target": [
+        -3822.0,
+        8.5,
+        358.6
+      ]
+    },
+    "references": [
+      "https://mzj.sh.gov.cn/lnb-xw/20221010/d4cace6b9eae47f9a3dd6027eab0792f.html",
+      "https://www.sheitc.sh.gov.cn/gydt/20200730/0667f938f9384ccfa1c8ef3e858bf959.html",
+      "https://sketchfab.com/3d-models/1960s-jingan-area-of-shanghai-4a2e5e14ec964a94b40689e8ab5e2bdb"
+    ],
+    "geometry": "The actual 2019 southwest-facing entrance with three arched windows, stone quoins, cornice courses, bronze cantilever canopy and doors was registered to the original theatre model. Photo EXIF gives a 55.3 degree compass bearing towards the building; that is consistent with the mapped southwest-facing chamfer. The photograph is broken into separately cropped, rectified planes, retaining the original doors and Chinese sign. The preserved author shell is 17.73 m high.",
+    "limits": "The original photograph predates restoration completed in 2022, which restored some stonework and lettering. The frame positions, canopy projection and vertical divisions are estimated; the remaining sides use the existing 3D building."
+  }
+}

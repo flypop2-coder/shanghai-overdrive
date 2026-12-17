@@ -1,0 +1,41 @@
+{
+  "area": "浦东新区高行镇，金京路、万安街、高建北路、俱进路围合街坊",
+  "snapshot": "2026-12-04",
+  "extract": "https://download.geofabrik.de/asia/china/shanghai-261204.osm.pbf",
+  "sha256": "e57364e7259a38dbeecc53863ef0c5f4b38aa383fde4f645127c235c5ca08f53",
+  "license": "https://www.openstreetmap.org/copyright",
+  "imagery": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+  "site": "https://ghzyj.sh.gov.cn/yhyshjxd/alzbj/spzdgg/20250721/5d1cae5c8b844493ae7ac7e6806b499f.html",
+  "entrance": "https://www.tesla.cn/findus/location/supercharger/cnsc10472?region=CN",
+  "widthBasis": "Representative paved widths in metres estimated from the Shanghai orthophoto. Narrow footpaths, shadowed parking aisles and the turnaround use conservative estimates. No width tags or engineering cross-sections were published for these parcel ways.",
+  "retainedWay": 1074537484,
+  "entryRoad": 1155681123,
+  "originalStart": [10973.0, -8165.2],
+  "originalEnd": [11190, -8167.1],
+  "facadeAlignment": [11227, -8166],
+  "resumeAtNode": 9855931918,
+  "motorWidths": {
+    "1588651262": 7,
+    "1588651270": 6,
+    "1588651271": 3.7,
+    "1588651272": 5.5,
+    "1588651273": 3.7,
+    "1588651278": 7,
+    "1588651280": 4.5
+  },
+  "pathWidths": {
+    "1588651274": 2,
+    "1588651275": 1.8,
+    "1588651276": 2,
+    "1588651277": 1.8
+  },
+  "joinToPublishedAxis": {
+    "12265667529": 1325591902,
+    "14446021471": 1325591902,
+    "14446021481": 1155681123,
+    "14446021521": 1155681121,
+    "14446021520": 1074537484
+  },
+  "parkingPortals": [14446021464, 14446021528],
+  "footprints": [1009284716, 1588651263, 1588651264, 1588651265, 1588651266, 1588651267, 1588651268, 1588651269]
+}

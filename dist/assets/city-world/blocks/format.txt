@@ -1,0 +1,38 @@
+Shanghai supplemental footprints, 2026-12-09
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+Source https://download.openstreetmap.fr/extracts/asia/china/shanghai-latest.osm.pbf
+Estimated heights adapted from Wanben Wu, CNBH-10 m (2020), https://doi.org/10.5281/zenodo.7923866
+Licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+The gzip-compressed index.json.gz gives origin-independent tile offsets. For each
+[x,z,offset,length] in tiles, fetch floor(x/group)_floor(z/group).bin.gz from
+this directory (e.g. -1_-1.bin.gz). Decompress the whole file with gzip then
+read the byte range [offset,offset+length). names.json.gz maps signed object IDs
+to labels, including names for buildings in the base city tiles. The base tiles
+remain separate. Bounds cover both sets, in east/south metres.
+
+Numbers are unsigned little-endian base-128 integers with the high continuation
+bit, except signed deltas which also use zigzag (n even gives n/2, odd gives
+-(n+1)/2). Initialise ID to zero and U,V to x*10240,z*10240 for each tile.
+Repeat to end of range:
+  ID += signed delta (positive is OSM way, negative is relation)
+  top, base (decimetres), code, number of rings
+  for each ring, outer first then holes:
+    vertex count, then for each vertex: U += signed delta, V += signed delta.
+    Close rings implicitly. U,V continue across rings and buildings.
+  longitude = 121.496 + U/(10*111195*cos(31.226 degrees))
+  latitude  = 31.226 - V/(10*111195)
+  code & 3 = material (default, glass, masonry, metal)
+  (code >> 2) & 7 = 1-based roof type in roofs, zero for unspecified
+  (code >> 5) & 7 = 0-based height method in sources
+  code >> 8 = 1-based building type in uses, zero for unspecified
+
+Height methods are estimated (fallback by use), height (OSM tag), levels
+(3.05 metres per storey), cnbh (median, at least four valid interior
+pixels) or sparse (one to three pixels at least 80% under the same roof).
+
+water.json.gz supplements the base shoreline with clipped polygons from
+the OSM street atlas only outside the original 3D tiles. The tiles object
+is keyed by "x_z" in the same grid. Each polygon is [outer, holes] with
+uncompressed [east, south] pairs in metres. Run tools/build_block_water.py
+after rebuilding either atlas to align the coast and preserve islands.

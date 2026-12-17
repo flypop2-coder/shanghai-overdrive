@@ -1,0 +1,91 @@
+import {centuryCorridor} from './century-corridor.js';
+import {centuryWillow} from './century-willow.js';
+import {willowTrees} from './willow-site.js';
+import {changzhiFrontage,changzhiCaptions,changzhiTrees} from './changzhi-frontage.js';
+import {magnoliaModel,magnoliaCaptions} from './magnolia-stage.js';
+import {renminStreetscape} from './renmin-streetscape.js';
+import {fuchengFrontage,bankCaptions} from './fucheng-waterfront.js';
+import {bankGround,fuchengTrees} from './fucheng-streetscape.js';
+import {x3Block,x3Captions} from './lujiazui-x3.js';
+import {x3Trees} from './x3-trees.js';
+import {x3Ground} from './x3-paving.js';
+import {ifcMall,mallCaptions} from './ifc-mall.js';
+import ifcTrees from '../tools/surveys/ifc-crowns.json' with {type:'json'};
+import passageTrees from '../tools/surveys/passage-groves.json' with {type:'json'};
+import {passageModel,passageSigns} from './passage-interior.js';
+import plazaTreesSurvey from '../tools/surveys/tower-groves.json' with {type:'json'};
+import {towerPlazas,towerCaptions} from './tower-plazas.js';
+import dongchengTrees from '../tools/surveys/dongcheng-crowns.json' with {type:'json'};
+import {dongcheng,dongchengCaptions} from './dongcheng.js';
+import eastTrees from '../tools/surveys/yincheng-crowns.json' with {type:'json'};
+import {yincheng,eastCaptions} from './yincheng.js';
+import dongyuanTrees from '../tools/surveys/dongyuan-crowns.json' with {type:'json'};
+import {dongyuan,dongyuanCaptions} from './dongyuan.js';
+import {ringTrees} from './ring-north-site.js';
+import {ringNorth,ringCaptions} from './ring-north.js';
+import {wangjiangStation,wangCaptions} from './wangjiang-station.js';
+import wangTrees from '../tools/surveys/wangjiang-crowns.json' with {type:'json'};
+import {aiaCentre,aiaCaptions} from './aia-centre.js';
+import {bankHeight,riverTrees,gongpingTrees} from './river-culture-sites.js';
+import {pierCaptions,ferryLandings} from './taigong-docks.js';
+import ferryTrees from '../tools/surveys/taigong-crowns.json' with {type:'json'};
+import {green,quay} from './park-sites.js';
+import {centralGreen,lawnY} from './central-green.js';
+import {matrixQuay} from './matrix-quay.js';
+import {dishuiGarden} from './dishui-garden.js';
+import grove from '../tools/surveys/dishui-crowns.json' with {type:'json'};
+import {courtY,inCourt} from './ifc-site.js';
+import {glassCourt,plazaTrees} from './ifc-court.js';
+import {zhiyangGreenway} from './zhiyang-greenway.js';
+import {parkTrees} from './zhiyang-site.js';
+import {tower} from './pujiang-sites.js';
+import {detailKit,circle} from './pujiang-detail.js';
+import {artBank,museumTrees} from './pudong-art.js';
+import {hongkouPort,portTrees} from './hongkou-port.js';
+import {makeCanopies} from './street-canopy.js';
+
+export function shoreModel(site,night,materials){
+  if(site==='century-avenue')return centuryCorridor(night,materials);
+  if(site==='dongchang-portal'||site==='huangpu-portal')return renminStreetscape(site,night,materials);
+  const k=detailKit(site==='changzhi'?changzhiCaptions:site==='magnolia'?magnoliaCaptions:site==='fucheng'?bankCaptions:site==='x3'?x3Captions:site==='mall'?mallCaptions:site==='passage'?passageSigns:site==='plazas'?towerCaptions:site==='dongcheng'?dongchengCaptions:site==='yincheng'?eastCaptions:site==='dongyuan'?dongyuanCaptions:site==='ring'?ringCaptions:site==='wang'?wangCaptions:site==='aia'?aiaCaptions:site==='ferry'?pierCaptions:undefined),art=site==='art';
+  let model;
+  if(site==='changzhi')model=changzhiFrontage(k,night);
+  else if(site==='magnolia')model=magnoliaModel(k,night);
+  else if(site==='fucheng')model=fuchengFrontage(k,night);
+  else if(site==='x3')model=x3Block(k,night);
+  else if(site==='mall')model=ifcMall(k,night);
+  else if(site==='passage')model=passageModel(k,night);
+  else if(site==='plazas')model=towerPlazas(k,night);
+  else if(site==='dongcheng')model=dongcheng(k,night);
+  else if(site==='yincheng')model=yincheng(k,night);
+  else if(site==='dongyuan')model=dongyuan(k,night);
+  else if(site==='ring')model=ringNorth(k,night);
+  else if(site==='wang')model=wangjiangStation(k,night,materials?.grass);
+  else if(site==='aia')model=aiaCentre(k,night);
+  else if(site==='ferry')model=ferryLandings(k,night);
+  else if(site==='willow')model=centuryWillow(k,night,materials?.localGrass?.(night));
+  else if(site==='lake')model=centralGreen(k,night,materials?.grass);
+  else if(site==='matrix')model=matrixQuay(k,night);
+  else if(site==='dishui')model=dishuiGarden(k,night,materials?.grass);
+  else if(site==='ifc')model=glassCourt(k,night);
+  else if(site==='park')model=zhiyangGreenway(k,night,materials?.grass);
+  else{
+    if(art)artBank(k);else hongkouPort(k);
+    model=k.finish(night);
+  }
+  if(site==='north')model.buildings=[{ring:circle(tower,1.85,8,.21),height:12.96,base:0}];
+  if(!materials?.crown||site==='magnolia')return model;
+  const trees={willow:willowTrees,changzhi:changzhiTrees,fucheng:fuchengTrees,x3:x3Trees,mall:ifcTrees,passage:passageTrees,plazas:plazaTreesSurvey,dongcheng:dongchengTrees,yincheng:eastTrees,dongyuan:dongyuanTrees,ring:ringTrees,wang:wangTrees,aia:riverTrees,ferry:[...ferryTrees,...gongpingTrees],lake:green.trees,matrix:quay.trees,dishui:grove,park:parkTrees,ifc:plazaTrees,art:museumTrees,north:portTrees};
+  const ground={willow:()=>.148,changzhi:()=>.155,fucheng:bankGround,x3:x3Ground,mall:()=>.13,passage:()=>.11,plazas:()=>.15,dongcheng:()=>.14,yincheng:()=>.15,dongyuan:()=>.14,ring:()=>.145,wang:bankHeight,aia:()=>.145,ferry:()=>.018,lake:lawnY,matrix:()=>.01,dishui:()=>0,park:()=>.015,ifc:(x,z)=>inCourt(x,z)?courtY+.45:.14};
+  const crowns=makeCanopies(trees[site],materials.crown,materials.trunk,materials.bark,ground[site]);
+  if(crowns){
+    model.group.add(crowns);
+    const dispose=model.release;
+    model.release=()=>{
+      crowns.removeFromParent();
+      crowns.traverse(o=>{if(o.isInstancedMesh)o.dispose();});
+      dispose();
+    };
+  }
+  return model;
+}

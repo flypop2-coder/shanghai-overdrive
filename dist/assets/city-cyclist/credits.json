@@ -1,0 +1,22 @@
+{
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "assets": [
+    {
+      "name": "Road Bicycle",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/road-bicycle",
+      "source": "https://tevy.dev/models/road-bicycle/v1/lod1.glb",
+      "file": "road-bike.glb",
+      "adaptation": "Original independent wheel, sloping steering axis, cranks and pedal pivots retained. PBR maps transcoded to WebP."
+    },
+    {
+      "name": "Cyclist",
+      "author": "tevy",
+      "page": "https://tevy.dev/models/cyclist",
+      "source": "https://tevy.dev/models/cyclist/v1/lod0.glb",
+      "file": "rider.glb",
+      "adaptation": "Original cycling helmet, jersey, bib shorts, shoes, skin and humanoid rig. PBR textures transcoded to WebP. Posed and animated for these handlebars and pedals, with a closed 40-sample pedal cycle and an independent 11-sample steering action. Added fitted wraparound sports glasses."
+    }
+  ]
+}

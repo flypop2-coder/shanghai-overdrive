@@ -1,0 +1,250 @@
+{
+  "name": "上海绕城、快速路、高架及立交匝道分向横断面",
+  "date": "2026-11-29",
+  "sources": [
+    {
+      "name": "上海城市运营 · 申字型高架与虹桥高架设施运营资料",
+      "url": "https://www.suog.cn/site/service_business/4",
+      "basis": "内环、逸仙等五条高架运营主线的基本车道数。入口及交织段另行核对。"
+    },
+    {
+      "name": "上海市交通委员会 · 外环浦西段交通功能提升和莘庄立交方案研究",
+      "url": "https://jtw.sh.gov.cn/xydt/20230301/1be025a1688242f290c970562df02fa1.html",
+      "basis": "浦西现状主线基本段双向八车道。"
+    },
+    {
+      "name": "上海市政府 · 外环东段建成通车",
+      "url": "https://www.shanghai.gov.cn/nw17239/20260112/8a7a57212c78409192cfb3ccefb8b9c7.html",
+      "basis": "华夏中路至龙东大道实施高架双向八车道、地面双向六车道。"
+    },
+    {
+      "name": "上海市住建委 · 城市道路立体交叉规划与设计标准",
+      "url": "https://zjw.sh.gov.cn/cmsres/e8/e843d2051eb341588b9ace61fe4e3390/f288914a1602e7f4c363b5a04bd8c391.pdf#page=54",
+      "basis": "DG/TJ 08-96 表 7.4.3-1、7.4.3-2。40 km/h 混行匝道通行道基准宽 3.50 米，单车道 I 型右硬路肩通常 2.50 米，桥梁上的左硬路肩及双车道 II 型右硬路肩可减为路缘带宽。"
+    },
+    {
+      "name": "上海市长宁区 · 街道尺度指引",
+      "url": "https://zwgk.shcn.gov.cn/xxgk/zygh-lrjghjh/2023/29/65786/a7c5366d32cf4225bccedd712eaa8d2b.pdf#page=24",
+      "basis": "上海快速路设计车速、车道及客车专用道参考尺度。"
+    },
+    {
+      "name": "上海市交通委员会 · 外环隧道大修批复",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/39305e451cb74d8cbb0bc8e2e936e48e",
+      "basis": "南北孔3.75+3.5+3.5米、中孔双3.75米；路缘带0.50米，安全带单列。"
+    },
+    {
+      "name": "上海市土木工程学会 · 龙东大道高架工程",
+      "url": "https://new.cnssce.org/upload/cmsshanghaitumugc/data/upload/portal/20220507/62766b1620e7d.pdf#page=66",
+      "basis": "龙东大道高架施工标段主线双向六车道。"
+    },
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 航空正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "basis": "沿同一 OSM 方向垂直复核可见路缘及车道标线。使用19级世界影像对照；投影、遮挡、时相和施工会带来误差。"
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "basis": "对照第二期影像确认分车道虚线、隔离带及独立匝道。"
+    },
+    {
+      "name": "© OpenStreetMap contributors · 上海 extract",
+      "url": "https://download.openstreetmap.fr/extracts/asia/china/shanghai.osm.pbf",
+      "license": "https://www.openstreetmap.org/copyright",
+      "basis": "按 OSM way 分向车道、方向、连接节点、桥梁及层级归属。"
+    },
+    {
+      "name": "上海城市运营 · 高速公路运营资料",
+      "url": "https://www.suog.cn/site/service_business_load/1",
+      "basis": "S2 在大亭立交以北双向四车道、以南双向六车道；S5 基本段双向六车道；G2 上海段双向八车道。收费站、分流匝道按具体路线另计。"
+    },
+    {
+      "name": "浦东新区建交委 · 金海路改建工程初步设计",
+      "url": "https://www.pudong.gov.cn/zwgk/14537.gkml_ywl_xzsp/2023/29/305384.html",
+      "basis": "金海高架标准段双向六车道，每幅机动车道 11.75 米，中央分隔墩 0.60 米、两侧防撞护栏各 0.50 米另计；地面机动车道路面每幅 11.0 米。"
+    },
+    {
+      "name": "上海市交通委员会 · 北横通道东段开通",
+      "url": "https://jtw.sh.gov.cn/xwfb2/20240731/bc00af2258f54d13813bdb9bdeac331c.html",
+      "basis": "双向四条通行车道，两侧为应急车道或集散车道。"
+    },
+    {
+      "name": "上海市规资局 · 北翟路与中环立交专项规划",
+      "url": "https://ghzyj.sh.gov.cn/ghgs/20191231/0032-295815.html",
+      "basis": "嘉闵高架至中环线，北翟高架双向六车道。"
+    },
+    {
+      "name": "上海市政府 · 虹桥综合交通枢纽工程",
+      "url": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_395089.html",
+      "basis": "北翟高架至联明路嘉闵高架标准段双向八车道，崧泽高架基本段双向六车道。"
+    },
+    {
+      "name": "罗雄雄 · 华夏高架路增设匝道总体方案研究",
+      "url": "https://csdqyfh.ijournals.cn/csdqyfh/article/pdf/230803#page=1",
+      "basis": "作者实地工程资料记录华夏高架从中环申江路至机场主进场路采用双向八车道高架、双向六车道地面道路。"
+    },
+    {
+      "name": "上海市住建委 · 长逸路下匝道工程初步设计",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/a227d6014a764800878d11e7b4f8d8db",
+      "basis": "核对结构总宽与净宽的区别。此处逸仙主线全幅结构宽18.0米，新匝道7.0米车行道含两条3.25米车道，另有两道0.5米护栏。"
+    },
+    {
+      "name": "上海市生态环境局 · S6马陆段现状核查",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt5324/hbzhywpt5326/20190809/0024-118196.html",
+      "basis": "S20到G15之间沪翔高速主线双向六车道。"
+    },
+    {
+      "name": "上海市交通委 · 沿江通道与同济高架建成通车",
+      "url": "https://jtw.sh.gov.cn/xydt/20231008/cc582e8fd98e4c1ba65318ff42de9aee.html",
+      "basis": "牡丹江路到富长路以西分三套系统。同济高架双向四车道，G1503双向六车道，富锦路地面双向四至六车道。"
+    }
+  ],
+  "ways": {
+    "1126139728": {
+      "name": "逸仙高架路南向",
+      "basis": "连续观测与运营设计。匝道导流区末端从两车道过渡至三车道。",
+      "samples": [
+        [
+          0,
+          2,
+          8.0
+        ],
+        [
+          1338,
+          2,
+          8.0
+        ],
+        [
+          1472,
+          2,
+          8.0
+        ],
+        [
+          1500,
+          3,
+          8.5,
+          0.12
+        ],
+        [
+          1565,
+          3,
+          11.5
+        ],
+        [
+          2275,
+          3,
+          11.5
+        ],
+        [
+          2409,
+          3,
+          11.5
+        ],
+        [
+          3262,
+          3,
+          11.5
+        ]
+      ],
+      "toEnd": true
+    },
+    "1126139733": {
+      "name": "逸仙高架路北向",
+      "basis": "连续观测与运营设计。分流后主线收窄为两车道，独立分流道及导流区另计。",
+      "samples": [
+        [
+          0,
+          3,
+          11.5
+        ],
+        [
+          1606,
+          3,
+          11.5
+        ],
+        [
+          1752,
+          3,
+          11.5
+        ],
+        [
+          2130,
+          3,
+          11.5
+        ],
+        [
+          2190,
+          3,
+          8.5,
+          0.12
+        ],
+        [
+          2225,
+          2,
+          8.0
+        ],
+        [
+          3558,
+          2,
+          8.0
+        ]
+      ],
+      "toEnd": true
+    },
+    "163764181": {
+      "name": "南北高架路",
+      "basis": "单幅内外侧路缘约相隔12米。",
+      "samples": [
+        [
+          827,
+          3,
+          12.0
+        ],
+        [
+          855,
+          3,
+          12.0
+        ]
+      ]
+    },
+    "44472957": {
+      "name": "内环高架路",
+      "basis": "主线与旁侧匝道之间有独立隔离设施，只计主线两条通行车道。",
+      "samples": [
+        [
+          2139,
+          2,
+          8.0
+        ],
+        [
+          2167,
+          2,
+          8.0
+        ]
+      ]
+    },
+    "513082670": {
+      "name": "延安高架路西段",
+      "basis": "分幅边界与两道分车道标线可辨，车道总数另经 OSM 和运营方复核。",
+      "samples": [
+        [
+          1362,
+          3,
+          12.0
+        ],
+        [
+          1390,
+          3,
+          12.0
+        ]
+      ]
+    }
+  },
+  "observationColumns": [
+    "沿原始 OSM 方向的里程米",
+    "同向通行车道数",
+    "单幅铺装净宽米",
+    "可选外侧变宽车道的相对宽度"
+  ],
+  "observationMethod": "沿逸仙两方向各取39条85米纵向航片带，约84–91米间隔；在分合流处加密并用2026年上海影像复核。宽度按可见路缘取整至0.5米，单点约有0.5至1米误差。其他道路仅在航片可辨识的实际观测范围内加入控制点。"
+}

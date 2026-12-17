@@ -1,0 +1,65 @@
+{
+  "id": "veyron",
+  "vehicle": "Bugatti Veyron 16.4 Grand Sport Vitesse",
+  "variant": "2012 Grand Sport Vitesse",
+  "title": "Bugatti Veyron Grand Sport Vitesse 2012 Modified",
+  "author": "mayavir (jktjk)",
+  "creator": "mayavir (jktjk)",
+  "authorUrl": "https://sketchfab.com/mayavir",
+  "source": "https://sketchfab.com/3d-models/bugatti-veyron-grand-sport-vitesse-2012-modified-4bdad1c2f5764a159c3ac0fa164cdc77",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-018/4bdad1c2f5764a159c3ac0fa164cdc77.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Bugatti Veyron Grand Sport Vitesse 2012 Modified by mayavir (jktjk) (CC BY 4.0), model adapted for Shanghai Overdrive.",
+  "changes": [
+    "Adapted and rescaled the complete full-size vehicle mesh for mobile, balanced triangle density and original material assignments.",
+    "Built separate front steering and four rolling hubs at measured centres. Tuned glass, lacquer, wheel and lamp materials for night driving.",
+    "Refinished the original two-tone paint masks in blue and graphite; preserved cockpit/engine and selected one of the original wheel sets.",
+    "Added model-specific static dial faces on the instrument binnacles and calibrated the driver eye to the steering column and seats.",
+    "Restored a tiled matrix pattern on the original grille surfaces and the steering-wheel medallion."
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.464,
+    "widthIncludingMirrors": 2.112,
+    "height": 1.195
+  },
+  "paintMaterials": [
+    "GrandSport_Blue",
+    "GrandSport_Atlantic"
+  ],
+  "headlightMaterials": [
+    "Vitesse_Headlamps"
+  ],
+  "taillightMaterials": [
+    "Vitesse_Red_Lamps",
+    "GlassRedMtl"
+  ],
+  "windowMaterials": [
+    "GlassMtl",
+    "GlassDarkMtl"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.34277,
+  "triangles": 113902,
+  "materials": 34,
+  "embeddedTextures": 5,
+  "bytes": 2376312,
+  "driverEye": [
+    -0.39,
+    0.977,
+    -0.03
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "senna",
+  "vehicle": "McLaren Senna",
+  "variant": "2018 McLaren Senna road coupé",
+  "title": "McLaren Senna",
+  "author": "LiteBeet",
+  "creator": "LiteBeet",
+  "authorUrl": "https://sketchfab.com/litebeet",
+  "source": "https://sketchfab.com/3d-models/mclaren-senna-42a67f79f3d64ba58c7746b6d48d0ab7",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-115/42a67f79f3d64ba58c7746b6d48d0ab7.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "McLaren Senna by LiteBeet. Used and adapted under Creative Commons Attribution 4.0.",
+  "changes": [
+    "从 CC BY 4.0 作者原始高密度网格重新导入车体、透明件、轮组与座舱，重建立体车门、米制转向轴和轻量网格。",
+    "按厂方产品指南区分木瓜橙漆面、前唇与尾翼的编织碳纤、锻造轮圈与碳陶盘面。重做制动盘钻孔和磨痕，修正左右固定卡钳的镜像安装方向。",
+    "依照迈凯伦产品指南第 38 页，将左右前向进气口原有无材质的封口面换成带卷边的碳纤内唇、后退安装的穿孔钢网和内侧散热管。轮拱内衬使用粗糙黑色材料。"
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.7439,
+    "widthIncludingMirrors": 2.15405,
+    "height": 1.23182
+  },
+  "paintMaterials": [
+    "BodyPaint"
+  ],
+  "headlightMaterials": [
+    "Headlight"
+  ],
+  "taillightMaterials": [
+    "Baclight"
+  ],
+  "windowMaterials": [
+    "Windows"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.35665,
+  "triangles": 172914,
+  "materials": 31,
+  "embeddedTextures": 6,
+  "bytes": 3823060,
+  "driverEye": [
+    -0.325,
+    1.012,
+    0.052
+  ],
+  "driverDoorNode": "DriverDoorPanel",
+  "reference": "https://images-stag.jazelc.com/uploads/mclarenlongisland-m2e/McLaren_Senna_Product_Guide_V3_March_2018.pdf",
+  "sourceAssetSha256": "f932fb34e2534736c4545b20288a4c8fd031cb191d09fe36a293af507ca8601e",
+  "sourceTriangles": 1184651,
+  "revision": "f29f76c59069",
+  "sha256": "f29f76c590696acd9d13ed58da162e1a4bf88d1761f0b0c60cca57ff2f88b6fc"
+}

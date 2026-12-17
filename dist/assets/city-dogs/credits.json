@@ -1,0 +1,11 @@
+{
+  "license":"CC BY 4.0",
+  "licenseUrl":"https://creativecommons.org/licenses/by/4.0/",
+  "author":"vinish.dev",
+  "source":"https://vinish.dev/free-3d-models/dogs",
+  "models":[
+    {"title":"Poodle","file":"poodle.glb","original":"https://vinish-models.pages.dev/dogs/poodle.glb"},
+    {"title":"Border Collie","file":"border-collie.glb","original":"https://vinish-models.pages.dev/dogs/border-collie.glb"}
+  ],
+  "changes":"Retained the textured skinned dogs, original idle and walking animations. Reduced mesh density and applied meshopt compression for browser playback; the poodle is scaled as a smaller companion, with collars and leads added at runtime. Shanghai Overdrive depicts the two dogs being accompanied by local volunteers."
+}

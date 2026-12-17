@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "route": "xintiandi-jingan",
+  "source": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2024/MapServer",
+  "fieldControl": "https://commons.wikimedia.org/wiki/File:S8E-0046_at_Madang_Rd,_Zizhong_Rd_(20250610164309).jpg",
+  "osmCopyright": "https://www.openstreetmap.org/copyright",
+  "stationErrorMetres": 2,
+  "convention": "station为原路线中心交点里程。angleDegFromAcross 是从司机左至右连接斑马线的两端，右端更靠前为正。绘制每条白键时 longitudinal offset = tan(angle) * lane + (键纵深)。worldBearingFromLeftDeg 以正北为0，顺时针。paintedDepth 为沿行车方向的近似深度。",
+  "rows": [
+    {
+      "station": 12.5,
+      "street": "马当路／自忠路北侧",
+      "angleDegFromAcross": -7.4,
+      "worldBearingFromLeftDeg": 87.7,
+      "paintedDepth": 3.3,
+      "centerXZ": [
+        -2468.61,
+        625.39
+      ],
+      "node": null
+    },
+    {
+      "station": 149.0,
+      "street": "马当路／兴业路南侧",
+      "angleDegFromAcross": 2.3,
+      "worldBearingFromLeftDeg": 79.4,
+      "paintedDepth": 3.6,
+      "centerXZ": [
+        -2489.16,
+        490.46
+      ],
+      "node": null
+    },
+    {
+      "station": 164.7,
+      "street": "马当路／兴业路北侧",
+      "angleDegFromAcross": 0.6,
+      "worldBearingFromLeftDeg": 81.0,
+      "paintedDepth": 3.6,
+      "centerXZ": [
+        -2491.45,
+        474.93
+      ],
+      "node": null
+    },
+    {
+      "station": 316.5,
+      "street": "马当路／太仓路南侧",
+      "angleDegFromAcross": -5.1,
+      "worldBearingFromLeftDeg": 80.9,
+      "paintedDepth": 3.9,
+      "centerXZ": [
+        -2513.79,
+        324.78
+      ],
+      "node": 2049780861
+    },
+    {
+      "station": 334.2,
+      "street": "马当路／太仓路北侧",
+      "angleDegFromAcross": 4.6,
+      "worldBearingFromLeftDeg": 61.7,
+      "paintedDepth": 3.4,
+      "centerXZ": [
+        -2520.02,
+        308.22
+      ],
+      "node": 2049780856
+    },
+    {
+      "station": 1964.2,
+      "street": "瑞金一路／巨鹿路北侧",
+      "angleDegFromAcross": 10.8,
+      "worldBearingFromLeftDeg": 88.8,
+      "paintedDepth": 3.5,
+      "centerXZ": [
+        -3551.66,
+        130.12
+      ],
+      "node": 7116140850
+    },
+    {
+      "station": 2395.0,
+      "street": "石门一路／威海路南侧",
+      "angleDegFromAcross": -2.9,
+      "worldBearingFromLeftDeg": 83.6,
+      "paintedDepth": 3.7,
+      "centerXZ": [
+        -3570.94,
+        -299.14
+      ],
+      "node": null
+    },
+    {
+      "station": 2796.5,
+      "street": "石门一路／吴江路南侧",
+      "angleDegFromAcross": 4.6,
+      "worldBearingFromLeftDeg": 96.0,
+      "paintedDepth": 3.8,
+      "centerXZ": [
+        -3668.29,
+        -685.86
+      ],
+      "node": null
+    },
+    {
+      "station": 2824.1,
+      "street": "石门一路／吴江路北侧",
+      "angleDegFromAcross": 2.0,
+      "worldBearingFromLeftDeg": 97.6,
+      "paintedDepth": 3.8,
+      "centerXZ": [
+        -3663.5,
+        -713.04
+      ],
+      "node": null
+    },
+    {
+      "station": 2864.2,
+      "street": "石门一路／南京西路南侧",
+      "angleDegFromAcross": 5.7,
+      "worldBearingFromLeftDeg": 92.2,
+      "paintedDepth": 4.2,
+      "centerXZ": [
+        -3657.74,
+        -752.72
+      ],
+      "node": null
+    }
+  ],
+  "diagonalJunction": {
+    "street": "南京西路／常德路",
+    "strokes": [
+      {
+        "osmWay": 792397996,
+        "station": 4436.8,
+        "endpointsXZ": [
+          [
+            -5014.07,
+            -11.48
+          ],
+          [
+            -4970.97,
+            -2.03
+          ]
+        ],
+        "length": 44.1
+      },
+      {
+        "osmWay": 792397997,
+        "station": 4436.8,
+        "endpointsXZ": [
+          [
+            -5000.12,
+            28.59
+          ],
+          [
+            -4982.83,
+            -42.45
+          ]
+        ],
+        "length": 73.1
+      }
+    ],
+    "method": "两条道路对角线既可见于2024公开航空图，也逐条核对OSM footway=crossing。是两道相交的对角斑马线，勿用两条横过行车道的单独条纹代替。原OSM折线略超机动车道，若路口几何须截断，保留两段之间的夹角。"
+  }
+}

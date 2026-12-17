@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "southStation": "https://www.shanghai.gov.cn/nw15343/20250106/a3f0f09f93b54255a863b34ba9fd8d8c.html",
+    "imagery": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+    "secondImagery": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  },
+  "ways": {
+    "93869178": {"level":-1,"requires":["tunnel","yes"],"site":"上海南站地下车行通道"},
+    "93872627": {"level":-1,"requires":["tunnel","yes"],"site":"上海南站地下车行通道"},
+    "93874047": {"level":-1,"requires":["tunnel","yes"],"site":"上海南站站台下方的车行通道"},
+    "1229490503": {"level":1,"requires":["bridge","cantilever"],"site":"临港江山路东端跨河桥","roadDeck":"atGrade"}
+  },
+  "basis": "南站三段原数据同时写有 layer=0 和 tunnel=yes。它们彼此连接，穿过站台下方并连接其它隧道路段。结合上海南站交通组织登记为地下通道。江山路34.1米短桥两头连接平面道路，场景水面宽约19.1米，两期正射可见过水桥面和两侧路缘。模型的相对图层与桥面实际行车高度分别登记。"
+}

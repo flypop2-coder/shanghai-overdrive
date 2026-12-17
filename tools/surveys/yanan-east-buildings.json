@@ -1,0 +1,78 @@
+{
+  "dashijie": {
+    "name": "上海大世界",
+    "address": "黄浦区西藏南路1号 · 延安东路口",
+    "ids": [369238007, 1197556192],
+    "floors": [
+      {"name":"U形游乐场主楼","floorsAboveGround":4,"source":"https://english.shanghai.gov.cn/en-CultureHeritage/20251028/a4fff80b998e416aae78864066733cdc.html"},
+      {"name":"路口六角塔楼","height":55.3,"heightBasis":"市住建委、市历保中心发布的塔顶高度。开放柱廊及顶饰与四层主楼单独建模。","source":"https://english.shanghai.gov.cn/en-CultureHeritage/20251028/a4fff80b998e416aae78864066733cdc.html"}
+    ],
+    "sources":[
+      {"name":"上海市住建委、市历保中心、上海大世界","url":"https://english.shanghai.gov.cn/en-CultureHeritage/20251028/a4fff80b998e416aae78864066733cdc.html","use":"U形建筑、四个主楼层、55.3米十二柱六角塔；场馆发布的夜景实物照片。"},
+      {"name":"上海市房屋管理局 · 第一批优秀历史建筑名录","url":"https://fgj.sh.gov.cn/yxlsjz/20200331/fe7b4d6f35774b708a2c5122849065bd.html","use":"1A010大世界游乐场和西藏南路1号门牌。"},
+      {"name":"Windmemories · 西藏南路街面夜景，2024-01-20","url":"https://commons.wikimedia.org/wiki/File:20240120_Shanghai_Great_World_Entertainment_Center_01.jpg","use":"长翼四层窗列、两组屋顶字、露台栏杆、入口位置和常态亮灯分布。"},
+      {"name":"Windmemories · 路口全景，2024-01-20","url":"https://commons.wikimedia.org/wiki/File:20240120_Shanghai_Great_World_Entertainment_Center_02.jpg","use":"转角门厅开口、逐级收进的通透柱廊、塔帽和沿街檐口。"}
+    ],
+    "lighting":{"type":"外部投光和LED光点","temperatureK":[2200,3000],"normalMode":"静态暖黄，灯点强调露台、柱廊与檐口","guidanceLimitCdM2":35},
+    "accuracy":"地块、主体层数、塔形和总高有公开资料。由街照定比例复建塔身各段、窗樘、檐口、栏杆和招牌；营业、店招及室内使用按常态表现。"
+  },
+  "concert-hall":{
+    "name":"上海音乐厅",
+    "address":"黄浦区延安东路523号 · 今址",
+    "ids":[133465370],
+    "floors":[{"name":"地上建筑","floorsAboveGround":4,"floorsBelowGround":2,"source":"https://fgj.sh.gov.cn/tpxw/20220913/7f0783f24e514531a2bc717a1a636b3d.html","section":"二至三层的主观演空间通高。南、西两侧为迁建之后的扩建。"}],
+    "sources":[
+      {"name":"上海市房屋管理局 · 上海音乐厅修缮工程","url":"https://fgj.sh.gov.cn/tpxw/20220913/7f0783f24e514531a2bc717a1a636b3d.html","use":"保护范围、平移后的今址、地上四层扩建和地下二层。"},
+      {"name":"宾夕法尼亚大学设计学院 · 南京大戏院图录，第82页","url":"https://www.design.upenn.edu/sites/default/files/uploads/news/Exhibition-The%20Rise%20of%20Modernity%2CThe%20First%20of%20Chinese%20Architects%20from%20the%20University%20of%20Pennsylvania.pdf#page=82","use":"四层平面剖面；上部阁楼、二三层通高观众厅和三道爱奥尼柱式拱窗的原貌。"},
+      {"name":"上海市历保中心 · 上海音乐厅修缮实录","url":"https://www.thepaper.cn/newsDetail_forward_13364237","use":"上海历保中心发布的现状及修缮工程照片。泰山砖、基座花岗石、正立面、拱券与雕饰。"},
+      {"name":"同济大学建筑设计研究院 · 上海音乐厅修缮","url":"https://www.archdaily.cn/cn/959348/shang-hai-yin-le-ting-xiu-shan-gong-cheng-tong-ji-da-xue-jian-zhu-she-ji-yan-jiu-yuan","use":"建筑师提供的照片和项目说明；迁建体量、立面分格、挑高入口和修复后的屋顶。"},
+      {"name":"Windmemories · 上海音乐厅常态晚景","url":"https://commons.wikimedia.org/wiki/File:20240120_Night_view_of_Shanghai_Concert_Hall_02.jpg","use":"静态檐下与柱面投光、暗色窗洞；照片仅作观察。"},
+      {"name":"Shwangtianyuan · 上海音乐厅广场方向日景","url":"https://commons.wikimedia.org/wiki/File:Cadillac_Shanghai_Concert_Hall-20240106.jpg","use":"三中央拱窗、短翼、阁楼窗分组和入口台阶。"}
+    ],
+    "lighting":{"type":"立面投光","temperatureK":[2200,3000],"normalMode":"静态暖黄，石柱和檐口受光；演奏厅内部无外露办公窗网","guidanceLimitCdM2":23},
+    "accuracy":"OSM迁建后轮廓、四层和双层通高有依据。立面比例、次要窗洞、屋面设备及梯级从公开照片和现状航片估计。"
+  },
+  "harbour-ring":{
+    "name":"港陆广场",
+    "address":"黄浦区西藏中路18号 · 延安东路口",
+    "ids":[178702676,526007302],
+    "floors":[{"name":"写字楼全楼，含裙房内楼层","floorsAboveGround":36,"height":178,"heightBasis":"CTBUH建筑总高包括尖顶，36个地上楼层有业主披露。最高办公层、弧形屏顶和针尖分别建模。","source":"https://www.skyscrapercenter.com/building/harbour-ring-plaza/2429"}],
+    "sources":[
+      {"name":"Council on Vertical Urbanism（CTBUH）· Harbour Ring Plaza","url":"https://www.skyscrapercenter.com/building/harbour-ring-plaza/2429","use":"178米建筑尖顶、36层、办公用途及P&T设计单位。"},
+      {"name":"业主中国泛海 · 新加坡交易所发行通函","url":"https://links.sgx.com/FileOpen/Final%20OC.ashx?App=Prospectus&FileID=36902#page=60","use":"36层用途以及地块面积；区分港陆广场和另一栋港陆黄浦中心。"},
+      {"name":"原业主和记港陆 · 2010年报第2页的建筑照片","url":"https://www.hkexnews.hk/listedco/listconews/sehk/2011/0412/ltn20110412679.pdf#page=4","use":"沿路半圆塔面、银灰幕墙带、两组空中凹槽和中脊、顶冠竖向分格与斜弧收顶。"},
+      {"name":"高力国际 · 2025年港陆广场实际整层交易","url":"https://www.colliers.com.cn/zh-cn/news/bc24-20250522harbourringplaza","use":"临高架外观、地上层数及整层办公空间组织。"},
+      {"name":"港陆广场外景及入口实拍","url":"https://www.hpglgc.cn/","use":"背街一面连续的玻璃竖带、弧冠、银灰铝板、通透入口。"}
+    ],
+    "lighting":{"type":"沿楼层划分的连续办公单元及独立门厅","normalMode":"低饱和白光、灰玻璃；竖向实墙和机房百叶保持暗。亮灯单元是营业情境推算。"},
+    "accuracy":"独立裙房及塔楼平面据OSM，楼层、用途、建筑总高据业主及CTBUH。竖脊、退进凹槽、间距和屏顶依业主照片比例重建。未取得逐个租户实时亮灯表。"
+  },
+  "cotton-exchange":{
+    "name":"华商纱布交易所旧址（上海自然博物馆旧馆）",
+    "address":"黄浦区延安东路260号 · 河南中路口",
+    "ids":[325227693],
+    "floors":[{"name":"交易所旧址全楼","floorsAboveGround":6,"source":"https://www.openstreetmap.org/way/325227693","corroboration":"https://cni.nju.edu.cn/e6/db/c48219a583387/page.htm","section":"全楼六层；沿街水刷石立面分为基座、通柱及檐顶三个构图层次。"}],
+    "sources":[
+      {"name":"上海市历保中心 · 华商纱布交易所","url":"https://www.shjsjtdw.cn/node2/n59/u1ai15828.html","use":"1923年建成、水刷石、齿形檐带、西南角圆穹顶、南门略突出的倒凹山花和爱奥尼克柱式。"},
+      {"name":"上海黄浦、市历保中心 · 交易所近景与历史照片","url":"https://www.thepaper.cn/newsDetail_forward_31621385","use":"现状正门、门楼开间、折形凸窗、原馆迁出后的外观。"},
+      {"name":"上海市房屋管理局 · 第二批优秀历史建筑","url":"https://fgj.sh.gov.cn/yxlsjz/20210922/8f72fa07617c4828a25ef948cd1c5da7.html","use":"2A053、原用途和延安东路260号门牌。"},
+      {"name":"南京大学 · 上海自然博物馆老馆正式谢幕","url":"https://cni.nju.edu.cn/e6/db/c48219a583387/page.htm","use":"老馆关闭时的六层建筑记载，与OSM的全楼层数核对。"}
+    ],
+    "lighting":{"type":"入口与实体檐部低亮暖光","normalMode":"旧馆街面门厅、实柱及局部檐口；其余展览空间保持暗。常态用途推算。"},
+    "accuracy":"建筑基底、登记身份、全楼六层及照片可见的南立面和西南转角均有资料。主体及屋顶标高、背街开窗与个别设备尺寸按实景估计。"
+  },
+  "chung-wai":{
+    "name":"中汇大楼（原中汇银行）",
+    "address":"黄浦区河南南路16号 · 延安东路143号",
+    "ids":[300481519],
+    "floors":[{"name":"中汇大楼主体","floorsAboveGround":8,"source":"https://www.thepaper.cn/newsDetail_forward_31621385","section":"市历保中心按现状主体计8层。上海博物馆档案区分底层、夹层、七楼平顶及其上三级塔楼和二级水塔。"}],
+    "sources":[
+      {"name":"上海市历史建筑保护事务中心、上海黄浦 · 洋泾浜沿线","url":"https://www.thepaper.cn/newsDetail_forward_31621385","use":"主体8层、主入口朝向、红砖与石材立面、现状照片和历史照片。"},
+      {"name":"文汇学人 · 上海博物馆原始建筑图与中汇银行董事会议档案","url":"https://dzb.whb.cn/images/2017-06/30/XR10/XR100630.pdf","use":"底层、夹层、上至七楼、北侧三层逐级收进、两级水塔和旗台，四周房间围合天井；不同层数的历史统计口径。"},
+      {"name":"上海市银行同业公会 · 黄浦支行与中汇大楼","url":"https://www.shbanking.cn/UploadFile/day_20210602/000200020002/2021060210432373527.pdf#page=35","use":"仍在使用的银行、金陵东路街面与高架一侧的楼名和现场照片。"},
+      {"name":"上海市房屋管理局 · 第二批优秀历史建筑","url":"https://fgj.sh.gov.cn/yxlsjz/20210922/8f72fa07617c4828a25ef948cd1c5da7.html","use":"历保名录、街址及受保护建筑名称。"}
+    ],
+    "lighting":{"type":"立面投光","temperatureK":[2200,3000],"normalMode":"静态暖黄，柔光集中于实砖转角塔与门厅","guidanceLimitCdM2":23},
+    "accuracy":"主体采用市历保中心8层的口径。塔楼、水塔、旗台与主体分别建模。早期档案提到原旗杆顶距地约80米；现状照片可见较短的天线，现状顶饰高度按照片估计。"
+  }
+}

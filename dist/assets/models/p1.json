@@ -1,0 +1,59 @@
+{
+  "id": "p1",
+  "vehicle": "McLaren P1",
+  "variant": "McLaren P1 road coupé",
+  "title": "McLaren P1",
+  "author": "hartwelkisaka",
+  "creator": "hartwelkisaka",
+  "authorUrl": "https://sketchfab.com/hartwelkisaka",
+  "source": "https://sketchfab.com/3d-models/mclaren-p1-e791b5aee5c6497c83994f4e5f1db84b",
+  "download": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-037/e791b5aee5c6497c83994f4e5f1db84b.glb",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "McLaren P1 by hartwelkisaka. Used and adapted under Creative Commons Attribution 4.0.",
+  "changes": [
+    "Scaled the entire vehicle to metres and balanced mesh density for mobile WebGL. Preserved the functional bodywork and individual rim, tread and brake geometry.",
+    "Built four axle-centred rolling pivots and separate front steering. Tuned lacquer, glazing, headlamps, tail lamps and cabin materials for night racing."
+  ],
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 4.5879,
+    "widthIncludingMirrors": 2.1418,
+    "height": 1.1786
+  },
+  "paintMaterials": [
+    "material_13"
+  ],
+  "headlightMaterials": [
+    "LIGHTS"
+  ],
+  "taillightMaterials": [
+    "BKLIGHTS"
+  ],
+  "windowMaterials": [
+    "Glass"
+  ],
+  "wheelNodes": [
+    "Wheel_FL",
+    "Wheel_FR",
+    "Wheel_RL",
+    "Wheel_RR"
+  ],
+  "steeringNodes": [
+    "Axle_FL",
+    "Axle_FR"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.32246,
+  "triangles": 106242,
+  "materials": 49,
+  "embeddedTextures": 3,
+  "bytes": 2207964,
+  "driverEye": [
+    -0.314,
+    0.969,
+    0.097
+  ]
+}

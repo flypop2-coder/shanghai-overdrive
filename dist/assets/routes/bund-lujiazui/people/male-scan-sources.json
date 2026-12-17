@@ -1,0 +1,495 @@
+{
+  "title": "外滩男性行人 · 两款摄影扫描近景衣身",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Renderpeople, Eric Rigged 001 and Nathan Animated 003; thunk3d.scanner, Chinese Man. Licensed under CC BY 4.0. The game adapts scale, rest pose, photographed garment materials, scan-registered facial relief and game rig.",
+  "sources": [
+    {
+      "author": "Renderpeople",
+      "work": "Eric Rigged 001 – Rigged 3D Business Man",
+      "url": "https://sketchfab.com/3d-models/eric-rigged-001-rigged-3d-business-man-a46bc9f67aaa415bb4f3241eef900e7f",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "contribution": "Photogrammetric body, clothing, skin and hair imagery, native retopology, skin weights and clothing masks for the waistcoat costume."
+    },
+    {
+      "author": "Renderpeople",
+      "work": "Nathan Animated 003 – Walking 3D Man",
+      "url": "https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "contribution": "Photogrammetric body, clothing, skin and hair imagery, native retopology, skin weights and clothing masks for the T-shirt costume."
+    },
+    {
+      "author": "thunk3d.scanner / Thunk3D",
+      "work": "Chinese Man",
+      "url": "https://sketchfab.com/3d-models/chinese-man-8f45294d17da400b81c95785c3c0a68b",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "contribution": "Anatomically registered shape observations of the central cheeks, nose, mouth zone and chin. The original 1,410,506 triangle scanner model is cropped above the waist, wears a head covering and has no colour/UVs. The game does not portray the photographed full-body models as Shanghai residents."
+    }
+  ],
+  "sourceMirror": "https://github.com/PacktPublishing/Godot-4-Game-Development-Cookbook/tree/e752af943e8cf035def41f17d9efa8e50b1bc135/Chapter%209",
+  "photogrammetryProcess": "https://renderpeople.com/rigged-3d-people/",
+  "identification": "Only the source contributing frontal facial depths is explicitly titled Chinese Man by its scanner author. Nationality, age and residence of the Renderpeople full-body actors are not given. This is a composite game pedestrian, not an observation of an individual on the Bund.",
+  "runtime": {
+    "forward": "+Z",
+    "left": "+X",
+    "up": "+Y",
+    "sole": "Minimum rest Y=0",
+    "rig": "17 named joints. Local rest rotations and scales are identity on all joints. All bone-space axes coincide with model space at rest. Skin mesh and Hips are scene-root siblings.",
+    "texture": "Photographic albedo derived from each native 8192² atlas, resized to 2048²; 1024² tangent-space normal from the matching original 8192² map.",
+    "garmentAttribute": "_GARMENT (float32). 0 original colour including skin / hair / shoes; 1 top; 2 trousers. Three.js exposes geometry.attributes._garment."
+  },
+  "outputs": [
+    {
+      "scanWeightedVertices": 2861,
+      "stronglyScanWeightedVertices": 1309,
+      "maxScanDeltaMm": 15.7,
+      "asset": "male-vest.glb",
+      "outfit": "Formal shirt, fitted waistcoat, tie, trousers and dress shoes",
+      "triangles": 20542,
+      "vertices": 11619,
+      "bytes": 2313824,
+      "sha256": "e36476e90b9ea59fd14b267f857f6b21ec3579e7f58cd5c7b7497d65670288ec",
+      "texture": [
+        2048,
+        1024
+      ],
+      "fullSourceTexture": [
+        8192,
+        8192
+      ],
+      "garmentFaces": {
+        "0": 12752,
+        "1": 3682,
+        "2": 4108
+      },
+      "jointCenters": {
+        "Hips": [
+          -0.0,
+          0.93284,
+          -0.0
+        ],
+        "Spine": [
+          -0.0,
+          1.07532,
+          -0.0
+        ],
+        "Chest": [
+          0.0,
+          1.36027,
+          -0.0
+        ],
+        "Neck": [
+          0.0,
+          1.50275,
+          -0.0
+        ],
+        "Head": [
+          -0.0,
+          1.57467,
+          0.00974
+        ],
+        "LeftUpperArm": [
+          0.16098,
+          1.46377,
+          0.00199
+        ],
+        "LeftLowerArm": [
+          0.21367,
+          1.16612,
+          0.02803
+        ],
+        "LeftHand": [
+          0.25003,
+          0.96603,
+          0.07792
+        ],
+        "RightUpperArm": [
+          -0.16418,
+          1.46394,
+          -0.00096
+        ],
+        "RightLowerArm": [
+          -0.21618,
+          1.17017,
+          0.02474
+        ],
+        "RightHand": [
+          -0.25759,
+          0.94234,
+          0.08154
+        ],
+        "LeftUpperLeg": [
+          0.08741,
+          0.93284,
+          -0.0
+        ],
+        "LeftLowerLeg": [
+          0.08737,
+          0.53056,
+          0.01097
+        ],
+        "LeftFoot": [
+          0.08969,
+          0.1262,
+          -0.01698
+        ],
+        "RightUpperLeg": [
+          -0.08741,
+          0.93284,
+          -0.0
+        ],
+        "RightLowerLeg": [
+          -0.08738,
+          0.53165,
+          0.01097
+        ],
+        "RightFoot": [
+          -0.09021,
+          0.1301,
+          -0.02175
+        ]
+      }
+    },
+    {
+      "scanWeightedVertices": 1927,
+      "stronglyScanWeightedVertices": 748,
+      "maxScanDeltaMm": 13.59,
+      "asset": "male-tee.glb",
+      "outfit": "Slim T-shirt, denim jeans and striped trainers",
+      "triangles": 21506,
+      "vertices": 12394,
+      "bytes": 2719900,
+      "sha256": "c7cde9efd913f33b44e1439050d81c977b2c9da80604070e5ba4c35bf64fb142",
+      "texture": [
+        2048,
+        1024
+      ],
+      "fullSourceTexture": [
+        8192,
+        8192
+      ],
+      "garmentFaces": {
+        "0": 12398,
+        "1": 3382,
+        "2": 5726
+      },
+      "jointCenters": {
+        "Hips": [
+          0.0,
+          0.90417,
+          -0.0
+        ],
+        "Spine": [
+          -0.0,
+          1.0452,
+          -0.0
+        ],
+        "Chest": [
+          -0.0,
+          1.32727,
+          -0.0
+        ],
+        "Neck": [
+          -0.0,
+          1.46831,
+          -0.0
+        ],
+        "Head": [
+          -0.0,
+          1.5762,
+          0.01385
+        ],
+        "LeftUpperArm": [
+          0.18368,
+          1.45207,
+          -0.01688
+        ],
+        "LeftLowerArm": [
+          0.22743,
+          1.20491,
+          0.00474
+        ],
+        "LeftHand": [
+          0.2698,
+          0.97177,
+          0.06287
+        ],
+        "RightUpperArm": [
+          -0.19052,
+          1.44975,
+          -0.01478
+        ],
+        "RightLowerArm": [
+          -0.23638,
+          1.19066,
+          0.00789
+        ],
+        "RightHand": [
+          -0.27856,
+          0.95858,
+          0.06575
+        ],
+        "LeftUpperLeg": [
+          0.10026,
+          0.90408,
+          -0.0
+        ],
+        "LeftLowerLeg": [
+          0.09988,
+          0.4846,
+          0.00018
+        ],
+        "LeftFoot": [
+          0.099,
+          0.08848,
+          -0.0169
+        ],
+        "RightUpperLeg": [
+          -0.10026,
+          0.90426,
+          -0.0
+        ],
+        "RightLowerLeg": [
+          -0.10065,
+          0.48692,
+          0.00018
+        ],
+        "RightFoot": [
+          -0.10078,
+          0.09755,
+          -0.01659
+        ]
+      }
+    },
+    {
+      "scanWeightedVertices": 274,
+      "stronglyScanWeightedVertices": 136,
+      "maxScanDeltaMm": 16.11,
+      "asset": "male-vest-far.glb",
+      "outfit": "Formal shirt, fitted waistcoat, tie, trousers and dress shoes",
+      "triangles": 4560,
+      "vertices": 3003,
+      "bytes": 390624,
+      "sha256": "e63e7c7367c289cc43354b0c6f0a1fdd562972b66ceee5a2685dba44892657fb",
+      "texture": [
+        768,
+        256
+      ],
+      "fullSourceTexture": [
+        8192,
+        8192
+      ],
+      "garmentFaces": {
+        "0": 1939,
+        "1": 1368,
+        "2": 1253
+      },
+      "jointCenters": {
+        "Hips": [
+          -0.0,
+          0.93262,
+          -0.0
+        ],
+        "Spine": [
+          -0.0,
+          1.07509,
+          -0.0
+        ],
+        "Chest": [
+          0.0,
+          1.36001,
+          -0.0
+        ],
+        "Neck": [
+          0.0,
+          1.50247,
+          -0.0
+        ],
+        "Head": [
+          -0.0,
+          1.57438,
+          0.00974
+        ],
+        "LeftUpperArm": [
+          0.16096,
+          1.4635,
+          0.00199
+        ],
+        "LeftLowerArm": [
+          0.21364,
+          1.16588,
+          0.02803
+        ],
+        "LeftHand": [
+          0.25,
+          0.96581,
+          0.07791
+        ],
+        "RightUpperArm": [
+          -0.16417,
+          1.46367,
+          -0.00096
+        ],
+        "RightLowerArm": [
+          -0.21616,
+          1.16993,
+          0.02474
+        ],
+        "RightHand": [
+          -0.25756,
+          0.94212,
+          0.08153
+        ],
+        "LeftUpperLeg": [
+          0.0874,
+          0.93262,
+          -0.0
+        ],
+        "LeftLowerLeg": [
+          0.08735,
+          0.53039,
+          0.01096
+        ],
+        "LeftFoot": [
+          0.08968,
+          0.12608,
+          -0.01698
+        ],
+        "RightUpperLeg": [
+          -0.0874,
+          0.93262,
+          -0.0
+        ],
+        "RightLowerLeg": [
+          -0.08737,
+          0.53148,
+          0.01097
+        ],
+        "RightFoot": [
+          -0.0902,
+          0.12998,
+          -0.02174
+        ]
+      }
+    },
+    {
+      "scanWeightedVertices": 228,
+      "stronglyScanWeightedVertices": 98,
+      "maxScanDeltaMm": 13.59,
+      "asset": "male-tee-far.glb",
+      "outfit": "Slim T-shirt, denim jeans and striped trainers",
+      "triangles": 4774,
+      "vertices": 3198,
+      "bytes": 441872,
+      "sha256": "ae97dcfec94e2e1a779280de78189cb4378e0a7e9a7f6e86ae63cbf5286c81b5",
+      "texture": [
+        768,
+        256
+      ],
+      "fullSourceTexture": [
+        8192,
+        8192
+      ],
+      "garmentFaces": {
+        "0": 2078,
+        "1": 981,
+        "2": 1715
+      },
+      "jointCenters": {
+        "Hips": [
+          0.0,
+          0.90464,
+          -0.0
+        ],
+        "Spine": [
+          -0.0,
+          1.04568,
+          -0.0
+        ],
+        "Chest": [
+          -0.0,
+          1.32778,
+          -0.0
+        ],
+        "Neck": [
+          -0.0,
+          1.46883,
+          -0.0
+        ],
+        "Head": [
+          -0.0,
+          1.57673,
+          0.01385
+        ],
+        "LeftUpperArm": [
+          0.1837,
+          1.45259,
+          -0.01689
+        ],
+        "LeftLowerArm": [
+          0.22745,
+          1.2054,
+          0.00474
+        ],
+        "LeftHand": [
+          0.26982,
+          0.97225,
+          0.06287
+        ],
+        "RightUpperArm": [
+          -0.19054,
+          1.45027,
+          -0.01478
+        ],
+        "RightLowerArm": [
+          -0.2364,
+          1.19115,
+          0.00789
+        ],
+        "RightHand": [
+          -0.27858,
+          0.95906,
+          0.06575
+        ],
+        "LeftUpperLeg": [
+          0.10027,
+          0.90454,
+          -0.0
+        ],
+        "LeftLowerLeg": [
+          0.09989,
+          0.48503,
+          0.00018
+        ],
+        "LeftFoot": [
+          0.09901,
+          0.08888,
+          -0.0169
+        ],
+        "RightUpperLeg": [
+          -0.10027,
+          0.90473,
+          -0.0
+        ],
+        "RightLowerLeg": [
+          -0.10066,
+          0.48735,
+          0.00018
+        ],
+        "RightFoot": [
+          -0.10079,
+          0.09794,
+          -0.0166
+        ]
+      }
+    }
+  ],
+  "qa": {
+    "file": "validation.json",
+    "distantFile": "validation-far.json",
+    "test": "Three.js GLTFLoader in headless desktop Chrome rendered the completed skinned assets at rest, during walk, during raised-hands pose and in close-up. The actual output reports skinned bounds, hand/head world positions and the validator result for each asset."
+  }
+}

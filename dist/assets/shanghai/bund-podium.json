@@ -1,0 +1,476 @@
+{
+  "title": "上海外滩沿街建筑入口与陈毅广场",
+  "file": "bund-podium.glb",
+  "sha256": "b77d672d6e9471096795b54790c15143f8b70fa2cb6b021afd56e7de52a0e2bf",
+  "modelOrigin": "根据测绘楼座、建筑师资料及现场照片重建；陈毅像为多视图辅助重建。",
+  "siteOrigin": [
+    0,
+    0
+  ],
+  "rotationYRadians": 0,
+  "scale": 1,
+  "metresPerUnit": 1,
+  "projection": {
+    "axes": "game X east, Y up, Z south",
+    "wgs84Origin": [
+      121.496,
+      31.226
+    ],
+    "terrain": "建筑前人行道约 Y=0.53m。陈毅广场铜像地标 X=-954.31、Z=-1671.07，位于滨江平台约Y=0.53m的内侧广场，基座3.50m、像身5.50m。"
+  },
+  "geometryAttribution": "© OpenStreetMap contributors。既有外滩建筑轮廓及临江立面朝向；2026-11-29 上海 OSM 导出的陈毅广场雕像点。",
+  "geometryLicense": "ODbL 1.0（测绘地物数据）",
+  "geometryLicenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "frontageAtlas": {
+    "file": "bund-frontages.webp",
+    "sha256": "fb87f9451c2f0188c47cbd9ed1ed7ec76134b6532409d0a8c4534fab695eeb96",
+    "registration": "保留原有UV和全部建筑位置。在和平饭店和汇丰的下层立面用2025年5月1日的实拍替换原布景中遮挡门窗和铭牌的部分。"
+  },
+  "verification": {
+    "format": "Khronos glTF Validator 2.0；Assimp 及 Three.js WebGL 真实导入。",
+    "roadClearance": "逐顶点投影至实际游戏路线中心并与已测路口的道路横截面比较。最小车行道外侧净空4.74米。"
+  },
+  "photoAttribution": [
+    {
+      "title": "Shanghai Club Dec 2017.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Club_Dec_2017.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "HSBC Building, The Bund, Dec 2017.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:HSBC_Building,_The_Bund,_Dec_2017.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Shanghai Customs House Dec 2017.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Customs_House_Dec_2017.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Former Russo-Chinese Bank Building, Shanghai 20250501.jpg",
+      "author": "Suicasmo",
+      "url": "https://commons.wikimedia.org/wiki/File:Former_Russo-Chinese_Bank_Building,_Shanghai_20250501.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "North China Daily News Building 20250501.jpg",
+      "author": "Suicasmo",
+      "url": "https://commons.wikimedia.org/wiki/File:North_China_Daily_News_Building_20250501.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "上海外滩麦加利银行旧址2021.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9%E9%BA%A6%E5%8A%A0%E5%88%A9%E9%93%B6%E8%A1%8C%E6%97%A7%E5%9D%802021.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Shanghai Palace Hotel 20250501.jpg",
+      "author": "Suicasmo",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Palace_Hotel_20250501.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Sassoon House, The Bund, Dec 2017 (1).jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:Sassoon_House,_The_Bund,_Dec_2017_(1).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Bank of China Building, The Bund, Dec 2017.jpg",
+      "author": "ScareCriterion12",
+      "url": "https://commons.wikimedia.org/wiki/File:Bank_of_China_Building,_The_Bund,_Dec_2017.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "在已有实拍立面校正坐标中截取入口、门楣、窗框与石作局部，重新拼图、投影到带侧面的三维构件。"
+    },
+    {
+      "title": "Peace Hotel - Sassoon House 20251127.jpg",
+      "author": "Supanut Arunoprayote",
+      "url": "https://commons.wikimedia.org/wiki/File:Peace_Hotel_-_Sassoon_House_20251127.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "changes": "在已有实拍立面坐标中裁切首层店铺、石作与雨篷金字招牌；行人遮蔽的橱窗下部按同一橱窗中可见的玻璃、金属与窗帘补绘。"
+    },
+    {
+      "title": "Chen Yi in Shanghai.JPG",
+      "author": "Shizhao",
+      "url": "https://commons.wikimedia.org/wiki/File:Chen_Yi_in_Shanghai.JPG",
+      "license": "CC BY 1.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/1.0",
+      "changes": "按主视图描出头像、袖、裤腿和手挽大衣轮廓，投影到独立闭合曲面。"
+    },
+    {
+      "title": "The Bund, Shanghai, China (December 2015) - 29.JPG",
+      "author": "Another Believer",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Bund,_Shanghai,_China_(December_2015)_-_29.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "侧向体形和厚度按此斜角影像配准，裁切侧面铜像纹理。"
+    },
+    {
+      "title": "Statue of Chen Yi on the Bund.jpg",
+      "author": "Soramimi（そらみみ）",
+      "url": "https://commons.wikimedia.org/wiki/File:Statue_of_Chen_Yi_on_the_Bund.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "裁切并投影花岗岩基座正面铭文。"
+    },
+    {
+      "title": "Sassoon House 20250501.jpg",
+      "author": "Suicasmo",
+      "url": "https://commons.wikimedia.org/wiki/File:Sassoon_House_20250501.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "将和平饭店三拱门与四周首层石材用15个控制点校正至原立面。"
+    },
+    {
+      "title": "HSBC Building, Shanghai 20250501-1.jpg",
+      "author": "Suicasmo",
+      "url": "https://commons.wikimedia.org/wiki/File:HSBC_Building,_Shanghai_20250501-1.jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "特征匹配与RANSAC单应配准校正汇丰下层立面中央门窗。"
+    },
+    {
+      "title": "Shanghai-Nanjing Lu-14-Peace Hotel innen-2012-gje.jpg",
+      "author": "Gerd Eichmann",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai-Nanjing_Lu-14-Peace_Hotel_innen-2012-gje.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "changes": "裁切和平饭店原有大理石大堂的室内实景，使其可透过南京东路三维旋转门和玻璃看到。该视向为建筑表现用的近似。"
+    },
+    {
+      "title": "Shanghai Urban History Development Museum, Bank Lion (10178737584).jpg",
+      "author": "Gary Todd  from Xinzheng, China",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai_Urban_History_Development_Museum,_Bank_Lion_(10178737584).jpg",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "changes": "从上海城市历史发展陈列馆的铜狮照片中勾出铜质轮廓，剔除展柜，将铜锈、鬃毛与吻部投影到独立的三维卧狮。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "上海市房屋管理局 · 第一批优秀历史建筑",
+      "url": "https://fgj.sh.gov.cn/yxlsjz/20200331/fe7b4d6f35774b708a2c5122849065bd.html"
+    },
+    {
+      "title": "上海市民政局 · 外滩二十二幢建筑及地址",
+      "url": "https://mzj.sh.gov.cn/lnb-wsws/20200518/MZ_LNB12_9104.html"
+    },
+    {
+      "title": "上海建筑设计研究院 · 和平饭店保护与扩建（南京东路入口雨篷）",
+      "url": "https://www.siadr.com/projectdetails/5d9f3632e4d1cc030e241f15/"
+    },
+    {
+      "title": "上海市文化和旅游局“乐游上海” · 汇丰大楼建筑与三樘青铜门",
+      "url": "https://www.shobserver.cn/wx/detail.do?id=442102"
+    },
+    {
+      "title": "汇丰官方档案 · 1923 年上海铜狮造型和历史",
+      "url": "https://history.hsbc.com/exhibitions/roaring-to-life"
+    },
+    {
+      "title": "上海世博会博物馆 · 上海汇丰铜狮",
+      "url": "https://www.expo-museum.org/sbbwg/n137/n138/n157/n158/u1ai21860.html"
+    },
+    {
+      "title": "雕塑作者章永浩访谈 · 陈毅像选址、身高、服装与花岗岩基座",
+      "url": "https://www.thepaper.cn/newsDetail_forward_4474391"
+    },
+    {
+      "title": "上海市政府 · 外滩滨水区综合改造与陈毅广场",
+      "url": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_361953.html"
+    },
+    {
+      "title": "金螳螂 · 和平饭店修缮与旋转厅门",
+      "url": "https://www.goldmantis.com/case/250.html"
+    },
+    {
+      "title": "OpenStreetMap · 陈毅雕像原位",
+      "url": "https://www.openstreetmap.org/node/476071294"
+    }
+  ],
+  "sculptureCredit": "《陈毅市长像》原雕塑 章永浩，1993。汇丰铜狮原雕塑 Henry Poole，两只卧狮以现场史料重建。",
+  "accuracy": "外滩临江面的朝向、宽度和入口横向范围沿用上海楼座与校正摄影。石材收边、柱础、金属件、雕像背面及投影深度按图像和公开资料估计，临街花钵为参考照片拍摄时的布置。",
+  "features": [
+    {
+      "name": "12 汇丰银行 · 三门、六柱及石阶",
+      "anchorXZ": [
+        -981.66,
+        -1334.07
+      ],
+      "bounds": [
+        [
+          -986.54,
+          -0.08,
+          -1373.99
+        ],
+        [
+          -976.27,
+          24.72,
+          -1293.42
+        ]
+      ],
+      "triangles": 11948,
+      "minimumCourseEdgeClearanceMetres": 8.8
+    },
+    {
+      "name": "13 江海关 · 四柱门廊、铜门与石阶",
+      "anchorXZ": [
+        -992.91,
+        -1404.11
+      ],
+      "bounds": [
+        [
+          -994.63,
+          -0.08,
+          -1419.39
+        ],
+        [
+          -989.73,
+          15.39,
+          -1388.68
+        ]
+      ],
+      "triangles": 6260,
+      "minimumCourseEdgeClearanceMetres": 11.5
+    },
+    {
+      "name": "20 和平饭店 · 临江三拱门",
+      "anchorXZ": [
+        -1015.77,
+        -1679.92
+      ],
+      "bounds": [
+        [
+          -1015.93,
+          -0.06,
+          -1691.53
+        ],
+        [
+          -1013.02,
+          10.19,
+          -1668.35
+        ]
+      ],
+      "triangles": 4092,
+      "minimumCourseEdgeClearanceMetres": 7.55
+    },
+    {
+      "name": "19 汇中饭店 · 山花石拱入口",
+      "anchorXZ": [
+        -1018.01,
+        -1635.35
+      ],
+      "bounds": [
+        [
+          -1018.09,
+          -0.08,
+          -1642.0
+        ],
+        [
+          -1016.29,
+          10.92,
+          -1626.88
+        ]
+      ],
+      "triangles": 643,
+      "minimumCourseEdgeClearanceMetres": 11.16
+    },
+    {
+      "name": "18 麦加利银行 · 上层双柱及大门",
+      "anchorXZ": [
+        -1015.95,
+        -1602.6
+      ],
+      "bounds": [
+        [
+          -1016.96,
+          -0.08,
+          -1615.92
+        ],
+        [
+          -1013.8,
+          19.61,
+          -1589.5
+        ]
+      ],
+      "triangles": 4076,
+      "minimumCourseEdgeClearanceMetres": 12.57,
+      "registration": "按正射立面相对窗线配准双柱，柱础保持在原标高，柱头标高约19.61米。"
+    },
+    {
+      "name": "17 字林西报大楼 · 双侧入口及中央阳台",
+      "anchorXZ": [
+        -1010.85,
+        -1574.05
+      ],
+      "bounds": [
+        [
+          -1012.34,
+          0.67,
+          -1582.1
+        ],
+        [
+          -1008.64,
+          9.44,
+          -1566.66
+        ]
+      ],
+      "triangles": 2776,
+      "minimumCourseEdgeClearanceMetres": 10.82
+    },
+    {
+      "name": "23 中国银行 · 入口石框、石台与金属门",
+      "anchorXZ": [
+        -1010.6,
+        -1722.05
+      ],
+      "bounds": [
+        [
+          -1011.72,
+          -0.08,
+          -1731.28
+        ],
+        [
+          -1008.03,
+          11.72,
+          -1711.4
+        ]
+      ],
+      "triangles": 276,
+      "minimumCourseEdgeClearanceMetres": 7.85
+    },
+    {
+      "name": "15 华俄道胜银行 · 四柱山花门廊",
+      "anchorXZ": [
+        -1003.75,
+        -1514.1
+      ],
+      "bounds": [
+        [
+          -1004.94,
+          -0.08,
+          -1521.49
+        ],
+        [
+          -1001.85,
+          13.24,
+          -1506.6
+        ]
+      ],
+      "triangles": 8087,
+      "minimumCourseEdgeClearanceMetres": 10.47
+    },
+    {
+      "name": "20 和平饭店 · 南京东路中庭入口雨篷",
+      "anchorXZ": [
+        -1083.35,
+        -1654.62
+      ],
+      "bounds": [
+        [
+          -1109.17,
+          -0.05,
+          -1659.87
+        ],
+        [
+          -1057.47,
+          7.37,
+          -1649.09
+        ]
+      ],
+      "triangles": 1594,
+      "minimumCourseEdgeClearanceMetres": 51.79
+    },
+    {
+      "name": "2 上海总会 · 玻璃雨篷与柱廊",
+      "anchorXZ": [
+        -872.5,
+        -1095.55
+      ],
+      "bounds": [
+        [
+          -875.9,
+          -0.08,
+          -1110.85
+        ],
+        [
+          -864.78,
+          17.61,
+          -1080.57
+        ]
+      ],
+      "triangles": 13221,
+      "minimumCourseEdgeClearanceMetres": 4.74
+    },
+    {
+      "name": "12 汇丰银行 · 门前两尊卧狮",
+      "anchorXZ": [
+        -981.66,
+        -1334.07
+      ],
+      "bounds": [
+        [
+          -982.07,
+          -0.07,
+          -1344.17
+        ],
+        [
+          -976.56,
+          2.97,
+          -1324.37
+        ]
+      ],
+      "triangles": 11184,
+      "minimumCourseEdgeClearanceMetres": 6.69
+    },
+    {
+      "name": "陈毅广场 · 陈毅市长像",
+      "anchorXZ": [
+        -954.31,
+        -1671.07
+      ],
+      "bounds": [
+        [
+          -956.48,
+          -0.06,
+          -1672.25
+        ],
+        [
+          -952.6,
+          9.54,
+          -1666.84
+        ]
+      ],
+      "triangles": 3704,
+      "minimumCourseEdgeClearanceMetres": 28.86
+    }
+  ],
+  "stats": {
+    "triangles": 67861,
+    "buildingsOrMonuments": 12,
+    "drawCalls": 40,
+    "totalBytes": 2583348
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "水晶公主号 · 黄浦江四层晚宴游船",
+  "file": "cruise.glb",
+  "sha256": "50df18617f84fd253cb2930a67ecd286ffc53137607ec57cd7e063e3b10fd4f0",
+  "dimensionsMetres": {
+    "length": 59.98,
+    "beam": 13.6,
+    "modelDraft": 2.05,
+    "modelAirDraft": 13.77
+  },
+  "axis": "+Z points to the bow; Y=0 at the waterline",
+  "builder": "tools/build_crystal_princess.py",
+  "modelOrigin": "Shanghai Overdrive original mesh and drawn textures, project-owned. Reference photos were viewed for visual comparison and are not embedded.",
+  "references": [
+    {
+      "publisher": "上海市文旅推广网",
+      "url": "https://www.meet-in-shanghai.net/cn/huangpu-river-star-class-cruise-ship/crystal-princess-444174/",
+      "usedFor": "船长、型宽、核载380人，四层功能划分；实拍船艏、层叠白色檐口、深蓝船壳、观光甲板。"
+    },
+    {
+      "publisher": "上海市旅游行业协会",
+      "url": "https://www.shtour.org/OO0711",
+      "usedFor": "总长59.98米。多功能舞台宴会厅、270度全景大厅、贵宾包房及顶层露天观景区。"
+    },
+    {
+      "publisher": "黄浦江游览预订中心",
+      "url": "https://www.hpjyl.com/Print_1.html",
+      "usedFor": "船侧实拍、圆桌蓝椅、木饰面、金属嵌线、灯顶、长吧台和船首甲板。"
+    },
+    {
+      "publisher": "上海市文旅推广网",
+      "url": "https://www.meet-in-shanghai.net/tc/news/pujiang-tour-special-tour-flights-will-officially-resume-from-now-on-046629/",
+      "usedFor": "船型、层数和露天甲板的位置。"
+    }
+  ],
+  "limits": "层间净高、实际吃水、舾装及未公开舱室的尺寸来自照片估计。游船的层级、典型设施和观光位置参照实船；客舱家具数量、夜间灯强和船班为游戏设定。",
+  "indoorGeometry": [
+    "主甲板宴会桌椅、抬高舞台及投影屏",
+    "第二层全景大厅、吧台和显示设备",
+    "第三层分隔贵宾包房",
+    "第四层绿面露台、座椅、驾驶台、雷达桅及救生圈"
+  ]
+}

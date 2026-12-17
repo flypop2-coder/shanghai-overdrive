@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101114" />
+    <meta
+      name="description"
+      content="驾驶法拉利 SF90 XX、科尼赛克 Jesko、法拉利 812 和兰博基尼 Revuelto，在上海外滩到陆家嘴的 3D 街道赛中漂移、超车和冲线。"
+    />
+    <title>沪上狂飙 · Shanghai Overdrive</title>
+    <link rel="icon" href="assets/emblem.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/bund-night.webp"
+      media="(min-width:541px), (orientation:landscape)"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/bund-mobile.webp"
+      media="(max-width:540px) and (orientation:portrait)"
+    />
+    <link rel="stylesheet" href="style.css?v=92d83347c4ab" />
+  </head>
+  <body>
+    <main id="entry" class="entry-screen" aria-labelledby="entry-title">
+      <button type="button" class="bgm-toggle bgm-entry" data-bgm-open aria-controls="bgm-panel" aria-expanded="false">BGM</button>
+      <div class="entry-signature">
+        <img src="assets/emblem.svg" width="46" height="37" alt="" />
+        <span>SHANGHAI OVERDRIVE</span>
+      </div>
+      <div class="entry-copy">
+        <p class="entry-place"><i data-i="pin"></i>上海 · 外滩</p>
+        <h1 id="entry-title">沪上狂飙</h1>
+        <p class="entry-race">外滩夜驰 <span lang="en">BUND NIGHT RUN</span></p>
+        <button type="button" class="primary entry-play" data-enter>
+          <i data-i="wheel"></i><span id="entry-action">进入游戏</span><kbd>ENTER</kbd>
+        </button>
+      </div>
+    </main>
+    <div id="shell" hidden>
+      <header class="topbar">
+        <button
+          class="brand"
+          data-page="lobby"
+          aria-label="沪上狂飙，返回车库首页"
+        >
+          <img src="assets/emblem.svg" alt="" width="43" height="39" />
+          <span class="brand-type"
+            ><b>沪上狂飙</b><small>SHANGHAI OVERDRIVE</small></span
+          >
+        </button>
+        <nav class="nav" aria-label="主导航">
+          <button data-page="lobby" class="nav-tab active" aria-current="page">
+            <i data-i="flag"></i><span>游戏首页</span>
+          </button>
+          <button data-page="garage" class="nav-tab">
+            <i data-i="car"></i><span>车辆详情</span>
+          </button>
+          <button data-page="appearance" class="nav-tab"><i data-i="helmet"></i><span>车手外观</span></button>
+          <button data-page="records" class="nav-tab">
+            <i data-i="trophy"></i><span>比赛记录</span>
+          </button>
+        </nav>
+        <div class="tools">
+          <button class="bgm-toggle" type="button" data-bgm-open aria-controls="bgm-panel" aria-expanded="false">BGM</button>
+          <button
+            class="icon-btn"
+            data-sound
+            aria-label="开启声音"
+            title="开启声音"
+          >
+            <i data-i="mute"></i>
+          </button>
+          <button
+            class="icon-btn help-btn"
+            data-help
+            aria-label="操作指南"
+            title="操作指南"
+          >
+            <i data-i="gamepad"></i>
+          </button>
+          <span class="tool-divider"></span>
+          <button
+            class="pilot"
+            data-page="records"
+            aria-label="查看本地车手比赛记录"
+          >
+            <span class="pilot-icon"><i data-i="helmet"></i></span
+            ><span>本地车手</span>
+          </button>
+        </div>
+      </header>
+      <main
+        id="lobby"
+        class="lobby"
+        aria-label="北外滩车库"
+        tabindex="-1"
+        hidden
+      >
+        <section class="home-bay" aria-labelledby="home-model-name">
+          <div id="bay-stage" class="bay-stage">
+            <div id="bay-car" role="img" aria-label="当前跑车">
+              <div id="bay-model"></div>
+            </div>
+          </div>
+          <div class="bay-location">
+            <i data-i="pin"></i>
+            <div><span>上海 · 虹口</span><strong>北外滩车库</strong></div>
+          </div>
+          <div class="bay-view-tools" id="home-view-tools" hidden>
+            <span class="bay-view-hint"
+              ><i data-i="orbit"></i>左右转车 · 上下调视角 ·
+              <span class="mouse-zoom">滚轮</span
+              ><span class="touch-zoom">双指</span>缩放</span
+            >
+            <div role="group" aria-label="展车操作">
+              <button
+                type="button"
+                data-home-zoom="out"
+                title="拉远"
+                aria-label="拉远视角"
+              >
+                −
+              </button>
+              <button
+                type="button"
+                data-home-zoom="in"
+                title="拉近"
+                aria-label="拉近视角"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                data-home-reset
+                title="复位展车"
+                aria-label="复位展车"
+              >
+                <i data-i="orbit"></i>
+              </button>
+              <button type="button" id="home-rotation" aria-label="展台自动旋转" aria-pressed="false">
+                开启旋转
+              </button>
+            </div>
+          </div>
+          <div class="bay-status" id="bay-status" role="status" hidden><span id="bay-message"></span><button type="button" data-bay-retry hidden>重试</button></div>
+          <div class="bay-switch" role="group" aria-label="切换座驾">
+            <button type="button" data-cycle="-1" aria-label="上一辆座驾">
+              上一辆
+            </button>
+            <button type="button" data-cycle="1" aria-label="下一辆座驾">
+              下一辆
+            </button>
+          </div>
+          <div class="bay-dock">
+            <div class="bay-selection">
+              <div class="bay-make">
+                <span class="paint-chip"></span><span id="home-make"></span>
+                <span class="bay-count" aria-label="座驾序号"
+                  ><b id="home-index"></b><span> / </span
+                  ><span id="home-total"></span
+                ></span>
+              </div>
+              <h1
+                id="home-model-name"
+                lang="en"
+                aria-live="polite"
+                aria-atomic="true"
+              ></h1>
+              <div class="bay-spec">
+                <span id="home-engine"></span><span id="home-speed"></span>
+                <button type="button" data-audition aria-pressed="false">
+                  <i data-i="sound"></i><span>试听声浪</span>
+                </button>
+              </div>
+            </div>
+            <div class="bay-event">
+              <button
+                class="bay-route"
+                type="button"
+                data-city-map
+                aria-label="查看上海地图并自由驾驶"
+              >
+                <i data-i="map"></i
+                ><span
+                  ><b>上海地图</b
+                  ><small
+                    >九条赛道 · 自由驾驶</small
+                  ></span
+                >
+              </button>
+              <button type="button" class="practice-entry secondary" data-page="practice"><i data-i="wheel"></i>训练场</button>
+              <button type="button" class="bay-1936" id="home-1936" aria-haspopup="dialog" title="选择座驾，驶入 1936 年上海">
+                <svg viewBox="0 0 32 26" width="29" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 23h30M3 20v-9h5v9m2 0V8h2V5h2V2h4v3h2v3h2v12m2 0v-7h5v7M14 8v12m4 0V8"/></svg>1936
+              </button>
+              <button type="button" class="primary bay-start" data-start>
+                <i data-i="flag"></i>开始比赛
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <main id="stages" class="career-page" aria-label="关卡选择" hidden></main>
+      <main id="garage" class="other-page" hidden></main>
+      <main id="practice" class="setup-page" aria-label="训练场" hidden></main>
+      <main id="appearance" class="setup-page" aria-label="车手外观" hidden></main>
+      <main id="records" class="other-page" hidden></main>
+      <footer class="control-strip">
+        <div class="control-list">
+          <span class="control-title"><i data-i="keyboard"></i>驾驶操作</span>
+          <span><kbd>A</kbd><kbd>D</kbd> 转向</span><span><kbd>W</kbd> 油门</span>
+          <span><kbd>M</kbd> 轰油门</span>
+          <span><kbd>S</kbd> 刹车 / 倒车</span><span><kbd>空格</kbd> 手刹漂移</span>
+          <span><kbd>SHIFT</kbd> 氮气</span><span><kbd>ESC</kbd> 暂停</span>
+        </div>
+        <button class="touch-guide" data-help>
+          <i data-i="gamepad"></i>触屏驾驶指南
+        </button>
+        <button class="credit-link" data-credits>
+          <i data-i="layers"></i> 素材来源
+        </button>
+      </footer>
+    </div>
+    <section id="race-screen" aria-label="上海街头冲刺赛" hidden>
+      <div id="world"></div>
+      <div class="race-top">
+        <div class="race-position">
+          <span>排名</span><b id="position">4</b><em id="field-total">/ 4</em>
+        </div>
+        <div class="track-hud">
+          <div><b id="stage-name">外滩</b><span id="percent">0%</span></div>
+          <div class="progress-track"><i id="race-progress"></i></div>
+        </div>
+        <div class="race-right">
+          <time id="race-time">00:00.000</time
+          ><button class="icon-btn glass" data-sound aria-label="切换比赛声音">
+            <i data-i="sound"></i>
+          </button>
+          <button
+            class="icon-btn glass"
+            data-pause
+            aria-label="暂停比赛"
+            title="暂停比赛"
+          >
+            <i data-i="pause"></i>
+          </button>
+          <button class="bgm-toggle glass" type="button" data-bgm-open aria-controls="bgm-panel" aria-expanded="false">BGM</button>
+          <div id="camera-switch" class="camera-switch">
+            <button
+              id="camera-toggle"
+              type="button"
+              class="camera-toggle glass"
+              aria-expanded="false"
+              aria-controls="camera-menu"
+              aria-label="切换视角，当前普通"
+            >
+              <i data-i="camera"></i>视角
+            </button>
+            <div
+              id="camera-menu"
+              class="camera-menu"
+              role="group"
+              aria-label="视角模式"
+              hidden
+            >
+              <button type="button" data-view="chase" aria-pressed="true">
+                <i data-i="car"></i><span>普通</span><i data-i="check"></i>
+              </button>
+              <button type="button" data-view="cockpit" aria-pressed="false">
+                <i data-i="wheel"></i><span>车内</span><i data-i="check"></i>
+              </button>
+              <button
+                type="button"
+                data-view="manual"
+                aria-pressed="false"
+                aria-describedby="camera-help"
+              >
+                <i data-i="orbit"></i><span>手动</span><i data-i="check"></i>
+              </button>
+              <small id="camera-help"
+                >拖动环绕 · <span class="pinch-help">双指</span
+                ><span class="wheel-help">滚轮</span>缩放</small
+              >
+            </div>
+          </div>
+          <button type="button" id="test-toggle" class="camera-toggle glass" data-test-panel
+            aria-haspopup="dialog" aria-controls="test-panel" aria-expanded="false" aria-keyshortcuts="T" title="测试面板（T）">
+            <i data-i="sliders"></i>测试
+          </button>
+        </div>
+      </div>
+      <div class="race-sensors">
+      <button type="button" class="game-map" data-street-map aria-haspopup="dialog"
+        aria-controls="street-map-dialog" aria-expanded="false" aria-keyshortcuts="G" aria-label="展开行车地图" title="展开行车地图（G）">
+        <canvas id="mini-map" width="195" height="134" aria-hidden="true"></canvas>
+        <i class="mini-expand" data-i="expand"></i>
+        <small class="mini-credit">© OpenStreetMap</small>
+        <b id="mini-street">正在定位…</b>
+      </button>
+        <section id="su7-monitor" aria-label="SU7 车顶前视" hidden>
+          <button id="su7-expand" type="button" aria-label="放大车顶画面" aria-expanded="false">
+            <canvas id="su7-video" width="384" height="216" aria-label="车顶镜头实况"></canvas>
+            <canvas id="su7-marks" width="384" height="216" aria-hidden="true"></canvas>
+            <span class="su7-source">SU7 · 前视</span><i data-i="expand"></i>
+          </button>
+          <div class="su7-bar"><span id="su7-vision-status">等待车顶画面</span>
+            <div class="su7-record-controls"><button id="su7-record" type="button" aria-pressed="false">开始录像</button>
+            <a id="su7-save" download hidden>保存录像</a></div>
+          </div>
+        </section>
+      </div>
+      <button type="button" class="city-nav-toggle" data-city-here aria-label="更改导航目的地"><i data-i="map"></i><span id="city-guidance"></span></button>
+      <div class="car-access">
+        <details id="vessel-menu" hidden><summary>乘船</summary><div class="ship-options" role="group" aria-label="船上操作"></div></details>
+        <button type="button" id="door-toggle" aria-keyshortcuts="E" aria-pressed="false" hidden>
+          <span id="door-toggle-label">开门</span><kbd>E</kbd>
+        </button>
+        <button type="button" id="airliner-runway" aria-keyshortcuts="L" hidden>移至跑道<kbd>L</kbd></button>
+        <button type="button" id="driver-action" aria-keyshortcuts="F" hidden>
+          <i data-i="door"></i><i data-i="airliner"></i><span id="driver-action-label">下车</span><kbd>F</kbd>
+        </button>
+      </div>
+      <div class="walk-actions" aria-label="徒步操作">
+        <button type="button" data-backpack aria-controls="backpack-panel" aria-haspopup="dialog" aria-keyshortcuts="B">背包 <kbd>B</kbd></button>
+        <button type="button" data-walk-action="punch" aria-keyshortcuts="J">拳击 <kbd>J</kbd></button>
+        <button type="button" data-walk-action="fire" aria-keyshortcuts="K" hidden>开火 <kbd>K</kbd></button>
+      </div>
+      <div id="race-notice" role="status"></div>
+      <div class="dash">
+        <span class="gear"
+          ><span class="rpm-readout"><span id="rpm">1000</span> RPM</span> <span class="road-gear">挡位 <b id="gear">1</b></span><span class="flight-status" id="flight-state"></span></span
+        >
+        <div class="velocity"><b id="speed">000</b><span>KM/H</span></div>
+        <div class="flight-altitude">离地高度 <b id="flight-height">0 m</b></div>
+        <div class="nitro-dash">
+          <i data-i="bolt"></i><span><em id="nitro-level"></em></span><b>N₂O</b>
+        </div>
+      </div>
+      <div class="desktop-race-controls road-keys">
+        <kbd>A</kbd><kbd>D</kbd> 转向　<kbd>W</kbd> 油门　<kbd>M</kbd> 轰油门　<kbd>S</kbd> 刹车 / 倒车　<kbd>空格</kbd> 手刹漂移
+        <kbd>SHIFT</kbd> 氮气
+      </div>
+      <div class="desktop-race-controls airliner-keys">
+        <kbd>W</kbd> 加油门　<kbd>S</kbd> 刹车　<kbd>R</kbd> 倒推　<kbd>A</kbd><kbd>D</kbd> 转向　<kbd>E</kbd> 抬头　<kbd>Q</kbd> 压头　<kbd>F</kbd> 停稳下机
+      </div>
+      <div class="desktop-race-controls flight-keys">
+        <kbd>E</kbd> 起飞 / 上升　<kbd>Q</kbd> 下降 / 着陆　<kbd>W</kbd><kbd>S</kbd> 前后飞行　<kbd>A</kbd><kbd>D</kbd> 转向　<kbd>空格</kbd> 悬停
+      </div>
+      <div class="desktop-race-controls walk-keys">
+        <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动　<kbd>SHIFT</kbd> 跑步　拖动环视
+      </div>
+      <div class="desktop-race-controls armor-keys">
+        <kbd>W</kbd><kbd>S</kbd> 前后　<kbd>A</kbd><kbd>D</kbd> 转向　<kbd>Shift</kbd> 跑步 / 冲刺　<kbd>K</kbd> 超音速　<kbd>E</kbd> 上升　<kbd>Q</kbd> 着陆　<kbd>空格</kbd> 悬停
+      </div>
+      <div id="touch-controls" class="touch-controls">
+        <button type="button" id="tilt-center" hidden>
+          <i data-i="wheel"></i><span>校准直行</span>
+        </button>
+        <div class="steer-buttons">
+          <button data-drive="left" aria-label="左转">◀</button
+          ><button data-drive="right" aria-label="右转">▶</button>
+        </div>
+        <div class="pedals">
+          <button data-drive="brake" title="轻点减速，大幅转向时按住可漂移">刹车</button
+          ><button data-drive="reverse" title="按住倒车">倒车</button
+          ><button type="button" data-drive="free-rev" aria-keyshortcuts="M" title="按住空挡轰油门">轰油门</button
+          ><button class="boost-btn" data-drive="boost">
+            <i data-i="bolt"></i>氮气</button
+          ><button class="gas-btn" data-drive="gas">油门</button>
+        </div>
+        <div class="airliner-pads" role="group" aria-label="客机驾驶">
+          <button type="button" data-drive="reverse">倒推</button><button type="button" data-drive="descend">压头</button><button type="button" data-drive="ascend">抬头</button>
+          <button type="button" data-drive="brake">刹车</button><button type="button" data-drive="gas">加油门</button>
+        </div>
+        <div class="flight-pads">
+          <button type="button" data-drive="descend" aria-label="下降或着陆">下降</button>
+          <button type="button" data-drive="ascend" aria-label="起飞或上升">上升</button>
+          <button type="button" data-drive="fly-back">后退</button>
+          <button type="button" data-drive="fly-forward">前飞</button>
+          <button type="button" data-drive="flight-hover" aria-keyshortcuts="Space" aria-label="按住减速至悬停">悬停</button>
+          <button type="button" class="armor-action" data-drive="armor-mach" aria-keyshortcuts="K" title="按住超音速飞行">超音速</button>
+          <button type="button" id="armor-fast" class="armor-action" data-drive="armor-fast">跑步</button>
+        </div>
+        <button type="button" id="walk-stick" aria-label="拖动摇杆控制步行方向"><span></span></button>
+        <button type="button" class="walk-run" data-drive="run" aria-label="按住跑步">跑步</button>
+      </div>
+      <div id="race-overlay" class="race-overlay" hidden></div>
+    </section>
+    <dialog id="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="dialog-kicker"></p>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button id="close-dialog" class="icon-btn" aria-label="关闭">
+          <i data-i="close"></i>
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <dialog id="bgm-panel" aria-labelledby="bgm-heading">
+      <div class="bgm-full">
+        <header class="bgm-head"><h2 id="bgm-heading">车载音乐</h2><button type="button" class="icon-btn" data-bgm-close aria-label="收起音乐面板"><i data-i="close"></i></button></header>
+        <div class="bgm-layout">
+          <div class="bgm-deck">
+            <strong id="bgm-title"></strong><span id="bgm-version"></span>
+            <label id="bgm-edition-row" hidden>版本<select id="bgm-edition" aria-label="播放版本"></select></label>
+            <div class="bgm-transport">
+              <button type="button" data-bgm-step="-1" aria-keyshortcuts="O" aria-label="上一首（O）" title="上一首（O）"><i data-i="previous"></i></button>
+              <button type="button" id="bgm-play" aria-label="播放"></button>
+              <button type="button" data-bgm-step="1" aria-keyshortcuts="P" aria-label="下一首（P）" title="下一首（P）"><i data-i="nextTrack"></i></button>
+              <span id="bgm-clock"></span>
+            </div>
+            <label class="bgm-volume">音量<input id="bgm-volume" type="range" min="0" max="100" step="1" aria-label="音乐音量"><output for="bgm-volume"></output></label>
+            <div class="bgm-options">
+              <label>循环<select id="bgm-loop"><option value="list">歌单循环</option><option value="one">单曲循环</option></select></label>
+              <label>音响<select id="bgm-output"><option value="cabin">车内播放</option><option value="outdoor">露天外放</option></select></label>
+            </div>
+            <p id="bgm-state" role="status"></p>
+            <div class="bgm-links"><a id="bgm-source" target="_blank" rel="noopener" hidden>曲目来源</a><a id="bgm-alternate" target="_blank" rel="noopener" hidden>其他版本</a><button type="button" id="bgm-fallback" hidden>用哔哩哔哩播放</button><button type="button" id="bgm-save-original" hidden>保存原声</button><button type="button" id="bgm-import">为本曲选文件</button><input id="bgm-file" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" hidden><button type="button" id="bgm-restore" hidden>恢复原音源</button></div>
+            <small id="bgm-credit"></small>
+          </div>
+          <div class="bgm-library">
+            <div class="bgm-tabs" role="group" aria-label="选择歌单"><button type="button" data-bgm-list="requests">我的点歌</button><button type="button" data-bgm-list="lounge">沪上夜场</button><button type="button" data-bgm-list="drums">纯鼓摇滚</button></div>
+            <div class="bgm-download"><button type="button" id="bgm-save-list">保存歌单到本机</button><small id="bgm-save-state" role="status"></small></div>
+            <div id="bgm-tracks" aria-label="曲目"></div>
+          </div>
+        </div>
+      </div>
+      <div id="bgm-provider" hidden></div>
+      <button type="button" id="bgm-expand" hidden>返回音乐面板</button>
+    </dialog>
+    <dialog id="test-panel" aria-labelledby="test-title">
+      <header class="test-head"><h2 id="test-title"><i data-i="sliders"></i>测试面板</h2>
+        <button type="button" class="icon-btn" data-test-close aria-label="关闭测试面板"><i data-i="close"></i></button>
+      </header>
+      <button type="button" id="travel-1936" aria-haspopup="dialog">
+        <span>1936</span><span><strong>时空穿梭</strong><small>上海 · 老式轿车与有轨电车</small></span><b>穿梭</b>
+      </button>
+      <div class="test-options">
+        <label class="test-option"><span><strong>自动驾驶</strong><small id="test-pilot-hint">沿比赛或导航路线行驶</small></span>
+          <input type="checkbox" role="switch" data-test-option="autopilot" aria-label="自动驾驶" aria-describedby="test-pilot-hint"></label>
+        <label class="test-option"><span><strong>高速自动驾驶</strong><small id="test-fast-pilot-hint">长直道自动用氮气，缓弯保速，遇慢车择机超越</small></span>
+          <input type="checkbox" role="switch" data-test-option="fastAutopilot" aria-label="高速自动驾驶" aria-describedby="test-fast-pilot-hint"></label>
+        <div class="su7-test-option"><label class="test-option"><span><strong>真实自动驾驶</strong>
+          <small id="su7-test-hint">SU7 车顶视觉循道与避障制动</small></span>
+          <input type="checkbox" role="switch" data-test-option="visionPilot" aria-label="真实自动驾驶" aria-describedby="su7-test-hint"></label>
+          <a href="assets/su7-video-controller.mjs" download="su7-video-controller.mjs">下载视频驾驶控制器</a>
+          <a id="su7-test-save" download hidden>保存最近一次车顶录像</a>
+          <details id="su7-replay"><summary>用本地录像测试</summary>
+            <label>前视视频 <input id="su7-replay-file" type="file" accept="video/*"></label>
+            <label>录像中的车速（km/h） <input id="su7-replay-speed" type="number" min="0" max="400" value="30" step="1"></label>
+            <video id="su7-replay-video" playsinline muted controls hidden></video>
+            <output id="su7-replay-output">选择视频可查看方向、油门和制动。</output>
+          </details></div>
+        <label class="test-option"><strong>撞击护栏不减速</strong>
+          <input type="checkbox" role="switch" data-test-option="keepBarrierSpeed"></label>
+        <label class="test-option"><strong>撞击车辆不减速</strong>
+          <input type="checkbox" role="switch" data-test-option="keepVehicleSpeed"></label>
+        <label class="test-option"><span><strong>黄浦江潮汐快放</strong><small>约 4 分钟完成一次涨落</small></span>
+          <input type="checkbox" role="switch" data-test-option="fastTide" aria-label="黄浦江潮汐快放"></label>
+        <label class="test-option"><span><strong>夜间模式</strong><small id="test-time"></small></span>
+          <input type="checkbox" role="switch" data-test-option="night" aria-label="夜间模式"></label>
+        <div class="test-teleport">
+          <label class="test-option"><span><strong>地图选点传送</strong><small>选择道路或机场登机点</small></span>
+            <input type="checkbox" role="switch" data-test-option="mapTeleport" aria-label="地图选点传送"></label>
+          <button type="button" id="test-pick" hidden><i data-i="pin"></i>选择落点</button>
+        </div>
+      </div>
+      <details class="npc-settings">
+        <summary>城市 NPC</summary>
+        <label class="test-option"><span><strong>城市行人和车辆</strong><small>关闭后清空街头行人和车流，再次开启可恢复</small></span><input type="checkbox" role="switch" data-test-option="cityNpcs" aria-label="城市行人和车辆"></label>
+        <fieldset class="traffic-density"><legend>道路车流</legend>
+          <label><input type="radio" name="traffic-density" value="normal" checked><span>平峰</span></label>
+          <label><input type="radio" name="traffic-density" value="peak"><span>高峰期</span></label>
+          <label><input type="radio" name="traffic-density" value="jam"><span>严重拥堵</span></label>
+        </fieldset>
+        <label class="test-option"><strong>增加路口行人</strong><input type="checkbox" role="switch" data-test-option="morePedestrians"></label>
+        <label class="test-option"><strong>公路自行车骑手</strong><input type="checkbox" role="switch" data-test-option="cyclists"></label>
+        <label class="test-option"><strong>牵犬行人</strong><input type="checkbox" role="switch" data-test-option="dogWalkers"></label>
+        <label class="test-option"><strong>奔驰、宝马、奥迪车流</strong><input type="checkbox" role="switch" data-test-option="passengerTraffic"></label>
+        <label class="test-option"><span><strong>路口交警</strong><small>按游戏路段限速开罚单，对违规者鸣哨</small></span><input type="checkbox" role="switch" data-test-option="trafficPolice"></label>
+        <label class="test-option"><span><strong>警车响应</strong><small>接到枪声报告后驶向现场</small></span><input type="checkbox" role="switch" data-test-option="policeResponse"></label>
+        <p id="patrol-summary"></p><p id="patrol-ticket" hidden></p>
+        <button type="button" id="patrol-dispatch">测试警车出警</button>
+      </details>
+      <button type="button" class="primary test-done" data-test-close>返回驾驶</button>
+    </dialog>
+    <dialog id="backpack-panel" aria-labelledby="backpack-title">
+      <header class="test-head"><h2 id="backpack-title">车手背包</h2><button type="button" class="icon-btn" data-kit-close aria-label="关闭背包"><i data-i="close"></i></button></header>
+      <div class="kit-items" data-kit-items></div>
+      <div class="kit-care"><div><strong data-kit-count>急救包</strong><small data-kit-health></small></div>
+        <button type="button" data-kit-action="heal">使用</button><button type="button" data-kit-action="stock">补充</button>
+      </div>
+      <button class="primary test-done" type="button" data-kit-close>返回街道</button>
+    </dialog>
+    <dialog id="street-map-dialog" aria-label="上海行车地图" aria-describedby="street-road-title">
+      <header class="street-map-head">
+        <div class="street-location"><span><i data-i="pin"></i><span data-street-caption>当前道路</span></span><h2 id="street-road-title" data-street-name>正在定位…</h2></div>
+        <div class="street-head-actions"><button type="button" data-street-action="navigate"><i data-i="map"></i>目的地</button><button type="button" data-street-action="trip" title="查看整段行程"><i data-i="route"></i>全程</button>
+          <button type="button" data-street-action="close" aria-label="关闭行车地图" title="关闭地图（Esc）"><i data-i="close"></i></button></div>
+      </header>
+      <div class="street-map-field">
+        <canvas class="street-detail-map" tabindex="0" aria-label="周边街道，向上为北。可拖动、双指缩放或用方向键和加减号查看。"></canvas>
+        <div class="teleport-pin" hidden aria-hidden="true"><i data-i="pin"></i></div>
+        <div class="street-north" aria-label="北"><b>N</b><i></i></div>
+        <div class="street-map-tools" role="group" aria-label="地图缩放与定位">
+          <button type="button" data-street-action="in" aria-label="放大地图" title="放大">＋</button>
+          <button type="button" data-street-action="out" aria-label="缩小地图" title="缩小">−</button>
+          <button type="button" data-street-action="car" aria-label="回到车辆位置" title="回到车辆位置"><i data-i="locate"></i></button>
+        </div>
+        <div class="street-map-scale"></div>
+        <a class="street-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>
+        <button type="button" data-street-status data-street-action="retry" hidden>街道资料载入失败 · 重试</button>
+      </div>
+      <footer class="street-map-foot">
+        <div class="street-nearby"><b data-street-nearby-label>车辆附近</b><span data-street-nearby></span></div>
+        <div class="street-legend"><span data-street-legend>比赛路线</span><span data-street-network-key>可行驶路线</span><span>周边街道</span></div>
+        <div class="teleport-actions" hidden>
+          <select data-teleport-place aria-label="定位到赛道或地标"></select>
+          <button type="button" class="primary" data-street-action="teleport" disabled>传送到这里</button>
+        </div>
+      </footer>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="js/main.js?v=bd3107960d27"></script>
+  </body>
+</html>

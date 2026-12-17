@@ -1,0 +1,91 @@
+{
+  "file": "xpeng-x2-occupants.glb",
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "origin": "Each root is local to its seat hip point. Place roots separately.",
+  "characters": [
+    {
+      "root": "X2_Driver",
+      "eyeNode": "X2_Driver_Eyes",
+      "eye": [
+        -0.0014,
+        0.6253,
+        0.0967
+      ],
+      "bounds": {
+        "min": [
+          -0.2386,
+          -0.1935,
+          -0.808
+        ],
+        "max": [
+          0.2797,
+          0.7446,
+          0.267
+        ]
+      },
+      "triangles": 7096,
+      "sourceFile": "male-tee.glb",
+      "wardrobe": "圆领短袖 · 牛仔裤",
+      "adultStatureM": 1.703,
+      "cockpitHideNode": "X2_Driver_Head"
+    },
+    {
+      "root": "X2_Passenger",
+      "eyeNode": "X2_Passenger_Eyes",
+      "eye": [
+        0.0002,
+        0.6296,
+        0.1001
+      ],
+      "bounds": {
+        "min": [
+          -0.2057,
+          -0.1918,
+          -0.7916
+        ],
+        "max": [
+          0.2078,
+          0.7392,
+          0.2812
+        ]
+      },
+      "triangles": 7247,
+      "sourceFile": "tied-knit.glb",
+      "wardrobe": "无袖上衣 · 腰间系衫与牛仔裤",
+      "adultStatureM": 1.667
+    }
+  ],
+  "bytes": 748904,
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "sources": [
+    {
+      "work": "Nathan Animated 003 – Walking 3D Man",
+      "artist": "Renderpeople",
+      "url": "https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc"
+    },
+    {
+      "work": "Chinese Man",
+      "artist": "thunk3d.scanner / Thunk3D",
+      "url": "https://sketchfab.com/3d-models/chinese-man-8f45294d17da400b81c95785c3c0a68b"
+    },
+    {
+      "work": "Sophia Animated 003 - Animated 3D Woman",
+      "artist": "Renderpeople",
+      "url": "https://sketchfab.com/3d-models/sophia-animated-003-animated-3d-woman-dc448c3be0e74f96a55fb475a13433cf"
+    },
+    {
+      "work": "Xiaoguang with Headphone",
+      "artist": "yuntian",
+      "url": "https://sketchfab.com/3d-models/xiaoguang-with-headphone-2cb84af6ca9f453583062955b328bc89"
+    },
+    {
+      "work": "010 小雅姐姐",
+      "artist": "顧士傑",
+      "url": "https://sketchfab.com/3d-models/010-d155a3121c9e493786a02198abff13ff"
+    }
+  ],
+  "changes": "Uses the game's scan-adapted body, clothing and portrait assets. Reposed hips, legs, feet, spine, neck, arms and hands for reclining seats, baked skinning, used the game's simplified mesh, resampled photographic atlases and placed eye markers. Both adult figures have independent roots at their anatomical hip points."
+}

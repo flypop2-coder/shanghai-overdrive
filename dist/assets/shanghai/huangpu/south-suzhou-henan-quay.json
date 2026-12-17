@@ -1,0 +1,60 @@
+{
+  "id": "south-suzhou-henan-quay",
+  "name": "南苏州路 · 河南路桥至四川路桥滨河步道",
+  "origin": [
+    -1525,
+    -2113
+  ],
+  "arrival": {
+    "way": 73897667,
+    "street": "南苏州路",
+    "point": [
+      -1543.199,
+      -2058.862
+    ]
+  },
+  "replaceIds": [],
+  "buildings": [],
+  "walls": [],
+  "radius": 1700,
+  "credit": "assets/shanghai/south-suzhou-sources.html",
+  "notes": "WGS84 正射影像与 OSM 街道定位。码头机械构件按黄浦区原工程图计量，第一加油站按原设计师总平面、剖面和照片描摹。树冠遮挡的步道、花池和小构件按可辨岸线估读；所有高度已换算到游戏水面基准。",
+  "sources": [
+    [
+      "黄浦区政府 · 外滩源站点工程，附图3总平面、4至6断面",
+      "https://www.shhuangpu.gov.cn/uploadfile/67599CC43F7943489FF0B4AEA5318F80_%E5%85%AC%E7%A4%BA_1.pdf#page=54"
+    ],
+    [
+      "同济大学 · 原作设计工作室中石化一号加油站作品",
+      "https://caup-lab.tongji.edu.cn/88/07/c23526a296967/page.htm"
+    ],
+    [
+      "原作工作室供图 · 现场、轴测、底层及二层平面、剖面",
+      "https://www.gooood.cn/suhe-zhe-renovation-of-no-1-sinopec-gas-station-china-by-tjad-original-design-studio.htm"
+    ],
+    [
+      "上海市规划资源局 · 漫步苏州河畔的体验",
+      "https://ghzyj.sh.gov.cn/tpxw/20200817/673ed6835101409b939707c5451f8be3.html"
+    ],
+    [
+      "上海市文旅推广网 · 南岸沿河景观实拍",
+      "https://www.meet-in-shanghai.net/en/guide/strolling-along-the-south-bank-of-the-suzhou-creek-280201/"
+    ],
+    [
+      "新民晚报 · 外滩源码头实地调查",
+      "https://paper.xinmin.cn/html/xmwb/2025-04-21/6/209998.html"
+    ],
+    [
+      "上海市绿化和市容管理局 · 苏州河两岸照明方案，报批稿",
+      "https://lhsr.sh.gov.cn/cmsres/63/636d378a0a1c4fef8055404d6de146b5/175809662d8b869d9659d520bb429e7b.pdf"
+    ],
+    [
+      "Esri World Imagery · 正射参照（图像未打包）",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ],
+    [
+      "OpenStreetMap 道路与建筑",
+      "https://www.openstreetmap.org/way/11629977"
+    ]
+  ]
+}

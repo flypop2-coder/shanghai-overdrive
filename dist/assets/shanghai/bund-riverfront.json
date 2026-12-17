@@ -1,0 +1,84 @@
+{
+  "id": "bund-riverfront",
+  "route": "bund-lujiazui",
+  "model": "bund-riverfront.glb",
+  "placement": [
+    0,
+    0,
+    0
+  ],
+  "excludeBuildingIds": [
+    "w440730276",
+    "w520214798"
+  ],
+  "landmarks": [
+    {
+      "name": "外滩信号台",
+      "address": "中山东二路1号",
+      "osm": "w440730276",
+      "anchorXZ": [
+        -781.289,
+        -1018.507
+      ],
+      "groundY": 0.53,
+      "dimensionsMeters": [
+        20.1,
+        49.8,
+        7.36
+      ],
+      "basis": "Mapped footprint, heritage records, published station height and exterior photos. Mast and its signal arms, elevated round balcony, stone and red-brick attached office and arched openings are separately modeled."
+    },
+    {
+      "name": "复星艺术中心",
+      "address": "中山东二路600号",
+      "osm": "w520214798",
+      "anchorXZ": [
+        -230.178,
+        -318.027
+      ],
+      "groundY": 0.18,
+      "roofRailY": 21.72,
+      "basis": "Mapped building footprint, operator floor heights and architect design. The three separately offset curtain tracks carry 225 tubes each. Tube lengths and curtain position represent one approximate static arrangement."
+    }
+  ],
+  "coordinates": "Game coordinates in metres. +X east, +Y up, +Z south. Building nodes already contain their world translations. Route station values based on the original published course are approximately 743 and 1635 m.",
+  "sources": [
+    {
+      "title": "OpenStreetMap signal station footprint",
+      "url": "https://www.openstreetmap.org/way/440730276"
+    },
+    {
+      "title": "Shanghai Municipal Administration of Culture and Tourism · 外滩信号台",
+      "url": "https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/bund-signal-station-264644/"
+    },
+    {
+      "title": "上观新闻 · 外滩信号台修缮",
+      "url": "https://www.shobserver.cn/sgh/detail?id=4090133"
+    },
+    {
+      "title": "Shanghai, 30 June 2024 (163).jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Shanghai,_30_June_2024_(163).jpg"
+    },
+    {
+      "title": "OpenStreetMap Fosun Foundation footprint",
+      "url": "https://www.openstreetmap.org/way/520214798"
+    },
+    {
+      "title": "Heatherwick Studio · Bund Finance Centre",
+      "url": "https://heatherwick.com/project/bund-finance-centre/"
+    },
+    {
+      "title": "Fosun Foundation Shanghai · architecture and floors",
+      "url": "https://www.fosunfoundation.com/en/fosun-foundation-shanghai"
+    },
+    {
+      "title": "上海复星艺术中心.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%A4%8D%E6%98%9F%E8%89%BA%E6%9C%AF%E4%B8%AD%E5%BF%83.jpg"
+    },
+    {
+      "title": "Fosun Art Center 6.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:Fosun_Art_Center_6.jpg"
+    }
+  ],
+  "credits": "OpenStreetMap contributors (ODbL) for building outlines. Original reconstruction from cited sources. Source photographs informed geometry and colours; no photo pixels are embedded in this GLB."
+}

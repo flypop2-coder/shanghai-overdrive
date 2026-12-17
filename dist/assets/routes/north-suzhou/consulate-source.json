@@ -1,0 +1,54 @@
+{
+  "title": "俄罗斯联邦驻上海总领事馆 · 黄浦路20号",
+  "sourceTitle": "Consulate-General of Russia in Shanghai",
+  "modelAuthor": "孙文琪",
+  "publisher": "jingjing-haili",
+  "source": "https://sketchfab.com/3d-models/consulate-general-of-russia-in-shanghai-d96a690feec4456f824a4476beea8f39",
+  "originalGLB": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-008/d96a690feec4456f824a4476beea8f39.glb",
+  "sourceSha256": "93b5b265f57d34b4e5bb6d0be248eebbfb0b8b7301588828adc6bcf0083c9886",
+  "sourcePublished": "2020-12-10",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Original 3D model by 孙文琪, published by jingjing-haili (Sketchfab). CC BY 4.0. Registration © OpenStreetMap contributors, ODbL 1.0.",
+  "sourceOutline": "https://www.openstreetmap.org/way/24476069",
+  "buildingReference": "https://www.meet-in-shanghai.net/cn/shanghai-cultural-relics-protection-unit/consulate-general-of-the-russian-federation-in-shanghai-719562/",
+  "replaces": [
+    24476069
+  ],
+  "registration": {
+    "rawObjXYToGameXZ": [
+      [
+        -0.09283226355947158,
+        -0.008081567143130667,
+        -896.158880510005
+      ],
+      [
+        -0.007925890639215623,
+        0.09465562990393689,
+        -2203.837917840775
+      ]
+    ],
+    "globalVerticalScale": 0.09408055059362695,
+    "rawBaseZ": 24.0,
+    "roofToMappedOutlineAreaIoU": 0.9383,
+    "reversedOrientationAreaIoU": 0.8451,
+    "roofAreaMetres2": 898.5,
+    "footprintAreaMetres2": 883.4,
+    "projectedContourHausdorffMetres": 2.58,
+    "courseLandmarkStationMetres": 0,
+    "mappedMinimumDistanceToRouteMetres": 29.8
+  },
+  "changes": "Cropped the original display plinth, reduced duplicate and sub-decimetre geometry by conservative vertex clustering and reconstructed crease normals. The nine source material assignments are preserved; the stone, roof, planting and glass are re-exposed for the game’s daylight, aligned the mansard roof and eastern wing to its registered footprint. The original polygonal dormers and roof dome remain 3D. The openly licensed complete original remains available at the download URL.",
+  "limits": "This is an artist-authored, named architectural model. Placement and scale align the roof to the map, and the wing orientation was checked against the public Shanghai 2024 city aerial image. Roof/dormer shapes and facade appearance are the author’s representation, not a current survey. No aerial imagery is embedded.",
+  "geometry": {
+    "originalTriangles": 491241,
+    "mobileTriangles": 83318,
+    "materials": 9,
+    "bytes": 2059452,
+    "sha256": "3cdf928a5ffb7a4189652fe4a70842a0fb5ae56bc9890017fe267762e22a239f",
+    "streamCell": [
+      -2,
+      -5
+    ]
+  }
+}

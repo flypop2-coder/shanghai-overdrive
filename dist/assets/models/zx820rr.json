@@ -1,0 +1,112 @@
+{
+  "vehicle": "张雪机车 820RR",
+  "variant": "ZXMOTO 820RR standard road model · factory red, 818.8cc inline-three",
+  "title": "张雪机车 820RR · 标准公路版",
+  "author": "沪上狂飙 · 三维制作",
+  "creator": "Shanghai Overdrive",
+  "source": "https://zxmoto.com.py/820rr/",
+  "authorUrl": "",
+  "modelOrigin": "original",
+  "license": "游戏原创模型",
+  "licenseUrl": null,
+  "attribution": "Original ZXMOTO 820RR standard-road reference reconstruction for Shanghai Overdrive. New bodywork, mechanical details, dashboard and materials by Shanghai Overdrive. The motorcycle and its trademarks belong to their respective owners.",
+  "assetType": "original-reference-reconstruction",
+  "referenceUrls": [
+    "https://zxmoto.com.py/820rr/",
+    "https://zxmotosg.com/model-detail-820rr.html?model=820rr",
+    "https://www.zxmoto.com.my/models/820rr/",
+    "https://car.autohome.com.cn/motorbike/pic/10211281"
+  ],
+  "wheelCount": 2,
+  "paintMaterials": [
+    "ZXMOTO Race Red"
+  ],
+  "headlightMaterials": [
+    "White headlamp LED",
+    "Position cool LED"
+  ],
+  "taillightMaterials": [
+    "Red tail lens",
+    "Red tail LED"
+  ],
+  "changes": [
+    "按红色 820RR 标准公路版的侧视与斜前方厂家照片重建油箱肩线、前整流罩、分层前灯、中央冲压进气口、折角翼片与成对带深度的侧通风口。",
+    "按零件特写制作前灯反光碗、U 形灯带、后视镜内置转向灯、带双镂空的上联板、无钥匙按钮、ABS 齿圈、前制动卡钳、双座缝线，以及副座两侧贯通的尾部风道。",
+    "右侧原厂上扬排气采用多面铝合金套筒、碳纤维端盖与排气阀连杆。车架、链传动、后轴调节块、半热熔胎纹、两组轮轴和车手接触点均可用于游戏。",
+    "油箱与漆面保留高精度法线，内嵌原创碳纤维及座垫法线图、车身字样、TFT 显示图。照片用于比对轮廓与部件，没有嵌入参考照片。"
+  ],
+  "id": "zx820rr",
+  "front": "-Z",
+  "up": "+Y",
+  "units": "meters",
+  "dimensionsMeters": {
+    "length": 2.05,
+    "widthIncludingMirrors": 0.745,
+    "height": 1.16
+  },
+  "manufacturerDimensionsMeters": {
+    "length": 2.05,
+    "width": 0.745,
+    "height": 1.16
+  },
+  "wheelbaseMeters": 1.421,
+  "wheelNodes": [
+    "Wheel_F",
+    "Wheel_R"
+  ],
+  "steeringNodes": [
+    "Axle_F"
+  ],
+  "wheelSpinAxis": "X",
+  "wheelRadiusMeters": 0.2996,
+  "rearWheelRadiusMeters": 0.3206,
+  "triangles": 155432,
+  "materials": 62,
+  "embeddedTextures": 4,
+  "bytes": 3103724,
+  "riderFit": {
+    "seat": [
+      0.0,
+      0.8149,
+      0.318
+    ],
+    "grip": [
+      0.2842,
+      0.8459,
+      -0.46
+    ],
+    "foot": [
+      0.194,
+      0.3615,
+      0.149
+    ]
+  },
+  "driverEye": [
+    0.0,
+    1.3582,
+    -0.102
+  ],
+  "revision": "2026-12-road-bodywork",
+  "referenceMeasurements": {
+    "wheelbaseRangeMeters": [
+      1.419,
+      1.423
+    ],
+    "nominalSeatHeightMeters": 0.825,
+    "frontTire": "120/70 ZR17",
+    "rearTire": "190/55 ZR17",
+    "frontDiscDiameterMeters": 0.32,
+    "rearDiscDiameterMeters": 0.22
+  },
+  "referenceAssetReview": [
+    {
+      "url": "https://www.nexprint.com/en/models/G0758954",
+      "finding": "Published 119.28 MB STL/3MF print model. The download flow requires a signed-in account. The preview includes a paddock stand."
+    },
+    {
+      "url": "https://metaworldos.com/en/game-assets/deathchase-3d-vermilion_820rr",
+      "finding": "The game asset is marked proprietary and its collection depicts the number 74 WorldSSP competition motorcycle."
+    }
+  ],
+  "sha256": "75910324ed5a8008ebf8f58c33d7795bdd2c175cc8d951fce7de4b973006adaf"
+}

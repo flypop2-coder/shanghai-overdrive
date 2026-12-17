@@ -1,0 +1,182 @@
+{
+  "uniqueWaysAcrossDistricts": {
+    "sourceCentrelineKm": 13671.776,
+    "matchingPaintedCentrelineKm": 13671.527,
+    "waysWithWholeCentrelineMatched": 57092,
+    "verifiedFieldAlignments": {
+      "1074537484": {
+        "unmatchedSourceMetres": 249.38,
+        "surveyedMetres": 335.61,
+        "register": "gaohang-parcel-access.json"
+      }
+    },
+    "motorWays": 57093,
+    "motorWaysWithPaintedGeometry": 57093,
+    "eligiblePublicGroundWays": 35062,
+    "publicGroundWaysWithNavigableSection": 32336
+  },
+  "snapshot": "2026-11-29",
+  "method": "Way counts include highways and service roads. Lengths are clipped to district polygons. Painted coverage requires a city tile motor ribbon with the same OSM ID or a recorded identical same-grade axis and a centreline within 1.35 m; race-course geometry has its own registration. The eligible public ground-way counts also include the verified road bridges and approach ramps. Navigable coverage counts a way when at least one section is in the local or main graph. Lengths and unique IDs use the union of the six boundaries, including Lujiazui only once. A whole centreline match allows up to 0.1 m of quantisation at its ends. Pavement data includes separately rendered bridge and tunnel alignments. A way can cross two district rows.",
+  "districts": {
+    "徐汇区": {
+      "motorWays": 3528,
+      "motorWaysWithPaintedGeometry": 3528,
+      "sourceCentrelineKm": 662.221,
+      "matchingPaintedCentrelineKm": 662.221,
+      "waysWithWholeCentrelineMatched": 3528,
+      "verifiedFieldAlignments": {},
+      "eligiblePublicGroundWays": 1963,
+      "publicGroundWaysWithNavigableSection": 1774,
+      "remainingPublicGroundWaysByReason": {
+        "noSignedEntranceAndReturnThroughCheckedRoads": 72,
+        "insufficientVehicleClearance": 6,
+        "noEligiblePairsAfterBarrierAccessAndSurfaceChecks": 8,
+        "noCheckedConnectionToAnExistingGate": 99,
+        "noNavigableSectionAfterFinalGateAndTurnChecks": 4
+      }
+    },
+    "陆家嘴街道": {
+      "motorWays": 1085,
+      "motorWaysWithPaintedGeometry": 1085,
+      "sourceCentrelineKm": 152.219,
+      "matchingPaintedCentrelineKm": 152.219,
+      "waysWithWholeCentrelineMatched": 1085,
+      "verifiedFieldAlignments": {},
+      "eligiblePublicGroundWays": 479,
+      "publicGroundWaysWithNavigableSection": 420,
+      "remainingPublicGroundWaysByReason": {
+        "noSignedEntranceAndReturnThroughCheckedRoads": 47,
+        "unresolvedViaWayOrNativeRouteRestriction": 12
+      }
+    },
+    "黄浦区": {
+      "motorWays": 3100,
+      "motorWaysWithPaintedGeometry": 3100,
+      "sourceCentrelineKm": 430.916,
+      "matchingPaintedCentrelineKm": 430.916,
+      "waysWithWholeCentrelineMatched": 3100,
+      "verifiedFieldAlignments": {},
+      "eligiblePublicGroundWays": 1469,
+      "publicGroundWaysWithNavigableSection": 1419,
+      "remainingPublicGroundWaysByReason": {
+        "noCheckedConnectionToAnExistingGate": 6,
+        "noSignedEntranceAndReturnThroughCheckedRoads": 41,
+        "insufficientVehicleClearance": 2,
+        "noEligiblePairsAfterBarrierAccessAndSurfaceChecks": 1
+      }
+    },
+    "浦东新区": {
+      "motorWays": 45437,
+      "motorWaysWithPaintedGeometry": 45437,
+      "sourceCentrelineKm": 11658.0,
+      "matchingPaintedCentrelineKm": 11657.75,
+      "waysWithWholeCentrelineMatched": 45436,
+      "verifiedFieldAlignments": {
+        "1074537484": {
+          "unmatchedSourceMetres": 249.38,
+          "surveyedMetres": 335.61,
+          "register": "gaohang-parcel-access.json"
+        }
+      },
+      "eligiblePublicGroundWays": 28463,
+      "publicGroundWaysWithNavigableSection": 26356,
+      "remainingPublicGroundWaysByReason": {
+        "noSignedEntranceAndReturnThroughCheckedRoads": 1151,
+        "insufficientVehicleClearance": 99,
+        "noCheckedConnectionToAnExistingGate": 765,
+        "noEligiblePairsAfterBarrierAccessAndSurfaceChecks": 46,
+        "noNavigableSectionAfterFinalGateAndTurnChecks": 30,
+        "unresolvedViaWayOrNativeRouteRestriction": 15,
+        "noMotorPavementWithUsableWidth": 1
+      }
+    },
+    "虹口区": {
+      "motorWays": 2311,
+      "motorWaysWithPaintedGeometry": 2311,
+      "sourceCentrelineKm": 379.962,
+      "matchingPaintedCentrelineKm": 379.962,
+      "waysWithWholeCentrelineMatched": 2311,
+      "verifiedFieldAlignments": {},
+      "eligiblePublicGroundWays": 1456,
+      "publicGroundWaysWithNavigableSection": 1314,
+      "remainingPublicGroundWaysByReason": {
+        "noCheckedConnectionToAnExistingGate": 67,
+        "noEligiblePairsAfterBarrierAccessAndSurfaceChecks": 13,
+        "noSignedEntranceAndReturnThroughCheckedRoads": 60,
+        "insufficientVehicleClearance": 2
+      }
+    },
+    "静安区": {
+      "motorWays": 2906,
+      "motorWaysWithPaintedGeometry": 2906,
+      "sourceCentrelineKm": 540.678,
+      "matchingPaintedCentrelineKm": 540.678,
+      "waysWithWholeCentrelineMatched": 2906,
+      "verifiedFieldAlignments": {},
+      "eligiblePublicGroundWays": 1828,
+      "publicGroundWaysWithNavigableSection": 1587,
+      "remainingPublicGroundWaysByReason": {
+        "noCheckedConnectionToAnExistingGate": 142,
+        "noSignedEntranceAndReturnThroughCheckedRoads": 82,
+        "noEligiblePairsAfterBarrierAccessAndSurfaceChecks": 13,
+        "unresolvedViaWayOrNativeRouteRestriction": 2,
+        "insufficientVehicleClearance": 2
+      }
+    }
+  },
+  "checkedExtract": {
+    "timestamp": "2026-11-28T21:20:38Z",
+    "sha256": "9f079fb85031e4cbcefb24f563fb0cef1e7393fe5bc2fd408f4b7669359f2802",
+    "reviewedOverlay": {
+      "baseTimestamp": "2026-11-28T21:20:38Z",
+      "baseSHA256": "d03b25e5fd711df3351aafb636ca672243745c0e5cc987296bc5ec1f75f9fd03",
+      "revisionTimestamp": "2026-12-04T21:21:30Z",
+      "revisionSHA256": "e57364e7259a38dbeecc53863ef0c5f4b38aa383fde4f645127c235c5ca08f53",
+      "wayRecords": 63,
+      "parcelWays": 12,
+      "register": "pudong-road-revisions.json"
+    }
+  },
+  "updatedExtract": {
+    "motorWays": 57119,
+    "wholeCentrelinesAtSameLayer": 57112,
+    "unmatchedKm": 1.51,
+    "unmatchedMetresByWay": {
+      "93869178": 326.49,
+      "93872627": 93.21,
+      "93874047": 450.87,
+      "226902646": 301.8,
+      "226902656": 33.76,
+      "226902657": 57.56,
+      "1074537484": 246.68
+    },
+    "usingSurveyedPhysicalLayers": {
+      "wholeCentrelinesAtSameLayer": 57115,
+      "unmatchedKm": 0.64,
+      "unmatchedMetresByWay": {
+        "226902646": 301.8,
+        "226902656": 33.76,
+        "226902657": 57.56,
+        "1074537484": 246.68
+      },
+      "sourceAndModelLayers": {
+        "93869178": [
+          0,
+          -1
+        ],
+        "93872627": [
+          0,
+          -1
+        ],
+        "93874047": [
+          0,
+          -1
+        ]
+      },
+      "register": "road-level-observations.json"
+    },
+    "method": "Source and scene centrelines are compared within the six-area union, on the same height layer and within 1.35 m, including previously drawn geometry retained after an OSM way split. A whole-way match allows up to 0.1 m at the ends. This checks geometry only.",
+    "timestamp": "2026-12-04T21:21:30Z",
+    "sha256": "e57364e7259a38dbeecc53863ef0c5f4b38aa383fde4f645127c235c5ca08f53"
+  }
+}

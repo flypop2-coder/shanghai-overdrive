@@ -1,0 +1,117 @@
+{
+  "id": "bund-chartered-bank",
+  "name": "麦加利银行大楼",
+  "address": "上海市黄浦区中山东一路18号",
+  "district": "Huangpu · the Bund",
+  "origin": [
+    -1044,
+    -1596
+  ],
+  "siteOsm": "w1196704498",
+  "arrival": {
+    "point": [
+      -993.87,
+      -1604.9
+    ],
+    "way": 448931481,
+    "course": "bund-lujiazui",
+    "street": "中山东一路"
+  },
+  "replaceIds": [
+    1196704498
+  ],
+  "buildings": [
+    {
+      "id": "w1196704498",
+      "name": "麦加利银行大楼",
+      "height": 28.1,
+      "ring": [
+        [
+          -1074.6,
+          -1600.3
+        ],
+        [
+          -1065.5,
+          -1572.8
+        ],
+        [
+          -1014.8,
+          -1587.7
+        ],
+        [
+          -1017.1,
+          -1617.5
+        ],
+        [
+          -1027.3,
+          -1616.3
+        ],
+        [
+          -1027.1,
+          -1614.0
+        ]
+      ]
+    }
+  ],
+  "walls": [
+    [
+      0,
+      28.1,
+      [
+        [
+          -1074.6,
+          -1600.3
+        ],
+        [
+          -1065.5,
+          -1572.8
+        ],
+        [
+          -1014.8,
+          -1587.7
+        ],
+        [
+          -1017.1,
+          -1617.5
+        ],
+        [
+          -1027.3,
+          -1616.3
+        ],
+        [
+          -1027.1,
+          -1614.0
+        ]
+      ],
+      []
+    ]
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap contributors · 独立建筑地面轮廓，ODbL",
+      "url": "https://www.openstreetmap.org/way/1196704498"
+    },
+    {
+      "title": "中山东一路 · 赛道所在南向车道",
+      "url": "https://www.openstreetmap.org/way/448931481"
+    },
+    {
+      "title": "ScareCriterion12 · 上海外滩麦加利银行旧址2021.jpg，CC BY-SA 4.0。已裁切与透视校正；改编纹理沿用原许可。",
+      "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9%E9%BA%A6%E5%8A%A0%E5%88%A9%E9%93%B6%E8%A1%8C%E6%97%A7%E5%9D%802021.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "title": "外滩18号修复建筑师 Kokaistudios · 实景及项目资料",
+      "url": "https://kokaistudios.com/zh/portfolio/bund-18.html"
+    },
+    {
+      "title": "业主上海久事置业 · 2024报告第22页建筑线稿",
+      "url": "https://www.jiushizy.com.cn/images/2024%E5%B9%B4%E4%B9%85%E4%BA%8B%E7%BD%AE%E4%B8%9A%E7%A4%BE%E4%BC%9A%E8%B4%A3%E4%BB%BB%E6%8A%A5%E5%91%8A.pdf#page=22"
+    },
+    {
+      "title": "已查阅社区模型目录：Chartered Bank Building，未用于本模型",
+      "url": "https://3dwarehouse.sketchup.com/model/6bcd752316f38d838c61fccf2b6e9b0/Chartered-Bank-Building-No-18-The-Bund-%E5%A4%96%E6%BB%A918%E5%8F%B7"
+    }
+  ],
+  "limits": "依据实景照片、街侧轮廓及图示重建。屋顶构件深度与侧后墙开间、楼高及窗内照明为估算，未取得竣工测绘或建筑师原始模型。"
+}

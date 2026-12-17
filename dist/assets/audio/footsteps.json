@@ -1,0 +1,372 @@
+{
+  "file": "footsteps.wav",
+  "revision": "0484912e1afb",
+  "sampleRate": 32000,
+  "clips": [
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 0,
+      "frames": 8400
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 8784,
+      "frames": 8400
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 17568,
+      "frames": 8400
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 26352,
+      "frames": 9184
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 35920,
+      "frames": 8480
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 44784,
+      "frames": 8800
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 53968,
+      "frames": 8480
+    },
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 62832,
+      "frames": 8480
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 71696,
+      "frames": 8000
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 80080,
+      "frames": 8000
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 88464,
+      "frames": 8000
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 96848,
+      "frames": 8400
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 105632,
+      "frames": 8000
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 114016,
+      "frames": 8080
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 122480,
+      "frames": 7920
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 130784,
+      "frames": 8000
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 139168,
+      "frames": 8240
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 147792,
+      "frames": 8240
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 156416,
+      "frames": 8240
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 165040,
+      "frames": 8320
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 173744,
+      "frames": 8320
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 182448,
+      "frames": 8240
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 191072,
+      "frames": 8320
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 199776,
+      "frames": 8320
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 208480,
+      "frames": 7520
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 216384,
+      "frames": 7520
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 224288,
+      "frames": 7440
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 232112,
+      "frames": 7600
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 240096,
+      "frames": 7440
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 247920,
+      "frames": 7520
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 255824,
+      "frames": 7520
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 263728,
+      "frames": 7520
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 271632,
+      "frames": 10144
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 282160,
+      "frames": 8560
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 291104,
+      "frames": 9920
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 301408,
+      "frames": 9360
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "left",
+      "startFrame": 311152,
+      "frames": 9200
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "side": "right",
+      "startFrame": 320736,
+      "frames": 8720
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 329840,
+      "frames": 7920
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 338144,
+      "frames": 7680
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 346208,
+      "frames": 7680
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 354272,
+      "frames": 8880
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "left",
+      "startFrame": 363536,
+      "frames": 7600
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "side": "right",
+      "startFrame": 371520,
+      "frames": 7520
+    }
+  ],
+  "sources": [
+    {
+      "surface": "asphalt",
+      "gait": "walk",
+      "title": "Footsteps",
+      "author": "artemditkovsky",
+      "url": "https://freesound.org/people/artemditkovsky/sounds/856942/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "asphalt",
+      "gait": "run",
+      "title": "running on the street",
+      "author": "launemax",
+      "url": "https://freesound.org/people/launemax/sounds/249923/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "paving",
+      "gait": "walk",
+      "title": "paving_11a_sneakers_walk.wav",
+      "author": "sturmankin",
+      "url": "https://freesound.org/people/sturmankin/sounds/273077/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "paving",
+      "gait": "run",
+      "title": "paving_11c_sneakers_run.wav",
+      "author": "sturmankin",
+      "url": "https://freesound.org/people/sturmankin/sounds/273115/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "grass",
+      "gait": "walk",
+      "title": "walk grass.wav",
+      "author": "taure",
+      "url": "https://freesound.org/people/taure/sounds/575320/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "surface": "grass",
+      "gait": "run",
+      "title": "run grass.wav",
+      "author": "taure",
+      "url": "https://freesound.org/people/taure/sounds/575317/",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sideBasis": "Each recording contains alternating footfalls. Left and right label complementary steps in the take for playback; the anatomical side of its first shoe was not specified."
+}

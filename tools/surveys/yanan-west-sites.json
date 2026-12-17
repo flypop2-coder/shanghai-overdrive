@@ -1,0 +1,327 @@
+{
+  "projection": "WGS84 121.496E, 31.226N; X east, Z south. All dimensions in metres.",
+  "commonSources": [
+    {
+      "name": "上海市测绘院 · 天地图上海 2026 年正射影像",
+      "url": "https://map4.shanghai-map.net/arcgis/rest/services/shyx2026/MapServer",
+      "use": "Level 18 in CGCS2000. Cross-check road-side limits, roofs, terrace setbacks and skylight locations. The high roofs have relief displacement; municipal pixels are not distributed."
+    },
+    {
+      "name": "Esri World Imagery",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "use": "Independent aerial reference, level 19. Check ground anchors against opposite apparent high-roof displacement."
+    },
+    {
+      "name": "上海市绿化和市容管理局 · 延安高架沿线景观照明方案与实施导则",
+      "url": "https://lhsr.sh.gov.cn/cmsres/47/47d40e75dc9f43afb9fc8fa1a5bdf488/c0450514c2a40f3bd24b3c89fb948ce3.pdf",
+      "use": "Normal-operation lighting and separate special-event proposals. PDF pages 15–17, 23–24, 67, 69, 74–75. An illustrated proposal is not a survey of occupied rooms."
+    }
+  ],
+  "sites": [
+    {
+      "id": "yanan-west-longemont",
+      "name": "上海龙之梦大酒店",
+      "street": "延安西路1116号 · 番禺路",
+      "origin": [
+        -6672.63,
+        1463.72
+      ],
+      "basis": {
+        "corner": [
+          -6672.85,
+          1414.81
+        ],
+        "u": [
+          -0.4879,
+          0.8729
+        ],
+        "v": [
+          0.8729,
+          0.4879
+        ]
+      },
+      "replaceIds": [
+        297874798
+      ],
+      "arrival": {
+        "point": [
+          -6723,
+          1459
+        ],
+        "street": "延安西路 · 番禺路"
+      },
+      "floors": [
+        {
+          "name": "酒店与办公主楼",
+          "floorsAboveGround": 53,
+          "height": 218,
+          "heightBasis": "Architectural top, including the sloping glazed crown",
+          "source": "https://www.skyscrapercenter.com/index.php/building/shanghai-longemont-hotel/1293",
+          "use": "Arquitectonica specifies 27 office levels below the hotel; the transfer, facade setbacks and crown are modeled separately."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Arquitectonica · Longemont Hotel and Office Tower",
+          "url": "https://arquitectonica.com/architecture/project/longemont-hotel-and-office-tower/",
+          "use": "Project architect. Four photographs, stepped silhouette, 27 office floors, two glass and spandrel treatments, diagonal night light."
+        },
+        {
+          "name": "上海龙之梦大酒店 · 官方网站",
+          "url": "https://www.thelongemonthotels.com/zh.html",
+          "use": "Current address, 53 storeys, street-side entrance and podium photographs."
+        },
+        {
+          "name": "CTBUH / Council on Vertical Urbanism · Shanghai Longemont Hotel",
+          "url": "https://www.skyscrapercenter.com/index.php/building/shanghai-longemont-hotel/1293",
+          "use": "218 m architectural top, 53 floors; independent daytime images including canopy."
+        },
+        {
+          "name": "上海长宁 · 延安高架常态与节庆实景",
+          "url": "https://www.shcn.gov.cn/col6988/20250923/1299108.html",
+          "use": "District landscape authority's 2025 images. The hotel is a lit landmark at the bend."
+        },
+        {
+          "name": "OpenStreetMap · 龙之梦大酒店",
+          "url": "https://www.openstreetmap.org/way/297874798",
+          "use": "Street-parallel 85.2 by 48.1 m envelope. Separate neighbouring Changfeng tower is retained."
+        }
+      ],
+      "accuracy": "建筑总高、地上层数和办公酒店的上下关系有资料记录。折面转折、入口、屋面板块和灯具分布按建筑师照片与航片复建，非逐窗实测。"
+    },
+    {
+      "id": "yanan-west-liu-haisu",
+      "name": "刘海粟美术馆",
+      "street": "延安西路1609号 · 凯旋路海粟绿地",
+      "origin": [
+        -7742.93,
+        1604.55
+      ],
+      "basis": {
+        "corner": [
+          -7742.93,
+          1604.55
+        ],
+        "u": [
+          1,
+          0
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "replaceIds": [
+        643013422
+      ],
+      "arrival": {
+        "point": [
+          -7734,
+          1649
+        ],
+        "street": "延安西路 · 海粟绿地"
+      },
+      "floors": [
+        {
+          "name": "新馆地上展览与办公层",
+          "floorsAboveGround": 4,
+          "floorsBelowGround": 2,
+          "source": "https://lhs-arts.org/tour/indoorMap",
+          "heightBasis": "Roof and soffit elevations estimated from the published elevation photographs and four floor plans; no published surveyed roof datum."
+        }
+      ],
+      "sources": [
+        {
+          "name": "刘海粟美术馆 · 各层平面图",
+          "url": "https://lhs-arts.org/tour/indoorMap",
+          "use": "Four above-ground floor layouts and front-door position; asymmetric gallery wings, central atrium, offices at rear."
+        },
+        {
+          "name": "刘海粟美术馆 · 馆长访谈",
+          "url": "https://lhs-arts.org/gallery/lectures/lecture-curator-zg/672786",
+          "use": "Confirmed creamy travertine panels and inspiration from Yellow Mountain rocks."
+        },
+        {
+          "name": "清华大学艺术博物馆学报 · 建筑正面实景",
+          "url": "https://www.artmuseum.tsinghua.edu.cn/xsyj/gk/201906/W020190605716223822257.pdf#page=49",
+          "use": "Glazed central entrance, sloping undersides, unequal projecting stone wings, landscaping and pavement from park."
+        },
+        {
+          "name": "刘海粟美术馆 · 场馆简介",
+          "url": "https://lhs-arts.org/gallery/introduction/survey",
+          "use": "New museum has six exhibition halls. Cross-check use and official location."
+        },
+        {
+          "name": "上海市政府 · 2026年临时光影投影",
+          "url": "https://www.shanghai.gov.cn/nw4411/20260608/d861c158b81a4cabbbfa1d5f4b851518.html",
+          "use": "Distinguish the special temporary blue projection from an ordinary evening."
+        },
+        {
+          "name": "OpenStreetMap · 美术馆轮廓",
+          "url": "https://www.openstreetmap.org/way/643013422",
+          "use": "Ground-plan registration; the two-level generic OSM tag is superseded by the museum's own four floor plans."
+        }
+      ],
+      "accuracy": "馆方平面和正射影像用于配准，四个地上楼层有图可核。悬挑分面、洞石排板、入口及其标高由实景估测。"
+    },
+    {
+      "id": "yanan-west-intl-trade",
+      "name": "上海国际贸易中心",
+      "street": "延安西路2201号 · 娄山关路",
+      "origin": [
+        -9161.4,
+        2406.0
+      ],
+      "basis": {
+        "corner": [
+          -9200.88,
+          2441.74
+        ],
+        "u": [
+          0.96246,
+          -0.27142
+        ],
+        "v": [
+          -0.27142,
+          -0.96246
+        ]
+      },
+      "replaceIds": [
+        356390610,
+        356390608
+      ],
+      "arrival": {
+        "point": [
+          -9188,
+          2456
+        ],
+        "street": "延安西路 · 娄山关路"
+      },
+      "floors": [
+        {
+          "name": "国贸中心主楼",
+          "floorsAboveGround": 35,
+          "height": 146.45,
+          "heightBasis": "Shanghai project supervision archive, architectural height. Nihon Sekkei lists 35 above ground and 3 underground, the supervision archive counts 37 above and 2 below; the current owner's published floor list ends at 35F.",
+          "source": "https://www.sitc.sh.cn/",
+          "use": "Offices on 3–28F and 29–34F after refurbishment, meeting rooms including 35F."
+        },
+        {
+          "name": "东侧附楼",
+          "floorsAboveGround": null,
+          "heightBasis": "Low exhibition wing referenced by project architect. Public elevation photography used for three principal facade divisions; does not certify an as-built floor count.",
+          "source": "https://www.nihonsekkei.co.jp/projects/2928/"
+        }
+      ],
+      "sources": [
+        {
+          "name": "日本設計 · 上海国際貿易センター",
+          "url": "https://www.nihonsekkei.co.jp/projects/2928/",
+          "use": "Architect's record and YKK photograph: 35 above-ground floors, glazed slab, recessed vertical corners, original separate exhibition building."
+        },
+        {
+          "name": "上海国际贸易中心 · 业主楼层图",
+          "url": "https://www.sitc.sh.cn/",
+          "use": "35F meeting floor, reconfigured upper offices, lower office floors, address. Governs the occupied-floor lighting model."
+        },
+        {
+          "name": "上海建设工程咨询行业协会 · 国贸中心工程档案",
+          "url": "https://www.scca.sh.cn/companyinfo.aspx?id=295",
+          "use": "146.45 m structural and mirror-glass curtain-wall project. Conflicting storey conventions are preserved in the survey."
+        },
+        {
+          "name": "OpenStreetMap · 主楼",
+          "url": "https://www.openstreetmap.org/way/356390610",
+          "use": "Matched address, square tower envelope and rotations checked against aerial and architect's photo."
+        },
+        {
+          "name": "OpenStreetMap · 东侧附楼",
+          "url": "https://www.openstreetmap.org/way/356390608",
+          "use": "Separate lower block east of the tower, situated within same parcel. Facing and linear roof confirmed on both aerials."
+        }
+      ],
+      "accuracy": "主楼按业主35F开放楼层与日本设计记录分格，监理146.45米为总高。附楼、屋顶屏风、反射玻璃分缝及内部使用分区依据公开照片和航片复建。"
+    },
+    {
+      "id": "yanan-west-shanghaimart",
+      "name": "上海世贸商城",
+      "street": "延安西路2299号 · 虹桥开发区",
+      "origin": [
+        -9492,
+        2482
+      ],
+      "basis": {
+        "corner": [
+          -9606,
+          2568.5
+        ],
+        "u": [
+          0.9649,
+          -0.2626
+        ],
+        "v": [
+          -0.2626,
+          -0.9649
+        ]
+      },
+      "replaceIds": [],
+      "siteOsmWay": 1473566353,
+      "officeOsmNode": 4744980224,
+      "arrival": {
+        "point": [
+          -9483,
+          2553
+        ],
+        "street": "延安西路 · 虹桥开发区"
+      },
+      "floors": [
+        {
+          "name": "上海世贸大厦",
+          "floorsAboveGround": 30,
+          "height": 141,
+          "source": "https://www.shanghaimart.com/en/Lease/lease_office.aspx",
+          "heightBasis": "CTBUH architectural height 141 m and 31 structural floors; property operator calls the uppermost office level 30F."
+        },
+        {
+          "name": "常年展贸中心与展览裙楼",
+          "floorsAboveGround": 11,
+          "source": "https://www.siud.com/upload/file/Investor_Simp/201411/LTN20141111240_C.pdf#page=88",
+          "use": "Year-round Mart 2–11F. Expo has 1–4F and 7F within this connected podium. One recorded first-floor hall is 8 m clear."
+        }
+      ],
+      "sources": [
+        {
+          "name": "上海世贸商城 · 办公及楼层导览",
+          "url": "https://www.shanghaimart.com/floor/floor_index.aspx",
+          "use": "Current podium uses up to 11F and 30F tower, main and auxiliary entrances."
+        },
+        {
+          "name": "上海世贸商城 · 展厅参数",
+          "url": "https://www.shanghaimart.com/Lease/lease_meeting.aspx",
+          "use": "High first-floor exhibit hall, 8 m height and split-level exhibition use."
+        },
+        {
+          "name": "上实城开 · 上海世贸商城物业估值报告",
+          "url": "https://www.siud.com/upload/file/Investor_Simp/201411/LTN20141111240_C.pdf#page=88",
+          "use": "11-storey exhibition podium, offices L13–L30, trade mart L2–L11, Expo 1–4F and 7F."
+        },
+        {
+          "name": "上实城开 · 物业全貌夜间实景",
+          "url": "https://www.siud.com/upload/file/Investor_En/20189/e_00563ar-20180904.pdf#page=25",
+          "use": "Reference photograph for light-grey long podium, glazed central entrance, west end tower and roof signage."
+        },
+        {
+          "name": "CTBUH / Council on Vertical Urbanism · Shanghai Mart",
+          "url": "https://www.skyscrapercenter.com/shanghai/shanghai-mart/9312/",
+          "use": "141 m architectural height and 31 structural floors; property use is indexed to the owner's 30F directory."
+        },
+        {
+          "name": "OpenStreetMap · 世贸商业宗地及办公入口",
+          "url": "https://www.openstreetmap.org/way/1473566353",
+          "use": "Land-use parcel and office node 4744980224; building perimeters are absent here in the November 2026 OSM extract and reconstructed independently."
+        }
+      ],
+      "accuracy": "宗地只有商用地边界与办公点位；塔楼、裙房、设备院和两条采光顶按两套航片与业主实景复建。办公及展贸楼层与塔高有独立记录，逐层室内开灯状况为使用情景。"
+    }
+  ]
+}

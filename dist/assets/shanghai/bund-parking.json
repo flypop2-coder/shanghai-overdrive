@@ -1,0 +1,152 @@
+{
+  "id": "bund-parking",
+  "name": "外滩停车库",
+  "district": "黄浦 · 外滩与苏州河",
+  "origin": [
+    0,
+    0
+  ],
+  "address": "中山东一路49号，延安东路口信号台东侧",
+  "approach": [
+    [
+      -782.37,
+      -987.26
+    ],
+    [
+      -767.73,
+      -1004.81
+    ],
+    [
+      -757.27,
+      -1016.1
+    ]
+  ],
+  "sources": [
+    {
+      "title": "OpenStreetMap contributors · 外滩停车场进口服务道路，三节点原始线形，ODbL 1.0",
+      "url": "https://www.openstreetmap.org/way/178412241"
+    },
+    {
+      "title": "OpenStreetMap contributors · 外滩停车库点位",
+      "url": "https://www.openstreetmap.org/node/1887593819"
+    },
+    {
+      "title": "Sevenoaks School Foundation · 华尔道夫酒店附近停车库，到达指南第1页的进口、花箱、收费岛和入口正对面电子屏近照",
+      "url": "https://foundation.sevenoaksschool.org/wp-content/uploads/sites/7/2024/11/Parking-Waldorf-Hotel-%E5%8D%8E%E5%B0%94%E9%81%93%E5%A4%AB%E9%85%92%E5%BA%97%E9%99%84%E8%BF%91%E5%81%9C%E8%BD%A6%E5%BA%93.pdf"
+    },
+    {
+      "title": "枫行视界，2019年自摄 · 49号门牌、禁令牌、入口的石材、收边和花箱侧面",
+      "url": "https://chejiahao.autohome.com.cn/info/3522250",
+      "images": [
+        "https://cjh2.autoimg.cn/youchuang/g2/M00/B2/AD/autohomecar__ChsEkFycpJuAFsi2AAFVaKawQcs76.jpeg",
+        "https://cjh2.autoimg.cn/youchuang/g2/M09/B2/AD/autohomecar__ChsEkFycpJuALUxjAAGsHYrPJJg79.jpeg"
+      ]
+    },
+    {
+      "title": "施玉青，2025年 · 外滩空箱式防汛墙人群荷载限值研究，图2、3、标准段现状及顶板梁网尺寸",
+      "url": "https://csdqyfh.ijournals.cn/csdqyfh/article/pdf/250039#page=2"
+    },
+    {
+      "title": "高德地图 · 外滩停车库进口 POI",
+      "url": "https://www.amap.com/place/B0FFGN6MHN"
+    },
+    {
+      "title": "上海市政府 · 外滩滨水区后续管理及空厢停车功能",
+      "url": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_397500.html"
+    },
+    {
+      "title": "上海市外滩风景区综合管理暂行规定第九条 · 空厢车库",
+      "url": "https://www.shanghai.gov.cn/xxzfgzwj/20210608/f92e05cdda3041dfbd6cfcf9950d38eb.html"
+    },
+    {
+      "title": "地下空间与工程学报 · 上海外滩综合改造，图4防汛空厢剖面",
+      "url": "https://dxkjxb.cqu.edu.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=10313"
+    },
+    {
+      "title": "Esri World Imagery · 顶视核对服务道路、平台及建筑相对位置",
+      "url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9"
+    },
+    {
+      "title": "上海市测绘院 · 影像上海2026，延安东路口四车道进口及江侧车行道边缘",
+      "url": "https://shanghai.tianditu.gov.cn/theme-image/index.html"
+    }
+  ],
+  "measurements": {
+    "photoPostedClearanceM": 1.9,
+    "estimatedClearWidthM": 7.1,
+    "apronKerb": {
+      "course": "bund-lujiazui",
+      "stationWorldXZ": [
+        [
+          773.376,
+          -773.2806,
+          -988.3994
+        ],
+        [
+          771,
+          -774.821,
+          -990.121
+        ],
+        [
+          769,
+          -776.1042,
+          -991.5632
+        ],
+        [
+          767,
+          -777.3677,
+          -992.9941
+        ],
+        [
+          765,
+          -778.6373,
+          -994.4104
+        ],
+        [
+          763,
+          -779.9009,
+          -995.8425
+        ],
+        [
+          760.65,
+          -781.3544,
+          -997.4995
+        ],
+        [
+          760.142,
+          -781.6577,
+          -997.8704
+        ]
+      ],
+      "reference": "tools/surveys/bund-road-markings.json · riverApproach.rows.left",
+      "riseLengthM": 8,
+      "note": "进口外缘按航片路缘裁切，服务道路中心线来自OSM。两侧翼宽和进库坡度依照片与游戏地形拟合。"
+    },
+    "typicalWallStudyM": {
+      "segmentLength": 21,
+      "boxWidth": [
+        12,
+        15.5
+      ],
+      "slabThickness": 0.18,
+      "crossBeam": [
+        0.35,
+        0.7
+      ],
+      "longitudinalBeam": [
+        0.25,
+        0.7
+      ],
+      "granitePavingThickness": 0.025
+    },
+    "colours": "两组不同日期的照片对照。外部为暖灰褐横缝门楣、奶白大板、蓝黑标牌、米金门牌、黄黑限高杆。电子屏及花卉以2024指南照片为参照。"
+  },
+  "limits": "进口限高来自实拍标牌。洞宽及门廊比例按照片估计。实测工程论文提供外滩空厢标准断面，未取得49号室内完整实测图。库内第一排车位、管线、电子屏画面、植物及局部梁位为据图重建；可沿进口原路驶出。标牌和材质均自行绘制，未嵌入来源照片。",
+  "bounds": [
+    -785.5819702148438,
+    -1072.7120361328125,
+    -740.4000244140625,
+    -986.8280029296875
+  ],
+  "sha256": "91b945515209077e0ca5a5cd89f5e05ac0f065ab3f52097ed65af3189ee67f4e"
+}
