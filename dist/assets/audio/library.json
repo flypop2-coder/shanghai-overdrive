@@ -7,12 +7,6 @@
     "method": "Measured engine-order resynthesis; independently generated audio.",
     "technicalSource": "https://cdn.ferrari.com/cms/network/media/pdf/CS_SF90XXStradale_SF90XXSpider_gbr.pdf",
     "rpmNote": "V8 最高 8,000 rpm，峰值功率 7,900 rpm",
-    "extraLinks": [
-      {
-        "title": "原厂发动机声学说明",
-        "url": "https://cdn.ferrari.com/cms/network/media/pdf/CS_SF90XXStradale_SF90XXSpider_gbr.pdf#page=3"
-      }
-    ],
     "file": "sf90-bank.wav",
     "sampleRate": 32000,
     "loopGuardFrames": 128,
@@ -61,7 +55,13 @@
         "frames": 47304
       }
     ],
-    "revision": "4cd3fb97eb5f"
+    "revision": "4cd3fb97eb5f",
+    "extraLinks": [
+      {
+        "title": "原厂发动机声学说明",
+        "url": "https://cdn.ferrari.com/cms/network/media/pdf/CS_SF90XXStradale_SF90XXSpider_gbr.pdf#page=3"
+      }
+    ]
   },
   "jesko": {
     "credit": "高转采用 Ricky Blackwell 与 Developed Films 的 Jesko Attack 实车加速录音，经滤波、校音和循环处理。低转依据科尼赛克原厂车载实录合成。 两只滚珠涡轮分别产生进气声，游戏在 LST 带油升挡时保留大部分增压。",
@@ -75,12 +75,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "attribution": "Koenigsegg Jesko Attack | USA Delivery by Ricky Blackwell with Developed Films (B-camera operator Hunter James). Creative Commons Attribution (CC BY). Mono downmix, recorded engine orders isolated using spectral filtering; time-warped to a stable reference pitch, gently levelled, high-pass filtered and crossfaded to loop.",
     "rpmNote": "V8 行驶红线 8,500 rpm",
-    "extraLinks": [
-      {
-        "title": "Jesko Attack 原厂动力总成",
-        "url": "https://www.koenigsegg.com/model/jesko-attack"
-      }
-    ],
     "file": "jesko-bank.wav",
     "sampleRate": 32000,
     "loopGuardFrames": 128,
@@ -126,7 +120,13 @@
         "frames": 46763
       }
     ],
-    "revision": "5e26ded10356"
+    "revision": "5e26ded10356",
+    "extraLinks": [
+      {
+        "title": "Jesko Attack 原厂动力总成",
+        "url": "https://www.koenigsegg.com/model/jesko-attack"
+      }
+    ]
   },
   "revuelto": {
     "credit": "低转用 Hungarian Supercar Spotters 的 Revuelto 冷启动实录，经剪辑和交叉淡化。加速与收油按兰博基尼原厂录音的频谱合成。",
@@ -188,13 +188,22 @@
     "revision": "43bc520f72b2"
   },
   "812": {
-    "technicalSource": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cs_ferrari_812_superfast_gbr.pdf",
+    "credit": "812 Superfast 同款实录。Pole Position Production 的车外行驶录音提供 1,450 和 2,520 rpm 的减速声。3,260 至 8,120 rpm 的加速和中高转减速来自 Olivier ParisSupercars 的车内录音。转速由录音频谱估算。",
+    "referenceUrl": "https://pole.se/product/ferrari-812-superfast-2018/",
+    "sourcePage": "https://sonniss.com/gameaudiogdc/",
+    "licenseUrl": "https://sonniss.com/gdc-bundle-license/",
+    "sourceTitle": "Ferrari 812 Superfast 2018",
+    "attribution": "2018 Ferrari 812 Superfast field recordings © Pole Position Production, licensed through the Sonniss #GameAudioGDC 2020 bundle. Adapted into seamless RPM loops for this game. Onboard Ferrari 812 Superfast recording by Olivier ParisSupercars, THE MONSTER!! 812 SUPERFAST !! DEMONIAC SOUND ON FRENCH ROAD!! (2019), CC BY 3.0. Cropped, folded to mono, order-filtered to reduce wind, retimed to reference RPM and crossfaded into seamless loops for the game.",
+    "method": "Model-specific, pitch-stabilised acceleration and deceleration loops. Passenger-seat drive anchors share a microphone perspective through the middle and upper rev range. The same recordings feed the race and garage player.",
+    "originalTakes": {
+      "t7": "Pole Position - Ferrari 812 Superfast 2018/Ferrari, 812, t7, Onbrd, Start, Idle, Steady, Blips, Off, Engine, Mix.wav",
+      "t2": "Pole Position - Ferrari 812 Superfast 2018/Ferrari, 812, t2, Ext, Medium, By, ORTF, CMC6.wav"
+    },
+    "recordingUrl": "https://pole.se/product/ferrari-812-superfast-2018/",
+    "bundle": "Sonniss GDC 2020 Game Audio Bundle, part 7 of 14",
+    "processing": "Mono, pitch stabilisation and crossfades. The two low-speed deceleration anchors use the steady engine orders and residual spectrum of the rolling exterior take.",
     "rpmNote": "V12 最高 8,900 rpm，峰值功率 8,500 rpm",
-    "referenceUrl": "https://www.youtube.com/watch?v=1VvvpB2ghUY",
-    "credit": "812 Superfast 怠速、低转与低转收油由 V12 点火阶次合成。中高转采用 Olivier ParisSupercars 的车内录音。",
-    "method": "Synthesized low bands and edited CC BY 3.0 onboard loops.",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-    "attribution": "Onboard Ferrari 812 Superfast recording by Olivier ParisSupercars, THE MONSTER!! 812 SUPERFAST !! DEMONIAC SOUND ON FRENCH ROAD!! (2019), CC BY 3.0. Cropped, folded to mono, order-filtered to reduce wind, retimed to reference RPM and crossfaded into seamless loops for the game.",
+    "technicalSource": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cs_ferrari_812_superfast_gbr.pdf",
     "extraLinks": [
       {
         "title": "车内加速与降转实录 · Olivier ParisSupercars",
@@ -211,17 +220,33 @@
     "bands": [
       {
         "name": "idle",
+        "kind": "recorded",
         "rpm": 945,
-        "kind": "synthesized",
+        "take": "t7",
+        "sourceSeconds": [
+          17.11571,
+          18.79507
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 93.94,
+        "crossfadeMs": 60,
         "firstFrame": 128,
-        "frames": 48762
+        "frames": 51472
       },
       {
         "name": "low",
+        "kind": "recorded",
         "rpm": 1640,
-        "kind": "synthesized",
-        "firstFrame": 49146,
-        "frames": 46829
+        "take": "t2",
+        "sourceSeconds": [
+          118.22745,
+          118.66741
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 163.3,
+        "crossfadeMs": 38,
+        "firstFrame": 51856,
+        "frames": 13259
       },
       {
         "name": "mid",
@@ -235,7 +260,7 @@
         "trackedOrder": 3,
         "measuredHz": 160.57,
         "crossfadeMs": 51,
-        "firstFrame": 96231,
+        "firstFrame": 65371,
         "frames": 14362
       },
       {
@@ -250,7 +275,7 @@
         "trackedOrder": 3,
         "measuredHz": 221.16,
         "crossfadeMs": 64,
-        "firstFrame": 110849,
+        "firstFrame": 79989,
         "frames": 27549
       },
       {
@@ -265,7 +290,7 @@
         "trackedOrder": 3,
         "measuredHz": 265.38,
         "crossfadeMs": 60,
-        "firstFrame": 138654,
+        "firstFrame": 107794,
         "frames": 19782
       },
       {
@@ -280,7 +305,7 @@
         "trackedOrder": 3,
         "measuredHz": 328.88,
         "crossfadeMs": 64,
-        "firstFrame": 158692,
+        "firstFrame": 127832,
         "frames": 21571
       },
       {
@@ -295,7 +320,7 @@
         "trackedOrder": 3,
         "measuredHz": 407.91,
         "crossfadeMs": 62,
-        "firstFrame": 180519,
+        "firstFrame": 149659,
         "frames": 22992
       },
       {
@@ -311,7 +336,7 @@
         "trackedOrder": 6,
         "measuredHz": 490.16,
         "crossfadeMs": 92,
-        "firstFrame": 203767,
+        "firstFrame": 172907,
         "frames": 34787
       },
       {
@@ -327,7 +352,7 @@
         "trackedOrder": 6,
         "measuredHz": 556.64,
         "crossfadeMs": 96,
-        "firstFrame": 238810,
+        "firstFrame": 207950,
         "frames": 35257
       },
       {
@@ -343,94 +368,176 @@
         "trackedOrder": 6,
         "measuredHz": 728.39,
         "crossfadeMs": 93,
-        "firstFrame": 274323,
+        "firstFrame": 243463,
         "frames": 31799
       },
       {
         "name": "coastcrawl",
-        "rpm": 1450,
+        "kind": "recorded",
         "role": "coast",
-        "kind": "synthesized",
+        "rpm": 1450,
+        "take": "t2",
+        "sourceSeconds": [
+          109.83694,
+          110.76994
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 142.06,
+        "crossfadeMs": 77,
         "steadyOrders": true,
         "periodSearch": 0.01,
-        "firstFrame": 306378,
-        "frames": 47669
+        "firstFrame": 275518,
+        "frames": 28546
       },
       {
         "name": "coastroad",
-        "rpm": 2520,
+        "kind": "recorded",
         "role": "coast",
-        "kind": "synthesized",
+        "rpm": 2520,
+        "take": "t2",
+        "sourceSeconds": [
+          126.12109,
+          126.81877
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 249.66,
+        "crossfadeMs": 72,
         "steadyOrders": true,
         "periodSearch": 0.01,
-        "firstFrame": 354303,
-        "frames": 48762
+        "firstFrame": 304320,
+        "frames": 20305
       }
     ],
-    "revision": "72600bbb4334"
+    "revision": "d48c22b9ff57"
   },
   "f488": {
+    "referenceUrl": "https://pole.se/product/ferrari-488-2016/",
+    "sourcePage": "https://sonniss.com/gameaudiogdc/",
     "technicalSource": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
+    "licenseUrl": "https://sonniss.com/gdc-bundle-license/",
+    "attribution": "2016 Ferrari 488 field recordings © 2017 Pole Position Production, licensed from the Sonniss #GameAudioGDC 2020 bundle. Mixed to mono, high-pass filtered, order-stabilised and crossfaded into RPM loops for the game.",
+    "originalTakes": {
+      "488-t5": "Pole Position - Ferrari 488 2016/ferrari_488_t5_ext_fast_up_reverse_away_twice_by_twice_CSS5.wav",
+      "488-t9": "Pole Position - Ferrari 488 2016/ferrari_488_t9_onbrd_drive_steady_RPMs_exhaust_left_RE50.wav"
+    },
+    "officialArchive": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part7of14.zip",
+    "calibration": "RPM is an acoustic estimate, not logged telemetry. t9 is a microphone at the left exhaust of a flat-plane twin-turbo V8. Its independent bank emits two pulses per revolution. EO2 and higher EO4, EO6 and EO8 harmonics were verified on the same continuous sweep; the sustained limiting region at 99.3–101.8 s has a bank pulse around 259 Hz (about 7,770 rpm). t5 near-standstill fundamentals at about 63.4 Hz (whole-engine EO4) and 126.8 Hz (EO8) give approximately 950 rpm. Only stabilised edited loops are intended for synchronization inside this game.",
+    "credit": "七段 488 GTB 实录来自 Pole Position Production 的车外和左排气近录，经稳频和交叉淡化，保留了双涡轮 V8 的低吼、满油门和收油音色。 两只双涡管涡轮随负载快速建立气流，收油时按先前积累的压力释放。",
     "rpmNote": "V8 峰值功率 8,000 rpm",
-    "referenceUrl": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
-    "credit": "488 GTB 使用按 V8 点火阶次合成的七段循环。",
-    "method": "Procedural engine-order synthesis.",
     "file": "f488-bank.wav",
     "sampleRate": 32000,
     "loopGuardFrames": 128,
     "bands": [
       {
         "name": "idle",
+        "kind": "recorded",
         "rpm": 950,
-        "kind": "synthesized",
+        "take": "488-t5",
+        "sourceSeconds": [
+          22.11309,
+          23.58206
+        ],
+        "trackedOrder": 8,
+        "measuredHz": 126.25,
+        "crossfadeMs": 76,
+        "repairTransients": true,
         "firstFrame": 128,
-        "frames": 48505
+        "frames": 44453
       },
       {
         "name": "lower",
+        "kind": "recorded",
         "rpm": 2020,
-        "kind": "synthesized",
-        "firstFrame": 48889,
-        "frames": 45624
+        "take": "488-t9",
+        "sourceSeconds": [
+          0.14309,
+          0.69413
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 127.87,
+        "crossfadeMs": 52,
+        "repairTransients": true,
+        "firstFrame": 44837,
+        "frames": 14710
       },
       {
         "name": "low",
+        "kind": "recorded",
         "rpm": 3060,
-        "kind": "synthesized",
-        "firstFrame": 94769,
-        "frames": 47686
+        "take": "488-t9",
+        "sourceSeconds": [
+          4.21226,
+          5.10005
+        ],
+        "trackedOrder": 8,
+        "measuredHz": 411.7,
+        "crossfadeMs": 68,
+        "firstFrame": 59803,
+        "frames": 26354
       },
       {
         "name": "mid",
+        "kind": "recorded",
         "rpm": 4570,
-        "kind": "synthesized",
-        "firstFrame": 142711,
-        "frames": 47055
+        "take": "488-t9",
+        "sourceSeconds": [
+          11.90083,
+          13.31273
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 304.88,
+        "crossfadeMs": 65,
+        "firstFrame": 86413,
+        "frames": 42856
       },
       {
         "name": "high",
+        "kind": "recorded",
         "rpm": 6280,
-        "kind": "synthesized",
-        "firstFrame": 190022,
-        "frames": 47694
+        "take": "488-t9",
+        "sourceSeconds": [
+          24.57186,
+          26.03471
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 417.99,
+        "crossfadeMs": 64,
+        "firstFrame": 129525,
+        "frames": 44636
       },
       {
         "name": "top",
+        "kind": "recorded",
         "rpm": 7610,
-        "kind": "synthesized",
-        "firstFrame": 237972,
-        "frames": 47432
+        "take": "488-t9",
+        "sourceSeconds": [
+          98.28111,
+          99.14871
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 762.97,
+        "crossfadeMs": 53,
+        "firstFrame": 174417,
+        "frames": 26240
       },
       {
         "name": "coast",
+        "kind": "recorded",
         "rpm": 5050,
+        "take": "488-t9",
+        "sourceSeconds": [
+          35.36799,
+          36.33809
+        ],
+        "trackedOrder": 2,
+        "measuredHz": 166.95,
+        "crossfadeMs": 64,
         "role": "coast",
-        "kind": "synthesized",
-        "firstFrame": 285660,
-        "frames": 47145
+        "firstFrame": 200913,
+        "frames": 29648
       }
     ],
-    "revision": "84c478d91485"
+    "revision": "f290fe134248"
   },
   "gt3": {
     "credit": "游戏按 992 GT3 RS 的自然吸气进气声和 9,000 rpm 红线播放，合成声库采用同系 991.1 GT3 实录的阶次参考。低转收油取自 Marchettino 行驶录音（约 2,500 rpm），高转加速参考 David Mazary 的赛道录音。",
@@ -687,12 +794,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
     "attribution": "McLaren P1, engine and exhaust sound by Alfisti J (2018), CC BY 3.0. Single-car idle isolated from show-floor ambience, order-tracked, resampled, filtered and crossfaded.",
     "originalVideo": "https://www.youtube.com/watch?v=M1xuT1ue10c",
-    "extraLinks": [
-      {
-        "title": "迈凯伦 P1 原厂动力说明",
-        "url": "https://www.prnewswire.com/news-releases/mclaren-automotive-announces-powertrain-for-the-mclaren-p1-192043171.html"
-      }
-    ],
     "file": "p1-bank.wav",
     "sampleRate": 32000,
     "loopGuardFrames": 128,
@@ -753,7 +854,13 @@
         "frames": 47819
       }
     ],
-    "revision": "7412eb9cee11"
+    "revision": "7412eb9cee11",
+    "extraLinks": [
+      {
+        "title": "迈凯伦 P1 原厂动力说明",
+        "url": "https://www.prnewswire.com/news-releases/mclaren-automotive-announces-powertrain-for-the-mclaren-p1-192043171.html"
+      }
+    ]
   },
   "veyron": {
     "credit": "怠速按 yd222 的 Vitesse 近录测量，负载音色参考 Jason Cammisa 拍摄的 1,200 马力 Vitesse。用低频脉冲、密集点火与四涡轮进气表现负载变化。 四只涡轮并行建立气流，W16 收油后的进气声随余压逐渐衰减。",
@@ -1152,9 +1259,9 @@
         "trackedOrder": 12,
         "measuredHz": 145.13,
         "crossfadeMs": 96,
-        "repairTransients": true,
         "firstFrame": 128,
-        "frames": 42729
+        "frames": 42729,
+        "repairTransients": true
       },
       {
         "name": "lower",
@@ -1379,12 +1486,6 @@
     "referenceLabel": "Chiron 0–400–0 km/h 原厂影片",
     "technicalSource": "https://bugatti-newsroom.imgix.net/66703700d9bf8f4b7ce9211c/211122_BU_Chiron%20ENG.pdf",
     "rpmNote": "1,500 PS，W16 峰值功率转速 6,700 rpm",
-    "extraLinks": [
-      {
-        "title": "Chiron 原厂分段增压说明",
-        "url": "https://newsroom.bugatti.com/press-releases/geneva-international-motor-show-2016"
-      }
-    ],
     "file": "chiron-bank.wav",
     "sampleRate": 32000,
     "loopGuardFrames": 128,
@@ -1441,7 +1542,13 @@
         "frames": 46933
       }
     ],
-    "revision": "77c193be687b"
+    "revision": "77c193be687b",
+    "extraLinks": [
+      {
+        "title": "Chiron 原厂分段增压说明",
+        "url": "https://newsroom.bugatti.com/press-releases/geneva-international-motor-show-2016"
+      }
+    ]
   },
   "iron-man": {
     "credit": "装甲步音把实录的地面脚步、金属护甲拟音和伺服电机动作按左右靴着地时刻分层混合。掌心与战靴的电离推进声由游戏实时合成，随推力和爬升变化。",

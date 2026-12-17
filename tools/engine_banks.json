@@ -640,13 +640,22 @@
   },
   "812": {
     "creditInfo": {
-      "technicalSource": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cs_ferrari_812_superfast_gbr.pdf",
+      "credit": "812 Superfast 同款实录。Pole Position Production 的车外行驶录音提供 1,450 和 2,520 rpm 的减速声。3,260 至 8,120 rpm 的加速和中高转减速来自 Olivier ParisSupercars 的车内录音。转速由录音频谱估算。",
+      "referenceUrl": "https://pole.se/product/ferrari-812-superfast-2018/",
+      "sourcePage": "https://sonniss.com/gameaudiogdc/",
+      "licenseUrl": "https://sonniss.com/gdc-bundle-license/",
+      "sourceTitle": "Ferrari 812 Superfast 2018",
+      "attribution": "2018 Ferrari 812 Superfast field recordings © Pole Position Production, licensed through the Sonniss #GameAudioGDC 2020 bundle. Adapted into seamless RPM loops for this game. Onboard Ferrari 812 Superfast recording by Olivier ParisSupercars, THE MONSTER!! 812 SUPERFAST !! DEMONIAC SOUND ON FRENCH ROAD!! (2019), CC BY 3.0. Cropped, folded to mono, order-filtered to reduce wind, retimed to reference RPM and crossfaded into seamless loops for the game.",
+      "method": "Model-specific, pitch-stabilised acceleration and deceleration loops. Passenger-seat drive anchors share a microphone perspective through the middle and upper rev range. The same recordings feed the race and garage player.",
+      "originalTakes": {
+        "t7": "Pole Position - Ferrari 812 Superfast 2018/Ferrari, 812, t7, Onbrd, Start, Idle, Steady, Blips, Off, Engine, Mix.wav",
+        "t2": "Pole Position - Ferrari 812 Superfast 2018/Ferrari, 812, t2, Ext, Medium, By, ORTF, CMC6.wav"
+      },
+      "recordingUrl": "https://pole.se/product/ferrari-812-superfast-2018/",
+      "bundle": "Sonniss GDC 2020 Game Audio Bundle, part 7 of 14",
+      "processing": "Mono, pitch stabilisation and crossfades. The two low-speed deceleration anchors use the steady engine orders and residual spectrum of the rolling exterior take.",
       "rpmNote": "V12 最高 8,900 rpm，峰值功率 8,500 rpm",
-      "referenceUrl": "https://www.youtube.com/watch?v=1VvvpB2ghUY",
-      "credit": "812 Superfast 怠速、低转与低转收油由 V12 点火阶次合成。中高转采用 Olivier ParisSupercars 的车内录音。",
-      "method": "Synthesized low bands and edited CC BY 3.0 onboard loops.",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "attribution": "Onboard Ferrari 812 Superfast recording by Olivier ParisSupercars, THE MONSTER!! 812 SUPERFAST !! DEMONIAC SOUND ON FRENCH ROAD!! (2019), CC BY 3.0. Cropped, folded to mono, order-filtered to reduce wind, retimed to reference RPM and crossfaded into seamless loops for the game.",
+      "technicalSource": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/cs_ferrari_812_superfast_gbr.pdf",
       "extraLinks": [
         {
           "title": "车内加速与降转实录 · Olivier ParisSupercars",
@@ -658,84 +667,32 @@
         }
       ]
     },
-    "cylinders": 12,
-    "seed": 812,
-    "scatter": 0.74,
-    "breath": 0.22,
-    "raspLow": 315,
-    "raspHigh": 4200,
-    "pipeDelayMs": 2.34,
-    "spectra": [
-      {
-        "rpm": 950,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "3": -3,
-          "6": 0,
-          "9.0": -12,
-          "12": -12,
-          "18": -19,
-          "24": -23
-        }
-      },
-      {
-        "rpm": 3050,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "3": -6,
-          "6": 0,
-          "9.0": -12,
-          "12": -9,
-          "18": -16,
-          "24": -20
-        }
-      },
-      {
-        "rpm": 7950,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "3": -13,
-          "6": 0,
-          "9.0": -12,
-          "12": -5,
-          "18": -9,
-          "24": -13
-        }
-      }
-    ],
-    "overrun": {
-      "db": {
-        "0.5": -22,
-        "1": -16,
-        "3": -4,
-        "6": 0,
-        "9.0": -12,
-        "12": -13,
-        "18": -22,
-        "24": -26
-      }
-    },
-    "coastMeasurements": {
-      "coastcrawl": {
-        "flow": 0.17
-      },
-      "coastroad": {
-        "flow": 0.17
-      }
-    },
     "bands": [
       {
         "name": "idle",
+        "kind": "recorded",
         "rpm": 945,
-        "kind": "synthesized"
+        "take": "t7",
+        "sourceSeconds": [
+          17.11571,
+          18.79507
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 93.94,
+        "crossfadeMs": 60
       },
       {
         "name": "low",
+        "kind": "recorded",
         "rpm": 1640,
-        "kind": "synthesized"
+        "take": "t2",
+        "sourceSeconds": [
+          118.22745,
+          118.66741
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 163.3,
+        "crossfadeMs": 38
       },
       {
         "name": "mid",
@@ -846,127 +803,149 @@
       },
       {
         "name": "coastcrawl",
-        "rpm": 1450,
+        "kind": "recorded",
         "role": "coast",
-        "kind": "synthesized",
+        "rpm": 1450,
+        "take": "t2",
+        "sourceSeconds": [
+          109.83694,
+          110.76994
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 142.06,
+        "crossfadeMs": 77,
         "steadyOrders": true,
         "periodSearch": 0.01
       },
       {
         "name": "coastroad",
-        "rpm": 2520,
+        "kind": "recorded",
         "role": "coast",
-        "kind": "synthesized",
+        "rpm": 2520,
+        "take": "t2",
+        "sourceSeconds": [
+          126.12109,
+          126.81877
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 249.66,
+        "crossfadeMs": 72,
         "steadyOrders": true,
         "periodSearch": 0.01
       }
-    ]
+    ],
+    "measurement": "RPM is inferred acoustically without ECU or pedal telemetry. The low overrun anchors use two continuously descending sections of Pole Position t2. For the 2520-rpm anchor its full-engine sixth order falls through about 296 to 244 Hz, with matching bank and second harmonics. The remaining overrun anchors use three in-gear decelerations from the passenger microphone."
   },
   "f488": {
     "creditInfo": {
+      "referenceUrl": "https://pole.se/product/ferrari-488-2016/",
+      "sourcePage": "https://sonniss.com/gameaudiogdc/",
       "technicalSource": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
-      "rpmNote": "V8 峰值功率 8,000 rpm",
-      "referenceUrl": "https://www.ferrari.com/en-EN/auto/ferrari-488-gtb",
-      "credit": "488 GTB 使用按 V8 点火阶次合成的七段循环。",
-      "method": "Procedural engine-order synthesis."
-    },
-    "cylinders": 8,
-    "seed": 488,
-    "scatter": 0.74,
-    "breath": 0.22,
-    "raspLow": 315,
-    "raspHigh": 4200,
-    "pipeDelayMs": 2.34,
-    "spectra": [
-      {
-        "rpm": 950,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "2": -3,
-          "4": 0,
-          "6.0": -12,
-          "8": -12,
-          "12": -19,
-          "16": -23
-        }
+      "licenseUrl": "https://sonniss.com/gdc-bundle-license/",
+      "attribution": "2016 Ferrari 488 field recordings © 2017 Pole Position Production, licensed from the Sonniss #GameAudioGDC 2020 bundle. Mixed to mono, high-pass filtered, order-stabilised and crossfaded into RPM loops for the game.",
+      "originalTakes": {
+        "488-t5": "Pole Position - Ferrari 488 2016/ferrari_488_t5_ext_fast_up_reverse_away_twice_by_twice_CSS5.wav",
+        "488-t9": "Pole Position - Ferrari 488 2016/ferrari_488_t9_onbrd_drive_steady_RPMs_exhaust_left_RE50.wav"
       },
-      {
-        "rpm": 3050,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "2": -6,
-          "4": 0,
-          "6.0": -12,
-          "8": -9,
-          "12": -16,
-          "16": -20
-        }
-      },
-      {
-        "rpm": 7950,
-        "db": {
-          "0.5": -22,
-          "1": -16,
-          "2": -13,
-          "4": 0,
-          "6.0": -12,
-          "8": -5,
-          "12": -9,
-          "16": -13
-        }
-      }
-    ],
-    "overrun": {
-      "db": {
-        "0.5": -22,
-        "1": -16,
-        "2": -4,
-        "4": 0,
-        "6.0": -12,
-        "8": -13,
-        "12": -22,
-        "16": -26
-      }
+      "officialArchive": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part7of14.zip",
+      "calibration": "RPM is an acoustic estimate, not logged telemetry. t9 is a microphone at the left exhaust of a flat-plane twin-turbo V8. Its independent bank emits two pulses per revolution. EO2 and higher EO4, EO6 and EO8 harmonics were verified on the same continuous sweep; the sustained limiting region at 99.3–101.8 s has a bank pulse around 259 Hz (about 7,770 rpm). t5 near-standstill fundamentals at about 63.4 Hz (whole-engine EO4) and 126.8 Hz (EO8) give approximately 950 rpm. Only stabilised edited loops are intended for synchronization inside this game.",
+      "credit": "七段 488 GTB 实录来自 Pole Position Production 的车外和左排气近录，经稳频和交叉淡化，保留了双涡轮 V8 的低吼、满油门和收油音色。 两只双涡管涡轮随负载快速建立气流，收油时按先前积累的压力释放。",
+      "rpmNote": "V8 峰值功率 8,000 rpm"
     },
-    "coastMeasurements": {},
     "bands": [
       {
         "name": "idle",
+        "kind": "recorded",
         "rpm": 950,
-        "kind": "synthesized"
+        "take": "488-t5",
+        "sourceSeconds": [
+          22.11309,
+          23.58206
+        ],
+        "trackedOrder": 8,
+        "measuredHz": 126.25,
+        "crossfadeMs": 76,
+        "repairTransients": true
       },
       {
         "name": "lower",
+        "kind": "recorded",
         "rpm": 2020,
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          0.14309,
+          0.69413
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 127.87,
+        "crossfadeMs": 52,
+        "repairTransients": true
       },
       {
         "name": "low",
+        "kind": "recorded",
         "rpm": 3060,
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          4.21226,
+          5.10005
+        ],
+        "trackedOrder": 8,
+        "measuredHz": 411.7,
+        "crossfadeMs": 68
       },
       {
         "name": "mid",
+        "kind": "recorded",
         "rpm": 4570,
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          11.90083,
+          13.31273
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 304.88,
+        "crossfadeMs": 65
       },
       {
         "name": "high",
+        "kind": "recorded",
         "rpm": 6280,
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          24.57186,
+          26.03471
+        ],
+        "trackedOrder": 4,
+        "measuredHz": 417.99,
+        "crossfadeMs": 64
       },
       {
         "name": "top",
+        "kind": "recorded",
         "rpm": 7610,
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          98.28111,
+          99.14871
+        ],
+        "trackedOrder": 6,
+        "measuredHz": 762.97,
+        "crossfadeMs": 53
       },
       {
         "name": "coast",
+        "kind": "recorded",
         "rpm": 5050,
-        "role": "coast",
-        "kind": "synthesized"
+        "take": "488-t9",
+        "sourceSeconds": [
+          35.36799,
+          36.33809
+        ],
+        "trackedOrder": 2,
+        "measuredHz": 166.95,
+        "crossfadeMs": 64,
+        "role": "coast"
       }
     ]
   },
