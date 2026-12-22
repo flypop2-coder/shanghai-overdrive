@@ -28,6 +28,24 @@ export function shinRelief(side,x,y,z,weight,add){
   add('calfDepth',0,0,-.017*muscle*back);
 }
 
+// Follow each femur rather than a vertical cylinder. The medial head of
+// the quadriceps ends closer to the knee than the lateral head. Separate
+// the two hamstring insertions without moving the joint or the inseam.
+export function thighRelief({hip,knee,sign},x,y,z,weight,add){
+  const t=(y-knee.y)/(hip.y-knee.y);
+  if(t<=-.06||t>=.96)return;
+  const out=sign*(x-lerp(knee.x,hip.x,t)),depth=z-lerp(knee.z,hip.z,t);
+  const w=step(t,-.06,.13)*(1-step(t,.68,.96))*weight;
+  const front=step(depth,.008,.047),back=1-step(depth,-.048,.004);
+  const quad=bell((out-.016*t)/.041)*bell((t-.49)/.29);
+  const inner=bell((out+.032)/.031)*bell((t-.191)/.141);
+  const outer=bell((out-.052)/.035)*bell((t-.397)/.255);
+  const tendon=bell((out+.027-.046*t)/.016)*bell((t-.34)/.24);
+  const rear=(bell((out-.033)/.033)+.83*bell((out+.034)/.027))*bell((t-.523)/.304);
+  add('thighTone',sign*w*(.009*outer-.0038*inner)*step(out,-.055,.019),0,
+    w*(front*(.010*quad+.008*inner+.005*outer-.0042*tendon)-.008*back*rear));
+}
+
 // Correct the dressed carrier once, before borders and seams are cut.
 // This operation never changes hip, knee, ankle or shoulder joint positions.
 // Ratios use bind-space lengths, independent of footwear and player height.
@@ -37,8 +55,18 @@ export function refineCarrier(p,rig,arm,female){
     // neck. The carrier's original shoulder was cut like a padded jersey.
     const ax=Math.abs(p.x),dy=p.y-rig.Neck.y;
     const shoulder=step(ax,.075,.248)*bell((dy+.016)/.081);
-    p.y-=.023*shoulder;
+    p.y-=.028*shoulder+.019*bell((ax-.113)/.052)*step(dy,-.073,.023);
     p.x-=Math.sign(p.x)*.009*step(ax,.191,.243)*bell((dy+.016)/.067);
+  }
+  // Taper the forearm toward the scanned wrist without narrowing the
+  // elbow joint or changing the length of either link.
+  if(arm>.12){
+    const side=p.x<0?'Right':'Left',elbow=rig[side+'LowerArm'],wrist=rig[side+'Hand'];
+    const u=clamp((elbow.y-p.y)/(elbow.y-wrist.y),0,1);
+    const fall=step(arm,.12,.75)*step(p.y,wrist.y-.01,wrist.y+.085);
+    const amount=fall*((female?.16:.105)*bell((u-.45)/.35)+.056*bell((p.y-elbow.y-.1)/.13));
+    p.x+=amount*(lerp(elbow.x,wrist.x,u)-p.x);
+    p.z+=amount*(lerp(elbow.z,wrist.z,u)-p.z);
   }
   if(arm>.52)return;
   const sign=p.x<0?-1:1,s=sign<0?'Right':'Left',foot=rig[s+'Foot'],knee=rig[s+'LowerLeg'],hip=rig[s+'UpperLeg'];
@@ -52,12 +80,12 @@ export function refineCarrier(p,rig,arm,female){
     const rib=bell((u-.64)/.19)*underarm;
     const waist=bell((u-.36)/.18);
     const edge=step(Math.abs(x),.047,.178);
-    p.x-=x*mask*(.133*pelvis*edge+.064*thigh*edge+.028*rib-.032*waist);
+    p.x-=x*mask*(.133*pelvis*edge+.064*thigh*edge+.085*rib-.024*waist);
     const back=1-step(z,-.055,.011),front=step(z,.035,.116);
     // Blend the lumbar hollow into the sacrum. The clothed scan has a
     // folded waistband here, which otherwise creates an abrupt shelf.
-    p.z+=mask*(back*(.015*pelvis-.023*bell((u-.26)/.143))
-      -front*(.032*rib+.009*pelvis+.011*thigh+.015*bell((u-.20)/.13))-.0045*waist);
+    p.z+=mask*(back*(.018*pelvis-.033*bell((u-.26)/.168))
+      -front*(.049*rib+.009*pelvis+.011*thigh+.015*bell((u-.20)/.13))-.0045*waist);
   }
   const t=(p.y-foot.y)/(knee.y-foot.y);
   if(t<=0 || t>1.65)return;
@@ -126,6 +154,21 @@ export function trunkRelief(anatomy,x,y,z,weight,add){
   const back=(1-step(v,-.061,.02))*weight;
   const hollow=bell((h-.28)/.185);
   const blade=bell((h-.718)/.178)*bell((Math.abs(x)-.073)/.058);
+  // Lower rectus and obliques meet in a shallow V above the iliac
+  // crest. Anchor all relief to pelvis depth, away from arms and ribs.
+  const a=Math.abs(x-pelvis.x);
+  const abdominal=step(v,.016,.082)*weight*step(h,-.02,.11)*(1-step(h,.39,.54));
+  const midline=bell(a/.011)*bell((h-.283)/.19);
+  const rectus=bell((a-.035)/.033)*bell((h-.251)/.16);
+  const inguinal=bell((a-.025-.315*h)/.018)*bell((h-.165)/.128);
+  const oblique=bell((a-.103)/.035)*bell((h-.296)/.109);
+  add('abdomenTone',0,0,abdominal*(.0065*rectus-.0038*midline-.006*inguinal+.0045*oblique));
+  // Continuous sweep from the iliac crest to the back of the thigh.
+  const upper=bell((h-.005)/.156)*bell((a-.111)/.056);
+  const seat=bell((h+.133)/.174)*bell((a-.074)/.062);
+  const fold=bell((h+.318-.49*a)/.066)*bell((a-.069)/.056);
+  add('gluteTone',Math.sign(x-pelvis.x)*.004*upper*back,0,
+    back*(-.012*seat-.005*upper+.006*fold+.0028*bell(a/.019)*bell((h+.115)/.19)));
   add('lumbar',0,0,.020*hollow*back);
   add('scapula',x*.04*blade*back,0,-.015*blade*back);
   add('pelvicTilt',0,-.105*v*bell((h+.035)/.205)*weight,

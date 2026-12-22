@@ -159,6 +159,7 @@ export const fixtureLighting = `
     float trim=joint(course,.10,footprint)*.37 + joint(course,.042,footprint)*2.12;
     vec3 ink=wallAccent;
     if (show>.5) ink=mix(ink,theme,.17+.25*crest);
+    if (fixture==${fixtureIds.ifc}.) ink=mix(ink,vec3(1.,.71,.45),.43);
     float variation=.84+.16*sin(floor(course+.5)*1.9+seed);
     outgoingLight+=ink*trim*variation*smoothstep(.055,.11,rel);
     if (fixture==${fixtureIds.ifc}.) {

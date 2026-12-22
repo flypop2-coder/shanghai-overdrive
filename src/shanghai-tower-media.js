@@ -63,7 +63,30 @@ const strike = `
   #endif
 `;
 
+// Warm light thrown onto the inside cylinder from the five sky gardens
+// in build_shanghai_tower_shell.py. The office and hotel atlas remains
+// visible behind this soft fill. The second glass skin still occludes it.
+const gardens = `
+  float level=riverShowPosition.y;
+  vec4 metres=level-vec4(105.7,176.5,243.15,320.05);
+  vec4 falloff=metres*vec4(.091,.081,.071,.069);
+  float pool=dot(exp(-falloff*falloff),vec4(.16,.23,.32,.39));
+  float upper=(level-473.35)/14.;
+  pool+=.30*exp(-upper*upper);
+  float arc=.55;
+  #ifdef USE_EMISSIVEMAP
+    float angle=vEmissiveMapUv.x*18.849556+level*.0102;
+    arc=.38+.62*smoothstep(-.72,.77,cos(angle));
+  #endif
+  float screen=1.;
+  #ifdef USE_ROUGHNESSMAP
+    screen=mix(.15,1.,texelRoughness.r);
+  #endif
+  totalEmissiveRadiance+=vec3(.95,.805,.53)*pool*arc*screen;
+`;
+
 export const shanghaiTowerEffects = {
+  'inner-glass': gardens,
   'crown-media': crown,
   'spiral-light': strike,
   'outer-glass': strike,

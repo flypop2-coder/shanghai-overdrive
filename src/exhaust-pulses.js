@@ -46,7 +46,8 @@ function fluctuations(ctx, source, hz, q) {
 // Two exhaust banks reach the outlet with unequal strength. A positive
 // envelope (1 + .25 cos x)(1 + .85 cos 2x) gives two smooth puffs per
 // bank cycle. Modulate air, never mix this control oscillator into the sound.
-function exhaustFlow(ctx, crank, ignition, cylinders, air, hz, output) {
+function exhaustFlow(ctx, crank, ignition, cylinders, air, pipe, output) {
+  const [hz] = pipe.edge;
   const bank = cylinders / 2;
   const coefficients = [1, .35625, .85, .10625];
   const rms = Math.sqrt((1 + Math.hypot(...coefficients)**2)/2);
@@ -60,6 +61,16 @@ function exhaustFlow(ctx, crank, ignition, cylinders, air, hz, output) {
   jets.gain.value = 1/rms;
   gate.connect(jets.gain);
   air.connect(jets);
+  // Let the same uneven gas pulses excite the lower exhaust chamber.
+  // A broad resonance adds body without a second pitched oscillator.
+  const [center] = pipe.chamber;
+  const chamber = fluctuations(ctx,jets,center,1.45);
+  const body = ctx.createGain(), lowpass = ctx.createBiquadFilter();
+  lowpass.type = 'lowpass';
+  lowpass.frequency.value = center*2.2;
+  lowpass.Q.value = -3.01;
+  body.gain.value = 0;
+  chamber.connect(lowpass).connect(body).connect(output);
   const turbulence = fluctuations(ctx,jets,hz,.92);
   const level = ctx.createGain();
   level.gain.value = 0;
@@ -71,7 +82,7 @@ function exhaustFlow(ctx, crank, ignition, cylinders, air, hz, output) {
   rolloff.Q.value = -3.01;
   turbulence.connect(rolloff).connect(level).connect(output);
   gate.start(ignition);
-  return {gate,jets,turbulence,rolloff,level};
+  return {gate,jets,chamber,lowpass,body,turbulence,rolloff,level};
 }
 
 export class ExhaustPulses {
@@ -102,7 +113,7 @@ export class ExhaustPulses {
     // Slow crank-speed scatter and faster cycle-to-cycle pressure variation
     // run on the audio clock. Neither pattern repeats at the PCM loop seam.
     const random = ctx.createGain();
-    this.flow = exhaustFlow(ctx,crank,ignition,cylinders,random,pipe.edge[0],output);
+    this.flow = exhaustFlow(ctx,crank,ignition,cylinders,random,pipe,output);
     const slow = fluctuations(ctx,random,8,.8);
     const fast = fluctuations(ctx,random,56,.75);
     this.scatter = ctx.createGain();
@@ -132,13 +143,19 @@ export class ExhaustPulses {
     // Ease out of a loaded pull as the throttle closes. Shifts keep their
     // short cut, and a rolling engine brake retains a quieter pulse train.
     const idle = Math.max(0,1-rev/.21)**2 * (1-load);
-    const bright = opening*(.58 + .42*load);
+    // The outlet opens under hard acceleration before boost has fully built.
+    const bright = opening*(.32 + .68*load*(1.45-.45*load));
     target(this.low.level.gain,1-bright,now,.028);
     target(this.high.level.gain,bright,now,.028);
-    const pressure = .022 + .025*rev + .096*effort + .044*attack + .038*coast + .052*idle;
-    target(this.pressure.gain, pressure * .74**seal, now, .022 + .12*coast);
-    target(this.recording.gain, 1 - .18*effort - .06*coast - .09*idle, now, .024);
-    target(this.roughness.gain, .085 + .045*effort + .065*coast + .055*idle, now, .045);
+    // Balance the recorded idle against phase-locked bank pulses. A strong
+    // firing line in a cold-start loop can mask the alternating banks at
+    // warm idle. Leave the moving engine and overrun mix alone.
+    const idleMix = this.pipe.idleMix;
+    const pressure = .022 + .025*rev + .096*effort + .055*attack + .044*coast
+      + (idleMix?.pulse ?? .058)*idle;
+    target(this.pressure.gain, pressure * .74**seal, now, .022 + this.pipe.decay*coast);
+    target(this.recording.gain, 1 - .18*effort - .06*coast - (idleMix?.trim ?? .22)*idle, now, .024);
+    target(this.roughness.gain, .073 + .041*effort + .061*coast + .093*idle, now, .045);
     // Increase speed scatter in the crossover into the open pipe. At
     // steady high speed the crank settles but the outlet still breathes.
     const spread = .0028 + .006*(1-rev)**3 + .0018*coast
@@ -149,6 +166,9 @@ export class ExhaustPulses {
     // Use the same torque cut as the recordings. Never retrigger on a shift.
     const energy = load*(.13 + .87*opening) + .18*attack + .12*coast*rev;
     target(this.flow.level.gain, this.pipe.edge[1]*energy*.72**seal, now, coast > 0 ? this.pipe.decay : .024);
+    const body = .41*idle + load*(1.14-.26*rev) + .64*attack + .39*coast;
+    target(this.flow.body.gain, this.pipe.chamber[1]*body*.84**seal, now,
+      coast > 0 ? this.pipe.decay : .028);
   }
 
   stop(end) {

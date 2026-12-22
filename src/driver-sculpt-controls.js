@@ -31,12 +31,12 @@ export const SHAPE_GROUPS = [
   ['body','躯干',[
     ['stature','身高 (cm)'],['shoulders','肩宽'],['shoulderSlope','端肩程度'],['neckWidth','颈围'],
     ['chestWidth','胸廓宽度'],['chestDepth','胸廓厚度'],['waist','腰围'],
-    ['hips','胯宽'],['hipDepth','臀部厚度'],['build','体格'],
-    ['abdomen','腹部厚度'],['backWidth','背部宽度'],
+    ['hips','胯宽'],['hipDepth','臀部厚度'],['gluteTone','臀部线条'],['build','体格'],
+    ['abdomen','腹部厚度'],['abdomenTone','小腹线条'],['backWidth','背部宽度'],
   ]],
   ['body','腿型',[
-    ['legLength','腿长比例'],['legShape','膝位 · 内收至外展'],['legGap','两腿间距'],
-    ['thigh','大腿围'],['calf','小腿围'],['kneeContour','膝部轮廓'],['calfHeight','小腿肌峰高低'],
+    ['legLength','腿长比例'],['kneeHeight','膝盖高度'],['legShape','膝位 · 内收至外展'],['legGap','两腿间距'],
+    ['thigh','大腿围'],['thighTone','大腿肌线'],['calf','小腿围'],['kneeContour','膝部轮廓'],['calfHeight','小腿肌峰高低'],
     ['calfDepth','腿肚厚度'],['ankleWidth','脚踝宽度'],['achilles','跟腱轮廓'],
   ]],
   ['body','侧背',[
@@ -52,9 +52,10 @@ export const EXTRA_SHAPE_KEYS = SHAPE_GROUPS.flatMap(([, ,group])=>group.map(([k
 // A starting point on top of the registered portrait, deliberately kept away from
 // slider extremes so the reference face remains editable in either direction.
 export const WONYOUNG_SHAPE = Object.freeze({
-  faceWidth:.08,faceLength:.07,foreheadWidth:.04,cheekWidth:.19,cheekDepth:.15,
-  jaw:-.03,chinWidth:-.12,chinLength:.18,chinDepth:.04,eyeSpacing:-.16,
-  eyeWidth:.25,eyeOpen:.12,eyeTilt:.10,eyeDepth:-.04,browHeight:.08,browArch:.05,
-  nose:.06,bridgeHeight:.12,bridgeWidth:-.09,alarWidth:-.05,noseTip:.07,
-  mouthWidth:.40,mouthHeight:.34,upperLip:.08,lowerLip:.10,mouthCorner:.36,
+  faceWidth:-.125,faceLength:.115,foreheadWidth:.09,cheekWidth:-.065,cheekDepth:.065,
+  cheekRise:.14,temples:.06,jaw:-.19,jawAngle:.18,chinWidth:-.13,chinLength:.13,chinDepth:.11,
+  eyeSpacing:-.055,eyeWidth:.21,eyeOpen:.32,eyeTilt:.16,eyeDepth:.065,browHeight:.04,browArch:.07,
+  nose:-.045,noseLength:.065,bridgeHeight:.12,bridgeWidth:-.145,alarWidth:-.145,noseTip:.045,
+  mouthWidth:.045,mouthHeight:.14,upperLip:-.035,lowerLip:-.045,mouthCorner:.31,lipDepth:-.32,
+  crown:.25,occiput:.15,foreheadSlope:.095,skullWidth:-.065,mandible:.06,templeVolume:-.06,
 });

@@ -126,6 +126,7 @@ def main():
         minimum = running_band_min_rpm(info['bands'])
         bands, reference = {}, None
         targets = balance.pop(car, {})
+        mixes = {view: targets.pop(view+'Mix', {}) for view in ('exterior', 'cabin')}
         for band in info['bands']:
             # Some low-speed lift takes contain roadside ambience or a fall in
             # pitch. Play their stationary orders on the same crank as the
@@ -142,9 +143,22 @@ def main():
                 values['exteriorOrders'] = balance_orders(values['orders'], band['exteriorOrdersDb'])
             if 'cabinOrdersDb' in band:
                 values['orders'] = balance_orders(values['orders'], band['cabinOrdersDb'])
+            # Preserve the raw microphone readings for both paths. Bake sparse
+            # corrections in two-turn harmonic indices. The original energy
+            # and phase are retained when mixing either view.
+            for view, preset in mixes.items():
+                if band['name'] not in preset:
+                    continue
+                raw = values['exteriorOrders' if view == 'exterior' else 'orders']
+                mixed = balance_orders(raw, preset.pop(band['name']))
+                values[view+'TrimDb'] = {i+1: b-a for i, (a, b) in
+                                        enumerate(zip(raw, mixed)) if a != b}
             bands[band['name']] = values
             if band.get('role') != 'coast' and (reference is None or band['rpm'] > reference[0]):
                 reference = (band['rpm'],phases)
+        for view, preset in mixes.items():
+            if preset:
+                raise ValueError(f'Unknown {car} {view} bands: {list(preset)}')
         if targets:
             raise ValueError(f'Unknown {car} bands: {list(targets)}')
         result[car] = {'phases':reference[1], 'bands':bands}

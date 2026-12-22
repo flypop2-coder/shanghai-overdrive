@@ -24,9 +24,11 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
 
 | 外滩望陆家嘴 · 白天 | 外滩望陆家嘴 · 夜晚 |
 | :---: | :---: |
-| ![白天的黄浦江、东方明珠和陆家嘴三塔](docs/screenshots/lujiazui-day.jpg) | ![同一视角下的陆家嘴夜景](docs/screenshots/lujiazui-night.jpg) |
+| ![白天的黄浦江、东方明珠和陆家嘴三塔](docs/screenshots/lujiazui-day.jpg) | ![游船驶过东方明珠与陆家嘴滨江夜景](docs/screenshots/lujiazui-river-night.jpg) |
 | **世纪大道 · 金茂大厦北侧分流** | **豫园商城 · 九曲桥与湖心亭** |
 | ![世纪大道行车地图上的分流车道和匝道](docs/screenshots/jin-mao-map.jpg) | ![豫园九曲桥与周边步行路网](docs/screenshots/yuyuan-map.jpg) |
+
+陆家嘴的 34 栋建筑按[楼层资料](dist/assets/routes/lujiazui-storeys.html)调整了窗格和楼层分区。夜间可以对比[国金中心双塔](docs/screenshots/ifc-towers-night.jpg)的办公层与酒店层，也可以查看[调整前的滨江夜景](docs/screenshots/lujiazui-night.jpg)。
 
 在车库点「1936」，选一辆老式轿车驶过外白渡桥，或到隆茂栈码头看对岸的外滩。沿途街名可对照[《上海市街图》游戏复原版（4000 × 3874）](docs/screenshots/shanghai-1936.png)。
 
@@ -119,9 +121,13 @@ macOS 可双击本目录的“启动游戏.command”。启动器使用 Python 3
 
 城市道路、建筑轮廓与河岸采用 OpenStreetMap 地理数据。游戏根据 OSRM 路线绘制赛道。外滩与陆家嘴使用带 OSM 编号的楼座、建筑分部、内院和街道。外滩 22 幢历史建筑的沿江立面使用逐幢校正的实拍照片。陆家嘴的地标模型按实际坐标、尺度和朝向放置。缺少高度记录的楼房采用楼层或周边数据估算，部分窗面、照明及赛道路幅按游戏画面重建。两岸以外的街区采用 OpenFreeMap / OpenMapTiles 数据。Greg Zaal 拍摄的 Shanghai Bund 全景提供环境光。沿赛道每隔 240 米在车身高度采集的 52 处街景为车漆和车窗提供倒影，近处路灯按灯头的实际位置实时照亮经过的车辆。建筑原作、摄影署名、地图授权和可下载街区数据见游戏内“素材来源”和 dist/assets/shanghai/sources.html。
 
+## 车手外观
+
+在「车手外观」中选择预设，调整脸型、发型和服装。横向拖动可转动模型。上下拖动时，选「俯仰」可从不同角度观察，选「高度」可将视野移到脸部或鞋履。双指捏合可缩放。
+
 ## 试听与驾驶声浪
 
-[13 款超跑调校记录](tools/engine-sound-notes.md)列出了每辆车的听点、录音来源、同系车型参考和高转频段实测。
+[13 款超跑调校记录](tools/engine-sound-notes.md)列出了每辆车的听点、录音来源和高转频段实测。体验 LaFerrari 和 Revuelto 的新调校时，可在相同转速下切换追车和座舱视角，比较加速与收油时的排气声。
 
 车库的“试听声浪”会播放一次起步、全油门加速、松油与减速。比赛中，油门、转速、挡位和车轮速度实时驱动同一套声音。车内视角能听到更突出的进气声，附近的对手使用各自车型的声音并带有方位和多普勒变化。
 

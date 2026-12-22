@@ -33,7 +33,7 @@ function cutPortrait(actor,scan){
     }
     if(indices.length>begin)cropped.addGroup(begin,indices.length-begin,materialIndex);
   }
-  for(const key of ['position','normal','uv','_driverRest','_garment'])
+  for(const key of ['position','normal','uv','_driverRest','_garment','_fitScanRest'])
     if(g.attributes[key])cropped.setAttribute(key,g.attributes[key]);
   cropped.setIndex(indices);
   const posed=g.attributes.position.clone();
@@ -78,7 +78,7 @@ function cutPortrait(actor,scan){
 }
 const bodyKeys=SHAPE_GROUPS.filter(([area])=>area==='body').flatMap(([, ,fields])=>fields.map(([key])=>key));
 function portraitLook(a){
-  return {...a,outfit:appearanceScan(a)==='male-vest'||appearanceScan(a)==='cropped-trousers'?'street':'sport',
+  return {...a,outfit:'sport',
     shoes:'original',helmet:'none',hair:'scan',stature:0};
 }
 function releaseParts(parts){

@@ -63,6 +63,9 @@ const revResponses = {
 };
 
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
+// The free-rev limiter resumes injection at 99.2% of its stationary limit.
+const resumeRatio = .992, cutTarget = .92, cutRate = 2.7;
+const cutDuration = Math.log((1-cutTarget)/(resumeRatio-cutTarget))/cutRate;
 // Small installation and trim differences spread the blade tones in a hover.
 // These are game mix values. The public flight recording has no motor telemetry.
 const x2HoverTrim = [0.988, 1.009, 0.995, 1.017, 0.983, 1.004, 0.998, 1.006];
@@ -77,6 +80,8 @@ export class Powertrain {
     this.load = 0;
     this.fuelCut = 0;
     this.neutralCut = false;
+    this.refirePeriod = 0;
+    this.refireIn = 0;
     this.pedal = 0;
     this.regen = 0;
     this.speedKmh = 0;
@@ -141,9 +146,9 @@ export class Powertrain {
         // neutral above a car's stationary limiter while it is still moving.
         let cutSeconds = 0;
         while (remaining > 1e-8) {
-          const aim = this.neutralCut ? limit * .92 : target;
-          const boundary = this.neutralCut ? limit * .992 : limit;
-          const rate = this.neutralCut ? 2.7 : riseRate;
+          const aim = this.neutralCut ? limit * cutTarget : target;
+          const boundary = this.neutralCut ? limit * resumeRatio : limit;
+          const rate = this.neutralCut ? cutRate : riseRate;
           const crossing = Math.max(0, Math.log((aim - this.rpm) / (aim - boundary)) / rate);
           const elapsed = Math.min(crossing, remaining);
           if (this.neutralCut) cutSeconds += elapsed;
@@ -155,10 +160,18 @@ export class Powertrain {
           }
         }
         this.fuelCut = dt > 0 ? cutSeconds / dt : Number(this.neutralCut);
+        // A video frame can contain an entire cut and recovery. Give the
+        // audio clock the time of the next ignition, even between frames.
+        if (this.rpm >= resumeRatio * limit) {
+          this.refirePeriod = cutDuration + Math.log((target-limit*resumeRatio)/(target-limit))/riseRate;
+          this.refireIn = this.neutralCut
+            ? Math.log((this.rpm-limit*cutTarget)/(limit*(resumeRatio-cutTarget)))/cutRate
+            : cutDuration + Math.log((target-this.rpm)/(target-limit))/riseRate;
+        }
       }
     }
     const rise = dt > 0 ? (this.rpm - start) / (dt * acceleration) : 0;
-    this.freeRevEffort = clamp(rise, 0, 1) * clamp((.992 * limit - this.rpm) / (.06 * range), 0, 1);
+    this.freeRevEffort = clamp(rise, 0, 1) * clamp((resumeRatio * limit - this.rpm) / (.06 * range), 0, 1);
   }
   update(speed, pedal, braking, slipping, dt, reverse = speed < 0, neutral = false) {
     if (this.spec.armoredFlight) return this.updateThrusters(speed,braking || neutral ? 0 : pedal,dt);
@@ -188,6 +201,7 @@ export class Powertrain {
     }
     if (!neutral) this.neutralCut = false;
     this.fuelCut = 0;
+    this.refirePeriod = this.refireIn = 0;
     if (this.spec.directDrive) {
       if (!neutral) this.gear = reverse ? -1 : 1;
       const motorRpm = redline * Math.min(1, kmh / gearSpeeds[0]);

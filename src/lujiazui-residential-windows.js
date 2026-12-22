@@ -28,7 +28,15 @@ export function residentialWindowShader(shader, name) {
     diffuseColor.rgb=mix(vec3(wallLuma),diffuseColor.rgb,.48)*.56;
   `);
   const grid = maps[name];
-  if (!grid) return;
+  if (!grid) {
+    // One56 has a full non-repeating elevation. Preserve the native dark
+    // apartments and window positions. The bank sign is a separate material.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      #include <emissivemap_fragment>
+      totalEmissiveRadiance*=vec3(.56,.51,.46);
+    `);
+    return;
+  }
   const [bays, floors, col, row, peak, fraction] = grid;
   const linearPeak = ((peak/255 + .055) / 1.055) ** 2.4;
   // Different buildings and faces in a compound share the material. A

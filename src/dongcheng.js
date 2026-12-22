@@ -27,10 +27,8 @@ const facade={name:'东城路 · 华能蓝玻璃与世界金融大厦弧形幕�
   float shade=.91+.18*seed-.17*step(.58+.46*seed,f.y);
   float farField=smoothstep(.22,1.,length(width));
   diffuseColor.rgb*=mix(.48+.54*border*shade,.9,farField);
-  float lit=step(.678+.045*j,seed)*(1.-step(.963,seed));
-  vec3 tint=mix(vec3(.45,.69,.94),vec3(1.,.74,.44),fract(9.83*seed));
-  totalEmissiveRadiance+=evening*(lit*tint*mix(pane*border,.42,farField)*(.31+.54*seed)
-     +mix(vec3(.012,.026,.045),vec3(.007,.051,.059),j));
+  vec3 suites=districtRoom(109.+32.*j,0.,.24-.035*j,pane*border);
+  totalEmissiveRadiance+=evening*(suites+mix(vec3(.005,.009,.016),vec3(.004,.014,.017),j));
 `};
 function pane(r,a,b,y,Y,n,m,c,u=0,v=0){
   r.office.quad(pt(a,y),pt(b,y),pt(b,Y),pt(a,Y),linear(c),[[u,v],[u+n,v],[u+n,v+m],[u,v+m]]);
@@ -58,13 +56,16 @@ function energyTower(k,r){
     const F=(x,d)=>h(35.525+cos*x-sin*(18.51+d),-42.70+sin*x+cos*(18.51+d));
     const front=face%2===0;
     const base=face===2?.12:y;
-    const lo=face===2?1:6;
-    const tall=38-lo+1;
+    const lower=face===2?5:0;
+    function bay(a,b,cols,tone,u){
+      if(lower)pane(r,a,b,base,y,cols,lower,tone,u,1);
+      pane(r,a,b,y,roof,cols,33,tone,u,6);
+    }
     const bow=x=>front?2.54*(1-(x/8.16)**2):.12;
     const arc=i=>F(i,bow(i));
     for(let i=-8;i<8;i++){
       const a=arc(i),b=arc(i+1);
-      pane(r,a,b,base,roof,1,tall,i>=-4&&i<4?blue:light,i+8+face*22,lo);
+      bay(a,b,1,i>=-4&&i<4?blue:light,i+8+face*22);
       if(i%4===0||i===-1)k.tube(a,a,base,roof,.079,metal);
       k.beam(a,b,roof-.21,.29,.59,silver);
       if(front&&i>=-5&&i<5)for(let l=14;l<=17;l++){
@@ -75,11 +76,11 @@ function energyTower(k,r){
     }
     for(const side of [-1,1]){
       const at=x=>F(side*x,0);
-      pane(r,at(8),at(18.51),base,roof,6,tall,blue,face*7,lo);
+      bay(at(8),at(18.51),6,blue,face*7);
       for(const [a,b,d,colour]of [[8,9.32,.32,peach],[13.42,15.34,.22,rose],[17.57,18.55,.28,granite]])
         rib(k,at(a),at(b),base,roof,d,colour);
-      for(let i=0;i<tall;i++){
-        const Y=base+(roof-base)*i/tall;
+      for(let i=-lower;i<33;i++){
+        const Y=i<0?y+(y-base)*i/lower:y+pitch*i;
         k.beam(at(9.17),at(13.6),Y,.33,2.03,rose);
         k.beam(at(9.19),at(13.59),Y+1.85,.45,.21,peach);
       }
@@ -100,7 +101,8 @@ function energyTower(k,r){
   for(const [width,base,top]of [[8.19,156.26,164.3],[4.11,164.21,176.44]]){
     const ring=h.rect(35.525-width,-42.7-width,35.525+width,-42.7+width);
     edges(ring,(a,b)=>{
-      pane(r,a,b,base,top,6,3,0x468396);
+      // The two lanterns support the mast above floor 38.
+      k.face(r.mirror,a,b,base,top-base,0x468396);
       k.tube(a,a,base,top+1.24,.28,rose);
       sloped(k,a,mix(a,b,.5),top-1.72,top-1.72,top-1.09,top+1.16,peach);
       sloped(k,mix(a,b,.5),b,top-1.72,top-1.72,top+1.16,top-1.09,granite);
@@ -288,18 +290,18 @@ function worldTower(k,r){
     const face=i>0&&i<24;
     const step=end?4:Math.max(0,Math.ceil((Math.abs(12.5-i)-6)*.72));
     const depth=i<25?step:Math.max(0,Math.ceil((Math.abs(i-(n+25)/2)-9)*.71));
-    const cap=top-Math.min(4,depth)*pitch;
+    const setback=Math.min(4,depth),cap=top-setback*pitch;
     const glass=end?0x286577:face?emerald:jade;
     const count=Math.max(1,Math.round(len(a,b)/1.51));
-    const lo=face?.14:base;
     if(!face)k.face(r.mirror,a,b,.12,base-.12,0x2c515b);
-    if(face && i>=9&&i<=15){
-      pane(r,a,b,base,cap,count,(cap-base)/pitch,glass,u,81);
-    }else pane(r,a,b,lo,cap,count,(cap-lo)/pitch,glass,u,lo===base?81:80);
+    // Keep the double-height entrance as a single storey. The returned
+    // windows at each setback continue the same 42 upper courses.
+    if(face && (i<9||i>15))pane(r,a,b,.14,base,count,1,glass,u,80);
+    pane(r,a,b,base,cap,count,42-setback,glass,u,81);
     const A=mix(a,centre,.21),B=mix(b,centre,.21);
     if(cap<top){
       k.solid.quad(pt(a,cap),pt(b,cap),pt(B,cap),pt(A,cap),linear(metal));
-      pane(r,A,B,cap,top,count,depth,navy,u,124);
+      pane(r,A,B,cap,top,count,setback,navy,u,123-setback);
       k.face(r.mirror,a,A,cap,top-cap,0x264452);
     }
     u+=count;
@@ -318,7 +320,7 @@ function worldTower(k,r){
       if(mechanical)k.beam(a,b,y+3.11,.31,.37,bronze);
     }
     if(i===12||i===13||i===39){
-      pane(r,mix(centre,a,1.022),mix(centre,b,1.022),belt,top,count,14,jade,0,110);
+      pane(r,mix(centre,a,1.022),mix(centre,b,1.022),belt,top,count,14,jade,0,109);
       k.tube(mix(centre,a,1.022),mix(centre,a,1.022),belt,top,.127,navy);
     }
   });

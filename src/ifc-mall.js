@@ -32,10 +32,8 @@ const elevation={
     float openY=smoothstep(.082,.106+fw.y*.58,frame.y);
     float pane=openX*openY;
     float seed=fract(sin(dot(floor(moduleUV*vec2(.5,1.)),vec2(31.03,77.27)))*457.86);
-    float lit=step(.63,seed);
-    vec3 warm=mix(vec3(.83,.51,.29),vec3(.59,.68,.81),step(.91,seed));
     diffuseColor.rgb=mix(vec3(.48,.52,.53),diffuseColor.rgb*(.42+.88*seed),pane);
-    totalEmissiveRadiance+=evening*(vec3(.011,.018,.026)+lit*warm*pane*.46);
+    totalEmissiveRadiance+=evening*(vec3(.006,.009,.014)+districtRoom(61.,1.,.29,pane));
     // Reflect the nearby tower envelopes across both residence wings.
     vec3 R=reflect(normalize(ifcPosition-cameraPosition),normalize(ifcNormal));
     R.xz+=vec2(.005,-.002)*(seed-.52);

@@ -1,3 +1,5 @@
+import {hasThroughLanes,throughMarkings,throughEdges,throughCount} from './underpass-lanes.js';
+import {gridStream} from './map-work.js';
 import {centuryMarkings,duplicateCenturyStripe} from './century-markings.js';
 import {ringMouth,pudongMouth,nearRingSignal} from './century-junctions.js';
 import {centuryCrossing} from './century-crossings.js';
@@ -375,6 +377,7 @@ export function districtStreetDetails(
   const band=section.rangeMargins;
   const template=band ? {...section,width:band[0]/10,leftMargin:band[1]/10,rightMargin:band[2]/10} : section;
   const typicalLines=profiles(template);
+  const clearances=hasThroughLanes(way) ? throughMarkings(way,p=>projectStation(road,p)) : null;
   const approach=section.approach;
   const pocketLines=approach && profiles({...template,forward:approach[3],opposing:approach[4]});
   const paintLines=(a,b)=>{
@@ -440,7 +443,7 @@ export function districtStreetDetails(
       stripeLine(paint, x, z, xx, zz, depth, y + 0.063);
   }
   let start = first;
-  for (let i = 1; i < vertices.length && (typicalLines.length || walks); i++) {
+  for (let i = 1; i < vertices.length && (typicalLines.length || walks || clearances); i++) {
     const a = vertices[i - 1],
       b = vertices[i],
       end = i + 1 === vertices.length ? last : projectStation(road, b.p);
@@ -505,6 +508,44 @@ export function districtStreetDetails(
       };
       const lines=paintLines(a.p,b.p);
       openIntervals(Math.min(start, end), Math.max(start, end), road.cuts, (from, to) => {
+        // Use the same taper as traffic. Keep the original dash phase
+        // on either side of a tile cut, including a reversed fragment.
+        const span=clearances?.find(c=>(from+to)/2>=c.start && (from+to)/2<c.end);
+        if(span){
+          const {start:origin,rows}=span;
+          const draw=(l,r)=>{
+            const [left,right]=throughEdges(rows,(l+r)/2-origin);
+            const n=throughCount(right-left,section.forward);
+            const point=(s,i)=>{
+              const [a,b]=throughEdges(rows,s-origin);
+              return (a+.15+(b-a-.30)*i/n)*section.width/widthAt(aPoint(s));
+            };
+            const aPoint=s=>{
+              const t=(s-start)/(end-start);
+              return [a.p[0]+(b.p[0]-a.p[0])*t,a.p[1]+(b.p[1]-a.p[1])*t];
+            };
+            const line=(lo,hi,i)=>{
+              if(hi-lo<.04)return;
+              const u=point(lo,i),v=point(hi,i);
+              if(protectedPoint){
+                const [x,,z]=position((lo+hi)/2,(u+v)/2);
+                if(protectedPoint(x,z))return;
+              }
+              paint.quad(position(lo,u-.073),position(lo,u+.073),position(hi,v+.073),position(hi,v-.073),white);
+            };
+            line(l,r,0);line(l,r,n);
+            const {period,length}=dashDimensions(false);
+            for(let i=1;i<n;i++)for(let s=Math.floor(l/period)*period;s<r;s+=period)
+              line(Math.max(s,l),Math.min(s+length,r),i);
+          };
+          let lo=from;
+          for(let i=1;i<rows.length;i++){
+            const cut=origin+rows[i][0];
+            if(cut>lo && cut<to){draw(lo,cut);lo=cut;}
+          }
+          draw(lo,to);
+          return;
+        }
         for (const [u, color, dashed, direction, side, endU] of lines) {
           if (side && band && marginsAtWidth(section,Math.max(fromWidth,toWidth))[side<0 ? 0 : 1]<.8) continue;
           if (!dashed) { bar(from,to,u,color,endU); continue; }
@@ -644,7 +685,6 @@ export function districtStreetDetails(
 export function nativeDistrictPaint(scene, lighting, asphaltMaterial, protectedPoint) {
   const size = 250,
     cells = new Map(),
-    live = new Map(),
     styles = districtRoadStyles(lighting);
   const solidMaterial = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   const avenue=new Map([['3,-5',ringMouth],['4,-5',pudongMouth]]);
@@ -652,13 +692,22 @@ export function nativeDistrictPaint(scene, lighting, asphaltMaterial, protectedP
   styles.roadDetail = solidMaterial;
   styles.hengfuRoad = asphaltMaterial;
   lighting?.bindSurface(solidMaterial);
-  const clear = (key) => {
-    const group = live.get(key);
+  const stream=gridStream(scene,null,cells,size,2,function* (key) {
+    const group = new T.Group(), solid = new Batch(), road = new Batch(), details = districtPaintBatches();
+    group.name = '街口标线与交通信号 ' + key;
+    if(avenue.has(key))centuryCrossing(avenue.get(key),road,details,solid,signalPole);
+    for (const [way, line, width, y] of cells.get(key)){
+      yield;
+      districtStreetDetails(solid, road, details, way, line, width, y, protectedPoint);
+    }
+    meshInto(group, solid, solidMaterial);
+    meshInto(group, road, asphaltMaterial);
+    attachDistrictPaint(group, details, styles);
+    return group;
+  },group=>{
     group.removeFromParent();
-    group.traverse((o) => o.geometry?.dispose());
-    live.delete(key);
-  };
-  let last = '';
+    group.traverse(o=>o.geometry?.dispose());
+  });
   return {
     signals:styles.districtSignals,
     add(way, points, width, y) {
@@ -679,39 +728,7 @@ export function nativeDistrictPaint(scene, lighting, asphaltMaterial, protectedP
         line.push(b);
       }
     },
-    update(p) {
-      const x = Math.floor(p.x / size),
-        z = Math.floor(p.z / size),
-        current = x + ',' + z;
-      if (current === last) return;
-      last = current;
-      const wanted = new Set();
-      for (let i = x - 2; i <= x + 2; i++)
-        for (let j = z - 2; j <= z + 2; j++) {
-          const key = i + ',' + j;
-          if (cells.has(key)) wanted.add(key);
-        }
-      for (const key of live.keys()) if (!wanted.has(key)) clear(key);
-      for (const key of wanted)
-        if (!live.has(key)) {
-          const group = new T.Group(),
-            solid = new Batch(),
-            road = new Batch(),
-            details = districtPaintBatches();
-          group.name = '街口标线与交通信号 ' + key;
-          if(avenue.has(key))centuryCrossing(avenue.get(key),road,details,solid,signalPole);
-          for (const [way, line, width, y] of cells.get(key))
-            districtStreetDetails(solid, road, details, way, line, width, y, protectedPoint);
-          meshInto(group, solid, solidMaterial);
-          meshInto(group, road, asphaltMaterial);
-          attachDistrictPaint(group, details, styles);
-          scene.add(group);
-          live.set(key, group);
-        }
-    },
-    suspend() {
-      for (const key of live.keys()) clear(key);
-      last = '';
-    },
+    update:stream.update,
+    suspend:stream.clear,
   };
 }

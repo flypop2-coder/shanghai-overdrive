@@ -133,7 +133,7 @@ const custom=new Set(done);
 for(const b of survey.buildings){
   if(b.covered||!registered.has(b.id)||custom.has(b.id)||custom.has(b.parent))continue;
   const h=elevations[b.id]?.h??b.h;
-  for(const p of b.poly)envelope(p,h,b.base??0,h>76?211:123);
+  for(const p of b.poly)envelope(p,h,elevations[b.id]?.base??b.base??0,h>76?211:123);
   done.add(b.id);
 }
 for(let j=Math.floor((north-200)/1024);j<=Math.floor((north+span+480)/1024);j++)

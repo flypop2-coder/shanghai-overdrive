@@ -2,6 +2,7 @@ import * as T from 'three';
 import { daylightGlazing } from './daylight-glazing.js';
 import { linear } from './city-geometry.js';
 import { pudongFacade } from './lujiazui-buildings.js';
+import { floorCoordinate, ifcOfficeFloors, storeyBands } from './lujiazui-storeys.js';
 import { installShowClock } from './lujiazui-light-show.js';
 import { fixtureIds, fixtureFunctions, fixtureLighting, mediaFront, riverTitles } from './lujiazui-river-fixtures.js';
 import { buildingNightUse, tenantInteriors } from './shanghai-night-use.js';
@@ -131,7 +132,9 @@ export function buildingFinish(b, parent, probe) {
     finish.bayMetres = 2.5 + (probe[0] % 5) * 0.22;
     finish.occupancy = 0.04 + (probe[0] % 6) * 0.012;
   }
-  if (!spec && b.levels && b.h / b.levels >= 2.9 && b.h / b.levels <= 5)
+  // A material-only lookup (e.g. on a detached sample) has no world datum.
+  if (b.h > 0) finish.bands = storeyBands(b.id);
+  if (!finish.bands && !spec && b.levels && b.h / b.levels >= 2.9 && b.h / b.levels <= 5)
     finish.floorMetres = b.h / b.levels;
   if (!spec && finish.mode !== 4) {
     const expected = [.145,.23,.26,.30,.145,.052][finish.roomUse];
@@ -148,7 +151,7 @@ export function buildingFinish(b, parent, probe) {
   if (spec) {
     // A late-evening run leaves many entire suites dark. The survey's relative
     // hotel / retail / office occupancy and floor grouping remain distinct.
-    finish.occupancy *= 0.5;
+    finish.occupancy *= .65;
     if (spec.glassRatio && finish.mode !== 4)
       finish.frame = Math.max(finish.frame, 1 - spec.glassRatio / (1 - finish.spandrel));
   }
@@ -187,6 +190,20 @@ export function curtainWall(
   upper = null,
   highRight = high,
 ) {
+  // A single interpolated UV over the full wall would stretch the lobby
+  // across all the floors. Split only at changes of pitch, never per floor.
+  // Sloping glass at the IFC crowns keeps its original corner coordinates.
+  if (finish.bands && !upper && high === highRight) {
+    for (const [y] of finish.bands) {
+      if (y <= low + .001 || y >= high - .001) continue;
+      wallPanel(batch, ring, i, low, y, finish, run, null, y);
+      low = y;
+    }
+  }
+  wallPanel(batch, ring, i, low, high, finish, run, upper, highRight);
+}
+
+function wallPanel(batch, ring, i, low, high, finish, run, upper, highRight) {
   const n = ring.length,
     j = (i + 1) % n,
     a = ring[i],
@@ -207,7 +224,13 @@ export function curtainWall(
     frame,
     spandrel,
   } = finish;
-  const uv = (u, y) => [u / bayMetres, y / floorMetres];
+  // Above the final slab the cladding still reflects the sky. Hold its
+  // coordinate at mid-pane to suppress both extra transoms and tenant rows.
+  const bands = finish.bands;
+  const crown = bands && low >= bands.at(-1)[0] - .001;
+  const row = y => crown ? bands.at(-1)[1] - .5 :
+    bands ? floorCoordinate(bands, y) : y / floorMetres;
+  const uv = (u, y) => [u / bayMetres, row(y)];
   batch.quad(
     [a[0], low, a[1]],
     [b[0], low, b[1]],
@@ -258,7 +281,7 @@ export function curtainWall(
   batch.accents ??= [];
   batch.roomColor ??= [];
   for (let k = 0; k < 6; k++) {
-    batch.layout.push(probe[0], probe[1], occupancy, mode + 8 * (finish.roomUse ?? 0));
+    batch.layout.push(probe[0], probe[1], crown ? 0 : occupancy, mode + 8 * (finish.roomUse ?? 0));
     batch.finish.push(frame, spandrel, roughness, fixtureU[k]);
     batch.detail.push(...finish.frameTint, accent);
     batch.apron.push(...finish.spandrelTint);
@@ -427,10 +450,11 @@ export function curtainMaterial(atlas, catalog, night = true) {
       float use=floor(layoutCode/8.);
       float occupancy=wallLayout.z;
       if (use==4.) {
-        use=wallMeters.z/wallLayout.y >= (40./58.) ? 2. : 0.;
+        use=coord.y >= ${ifcOfficeFloors.toFixed(1)} ? 2. : 0.;
         if (use==2.) occupancy*=1.38;
       }
-      outgoingLight+=tenantLight(coord,seed,use,occupancy,wallRoom)*glazing;
+      float transmission=mix(.52,1.,smoothstep(.035,.51,1.-edge));
+      outgoingLight+=tenantLight(coord,seed,use,occupancy,wallRoom)*glazing*transmission;
       ${fixtureLighting}
       // The same emissive radiance feeds the skyline haze and reflected view.
       totalEmissiveRadiance+=max(vec3(0.),outgoingLight-unlitWall);

@@ -1,3 +1,4 @@
+import {joinStreetCorners} from './street-seams.js';
 import {willowWays} from './willow-site.js';
 import {fuchengPaths} from './fucheng-site.js';
 import {x3Paths} from './x3-site.js';
@@ -23,7 +24,9 @@ import {surveyedApproach} from './suzhou-bridgehead.js';
 import {surveyStairJoints, exposedRail, deckJunctionFraction} from './survey-stair-joints.js';
 import { deckEdges, surveyPierFrames } from './survey-bridge-piers.js';
 import { districtCrossingPath, districtSignalNode } from './district-junctions.js';
-import { districtStreetSection } from './district-road-sections.js';
+import {drapeGroundQuad,streetDatum} from './street-elevation.js';
+import {pavedStreetEdges} from './ground-road-joins.js';
+import { districtStreetSection, surveyedRoadPoints, streetWidthAt } from './district-road-sections.js';
 import { elevatedDeck, elevatedLanePaint } from './elevated-road-paint.js';
 import { isEastDaming, northBundRoad } from './north-bund-road.js';
 import { registeredDeckWay } from './connected-junctions.js';
@@ -566,8 +569,15 @@ export function addShanghaiStreets(
     // The registered bridge and its measured driving course own this span.
     if (registeredDeckWay(id, sourceLine, bridge) || (pedestrianOnly && kind === 'road')) continue;
     const express = kind === 'road' ? elevatedDeck(id,sourceLine) : null;
-    const line = express ? express.map(v=>v.p) : sourceLine;
     const width = kind==='road' ? districtStreetSection(id)?.width ?? mappedWidth : mappedWidth;
+    const groundRoad=kind==='road' && !bridge && !express;
+    const surveyed=groundRoad && surveyedRoadPoints(id,sourceLine);
+    const strip=groundRoad && pavedStreetEdges(id,surveyed || sourceLine,
+      surveyed ? p=>streetWidthAt(id,p,width) : width);
+    if(groundRoad)joinStreetCorners(mappedMinorWay(minorRoadMat,id) ? minorRoads : roads,id,strip,asphalt);
+    const profile=express || strip;
+    const line=profile ? profile.map(v=>v.p) : sourceLine;
+    if(line.length<2)continue;
     const walk = kind === 'walk' || kind === 'steps',
       stairs = kind === 'steps';
     const elevated =
@@ -577,13 +587,13 @@ export function addShanghaiStreets(
     const y = elevated
       ? (survey.streets.heights[id] ?? (walk ? 6.48 : 5.4))
       : kind === 'road'
-        ? 0.013
+        ? streetDatum
         : kind === 'pier'
           ? 0.58
           : 0.073;
     if (express && !raceWays.has(id)) elevatedLanePaint(paint,id,express,y);
     else if (kind==='road' && !elevated && !raceWays.has(id))districtPaint?.add(id,line,width,y);
-    const edges = express ? express.map(v=>[v.left,v.right]) : deckEdges(line, width);
+    const edges = profile ? profile.map(v=>[v.left,v.right]) : deckEdges(line, width);
     const lengths = [0];
     for (let i = 1; i < line.length; i++)
       lengths[i] =
@@ -613,7 +623,7 @@ export function addShanghaiStreets(
       const a = line[i - 1],
         b = line[i],
         len = lengths[i] - lengths[i - 1];
-      if (len < 0.12) continue;
+      if (len < (kind==='road' ? .001 : .12)) continue;
       if (kind === 'wall') {
         wall(base, a, b, -0.13, 1.3, stone);
         continue;
@@ -621,7 +631,8 @@ export function addShanghaiStreets(
       if (!elevated) {
         const [la,ra]=edges[i-1],[lb,rb]=edges[i], at=(p,j)=>[p[0],height(j),p[1]];
         const surface = kind === 'road' ? (mappedMinorWay(minorRoadMat,id) ? minorRoads : roads) : walk ? footways : base;
-        surface.quad(at(la,i-1),at(lb,i),at(rb,i),at(ra,i-1),walk ? stone : kind === 'road' ? asphalt : grey);
+        if(groundRoad)drapeGroundQuad(surface,at(la,i-1),at(lb,i),at(rb,i),at(ra,i-1),asphalt);
+        else surface.quad(at(la,i-1),at(lb,i),at(rb,i),at(ra,i-1),walk ? stone : kind === 'road' ? asphalt : grey);
         continue;
       }
       const ay = height(i - 1),

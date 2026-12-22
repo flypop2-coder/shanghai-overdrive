@@ -6,12 +6,14 @@ const centres = [80, 185, 400, 880, 1990, 4500, 9500];
 const amplitude = db => db <= -90 ? 0 : 10 ** (db/20);
 const waves = new WeakMap();
 
-function crankWave(ctx, phases, orders) {
+function crankWave(ctx, phases, orders, trimDb) {
   const re = new Float32Array(orders.length+1), im = new Float32Array(re.length);
   for (let order=1; order<re.length; order++) {
     // Share the reference take's relative harmonic phases across RPM anchors.
     const phi = (phases[order-1] ?? 0)*Math.PI/127;
-    const peak = amplitude(orders[order-1]);
+    // Apply each microphone correction once, in the same two-turn
+    // harmonic indices as the wave. Both views still share phase.
+    const peak = amplitude(orders[order-1] + (trimDb?.[order] ?? 0));
     re[order] = peak*Math.cos(phi);
     im[order] = -peak*Math.sin(phi);
   }
@@ -22,8 +24,8 @@ export function measuredBand(ctx, phases, spectrum) {
   let cache = waves.get(ctx);
   if (!cache) waves.set(ctx, cache = new WeakMap());
   if (cache.has(spectrum)) return cache.get(spectrum);
-  const band = {phases, wave:crankWave(ctx,phases,spectrum.orders),
-    exteriorWave:spectrum.exteriorOrders && crankWave(ctx,phases,spectrum.exteriorOrders),
+  const band = {phases, wave:crankWave(ctx,phases,spectrum.orders,spectrum.cabinTrimDb),
+    exteriorWave:spectrum.exteriorOrders && crankWave(ctx,phases,spectrum.exteriorOrders,spectrum.exteriorTrimDb),
     noisePower:spectrum.noise.map(db => amplitude(db)**2)};
   cache.set(spectrum,band);
   return band;

@@ -1,0 +1,5 @@
+import{ia as u}from"./chunk-E2XNRFP5.js";function L(h,c=!1){let{geometry:m,material:l}=h,e=m.attributes.position,s=new Uint8Array(e.count*3);for(let t=0;t<e.count;t+=6){let n=Math.min(e.count-1,t+2),f=Math.floor((e.getX(t)+e.getX(n))/10),v=Math.floor((e.getY(t)+e.getY(n))/7.2),d=Math.floor((e.getZ(t)+e.getZ(n))/10),g=Math.imul(f,73856093)^Math.imul(d,19349663)^Math.imul(v,83492791),p=Math.imul(g^g>>>16,73244475),a=(p&255)/255,o=(p>>>12&255)/255,M=c?.32+.55*a*a:.055+.77*a*a,b=c?[1,.61+.36*o,.39+.54*o]:[.61+.39*o,.84,1-.67*o];for(let r=t;r<Math.min(e.count,t+6);r++)for(let i=0;i<3;i++)s[3*r+i]=Math.round(255*M*b[i])}m.setAttribute("paneLamp",new u(s,3,!0)),l.onBeforeCompile=t=>{let n=`varying vec3 paneLight;
+`;t.vertexShader=n+`attribute vec3 paneLamp;
+`+t.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
+paneLight=paneLamp;`),t.fragmentShader=n+t.fragmentShader.replace("#include <emissivemap_fragment>",`#include <emissivemap_fragment>
+totalEmissiveRadiance*=paneLight;`)},l.customProgramCacheKey=()=>"shanghai-modelled-panes"}export{L as a};

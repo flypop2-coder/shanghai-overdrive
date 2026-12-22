@@ -1,3 +1,4 @@
+import {approachCuts,approachOffset,approachSection} from './viaduct-approaches.js';
 import { centerYellow, crossingWhite, crosswalkBars, laneWhite as whitePaint } from './road-paint.js';
 import {approachCrossing} from './verified-bridge-sections.js';
 import { elevatedWayBreaks, elevatedWayNormal, elevatedWaySection, elevatedWayStation } from './elevated-road-sections.js';
@@ -13,16 +14,35 @@ const laneWhite=linear(whitePaint), laneYellow=linear(centerYellow), zebraColor=
 // including tiles whose boundary cutter returned the geometry in reverse.
 export function elevatedDeck(way, points) {
   if (!elevatedWaySection(way)) return null;
-  const frame = streetGradeEdges(joinedEdges(points, 2)), breaks = [...new Set([...elevatedWayBreaks(way), ...deckGradeBreaks(way)])].sort((a,b)=>a-b);
+  const frame = streetGradeEdges(joinedEdges(points, 2)), breaks = [...new Set([...elevatedWayBreaks(way), ...deckGradeBreaks(way), ...approachCuts(way)])].sort((a,b)=>a-b);
   const result = [];
   function add(p,s,nx,nz) {
-    const section = elevatedWaySection(way,s);
+    const section = approachSection(way,elevatedWaySection(way,s));
     let positive=section.right,negative=section.left;
     if(section.verifiedBed) {
       const [wx,wz]=elevatedWayNormal(way,s);
       if(nx*wx+nz*wz<0){positive=-section.left;negative=-section.right;}
     }
-    result.push({p,s,nx,nz,section,y:atStreetGrade(p[0],p[1],deckHeight(way,s)),
+    // The East Yan’an link already includes the 45 cm course datum.
+    // Applying the apron a second time creates a lip at the fork.
+    const height=deckHeight(way,s);
+    const y=way===178489251 ? height : atStreetGrade(p[0],p[1],height);
+    const previous=result.at(-1);
+    if(previous){
+      // A sloping quad with differently oriented ends is not planar. Its
+      // diagonal can put the rendered centre several centimetres above
+      // the driving profile. Refine only the bends with appreciable twist.
+      const length=Math.abs(s-previous.s);
+      const skew=Math.hypot(nx-previous.nx,nz-previous.nz);
+      const width=Math.max(section.width,previous.section.width);
+      if(length>1 && Math.abs(y-previous.y)*skew*width>.05*length){
+        add([(p[0]+previous.p[0])/2,(p[1]+previous.p[1])/2],(s+previous.s)/2,
+          (nx+previous.nx)/2,(nz+previous.nz)/2);
+        add(p,s,nx,nz);
+        return;
+      }
+    }
+    result.push({p,s,nx,nz,section,y,
       left:[p[0]+nx*positive,p[1]+nz*positive],right:[p[0]+nx*negative,p[1]+nz*negative]});
   }
   for (const {p,left} of frame) {
@@ -41,6 +61,17 @@ export function elevatedDeck(way, points) {
       }
     }
     add(p,s,nx,nz);
+  }
+  // Apply after refinement. Interpolation above always works in the
+  // unmodified source frame, even when a tile supplied a reversed line.
+  for(const edge of result){
+    const u=approachOffset(way,edge.s);
+    if(!u)continue;
+    const [nx,nz]=elevatedWayNormal(way,edge.s);
+    for(const key of ['p','left','right']){
+      const [x,z]=edge[key];
+      edge[key]=[x+nx*u,z+nz*u];
+    }
   }
   return result;
 }
@@ -64,9 +95,9 @@ export function elevatedLanePaint(batch, way, edges, y) {
     const a=edges[i-1], b=edges[i], span=b.s-a.s;
     if (Math.abs(span)<.05) continue;
     const s0=Math.min(a.s,b.s), s1=Math.max(a.s,b.s), sign=Math.sign(span);
-    const section=elevatedWaySection(way,s0+.001);
+    const section=approachSection(way,elevatedWaySection(way,s0+.001));
     if (!section.markings) continue;
-    const next=elevatedWaySection(way,s1-.001);
+    const next=approachSection(way,elevatedWaySection(way,s1-.001));
     const startLines=lines(section,laneWhite,laneYellow);
     const endLines=next.forward===section.forward && next.opposing===section.opposing && next.shared===section.shared ? lines(next,laneWhite,laneYellow) : startLines;
     const point=(s,offset)=>{

@@ -15,7 +15,7 @@ import { practiceSetup } from './practice.js';
 import { mountPractice } from './practice-page.js';
 import { bindMenuZoom } from './menu-zoom.js';
 import { mountAppearance } from './appearance-page.js';
-import { normalizeAppearance } from './driver-appearance.js';
+import { restoreDriverAppearance } from './driver-appearance.js';
 import { levelAt, levelByNumber, routeIds, totalLevels } from './campaign.js';
 import { renderSelection, stageTitle, courseMap, sourceLinks, html } from './stage-select.js';
 
@@ -26,7 +26,7 @@ const linkedRoute = routeIds.indexOf(launchParams.get('course'));
 let chosen = linkedRoute < 0 ? levelByNumber(read('level', 1)) : levelAt(0, linkedRoute), catalog;
 let activeEvent = chosen;
 const training = practiceSetup(read('practice',{}));
-let appearance = normalizeAppearance(read('driver-appearance',{}));
+let appearance = restoreDriverAppearance(read('driver-appearance',{}));
 let appearanceView;
 async function showPractice() {
   const host = el('practice');

@@ -23,7 +23,10 @@ export function addNanpuApproaches(scene, night) {
     let previous;
     for(const row of rows){
       const [x,z,xx,zz,y]=row.map(n=>n/100), width=Math.hypot(xx-x,zz-z);
-      const point=(across,dy)=>[x+(xx-x)*across,y+dy,z+(zz-z)*across];
+      // Taper the box girder into the abutment at the low end. A full
+      // 1.78 m section here ran through traffic on Zhongshan South Rd.
+      const depth=Math.max(.14,Math.min(1.78,y-3.55));
+      const point=(across,dy)=>[x+(xx-x)*across,y+Math.max(-depth,dy),z+(zz-z)*across];
       const inset=Math.min(.23,1.45/Math.max(width,1));
       const cross=[point(0,-.09),point(0,-.48),point(inset,-.65),point(inset+.048,-1.78),
         point(1-inset-.048,-1.78),point(1-inset,-.65),point(1,-.48),point(1,-.09)];

@@ -26,8 +26,6 @@ const elevations={
     float room=fract(sin(dot(floor(grid*vec2(.38,1.)),vec2(72.81,17.36)))*7632.7);
     float pane=mullion.x*mullion.y;
     float light=pane*smoothstep(.024,.132,p.y)*(1.-smoothstep(.801,.855,p.y));
-    float white=step(.71,room);
-    vec3 warm=mix(vec3(.76,.48,.24),vec3(.52,.71,.92),white);
     float farField=smoothstep(.16,.44,length(fw));
     diffuseColor.rgb*=mix(.55+pane*(.49+.35*room)-.24*light,.9,farField);
     // Ray/box intersections in the projected city frame, restricted to the
@@ -59,7 +57,7 @@ const elevations={
     float view=1.-abs(dot(V,normalize(plazaN)));
     float fade=1.-smoothstep(145.,490.,distance(cameraPosition,plazaP));
     totalEmissiveRadiance+=(1.-evening)*env*fill*(.19+.18*view)*fade;
-    totalEmissiveRadiance+=evening*(vec3(.009,.017,.024)+warm*mix(.033+.26*light,.20,farField)*step(.48,room));
+    totalEmissiveRadiance+=evening*(vec3(.007,.012,.017)+districtRoom(27.,3.,.44,light));
   `
 };
 

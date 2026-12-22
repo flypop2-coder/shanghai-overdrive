@@ -1,12 +1,15 @@
 import * as T from 'three';
 import {refineCarrier} from './driver-contours.js';
-import {skirtDrape} from './driver-skirt-drape.js';
+import {blackHoseGLSL, sportswear, motoFinish, fabricResponse, foldRelief} from './driver-fabrics.js';
+import {skirtDrape,skirtCut} from './driver-skirt-drape.js';
 import carriers from './driver-fitted-panels.json' with {type:'json'};
 import { createDriverAnatomy, medialLegContacts, resolveMedialLegs } from './driver-anatomy.js';
 import { bindGarmentShape } from './driver-sculpt.js';
 import { skinColor } from './driver-skin.js';
 
-export const fittedStyles = new Set(['leather','yoga','crop','stockings']);
+const moto=new Set(['leather','blackLeather','redLeather']);
+const longSleeves=new Set([...moto,'street','jacket','puffer','racing','jk','mini']);
+const leatherFinish=style=>moto.has(style)||style==='leatherPants';
 const smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
 const decode=(encoded,type)=>new type(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer);
 const decoded={};
@@ -92,8 +95,9 @@ function neckNormals(shader,scan,rest){
 // Keep photographed neck, hand and shoe triangles continuous all the way
 // across their joins. Removing whole scan triangles leaves long sawteeth
 // beside the collar or ankle when the camera is close.
-export function fittedScanMaterial(original,source,style) {
-  if(Array.isArray(original))return original.map(m=>fittedScanMaterial(m,source,style));
+export function fittedScanMaterial(original,source,style,hosiery) {
+  if(Array.isArray(original))return original.map(m=>fittedScanMaterial(m,source,style,hosiery));
+  const sheer=style==='tights'||hosiery==='black';
   const mat=original.clone(),female=source.scan==='cropped-trousers';
   const joints=scanJoints(source), neck=joints.Neck.y+(female?.041:.050);
   const glsl=v=>'vec3('+v.toArray().map(n=>n.toFixed(7)).join(',')+')';
@@ -109,7 +113,7 @@ export function fittedScanMaterial(original,source,style) {
     shader.vertexShader='attribute vec3 _fitScanRest; varying vec3 fitScanRest;\n'+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nfitScanRest=_fitScanRest;');
     neckNormals(shader,source.scan,'_fitScanRest');
-    shader.fragmentShader='uniform vec3 fitScanSkin; varying vec3 fitScanRest;\n'+shader.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+    shader.fragmentShader=(sheer?blackHoseGLSL:'')+'uniform vec3 fitScanSkin; varying vec3 fitScanRest;\n'+shader.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
       if(fitScanRest.y>1.30) {
         float join=fitScanRest.y-${neck.toFixed(5)};
         if(join<0.)discard;
@@ -122,7 +126,8 @@ export function fittedScanMaterial(original,source,style) {
         vec3 photographed=diffuseColor.rgb;
         float pigment=smoothstep(.032,.115,photographed.r)*smoothstep(.014,.070,photographed.r-photographed.b);
         diffuseColor.rgb=mix(photographed,fitScanSkin,pigment*(1.-smoothstep(.001,.022,join)));
-        ${style==='mini'?`diffuseColor.rgb=mix(diffuseColor.rgb,mix(fitScanSkin,vec3(.022,.019,.031),.27),pigment*(1.-smoothstep(.01,.071,join)));`:''}
+        ${sheer?`float g=1.-abs(dot(normalize(vViewPosition),normalize(vNormal)));
+        diffuseColor.rgb=mix(diffuseColor.rgb,blackHose(fitScanSkin,g,fitScanRest.y),pigment);`:style==='mini'?`diffuseColor.rgb=mix(diffuseColor.rgb,mix(fitScanSkin,vec3(.022,.019,.031),.27),pigment*(1.-smoothstep(.01,.071,join)));`:''}
         ${style==='stockings'?`diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb,vec3(.019,.017,.024),.62),pigment);`:''}
       }
       if(fitScanRest.y>.69 && fitScanRest.y<1.20 && abs(fitScanRest.x)>.155) {
@@ -133,13 +138,24 @@ export function fittedScanMaterial(original,source,style) {
         diffuseColor.rgb=mix(diffuseColor.rgb,fitScanSkin,pigment*(1.-smoothstep(.001,.030,join)));
       }`);
   };
-  mat.customProgramCacheKey=()=>original.customProgramCacheKey()+'|fitted-scan-join|'+source.scan+'|'+style;
+  mat.customProgramCacheKey=()=>original.customProgramCacheKey()+'|fitted-scan-join|'+source.scan+'|'+style+'|'+sheer;
   return mat;
 }
 
 const SKIN=0, UPPER=1, LOWER=2, HOSE=3;
 const colours={
-  street:{female:[0x262632,0x918b90]},
+  sport:{female:[0xedece5,0x262838],male:[0xb9c8cd,0x273044]},
+  street:{female:[0x262632,0x918b90],male:[0x3e4854,0x434447]},
+  racing:{female:[0xcc2e24,0x202836],male:[0xd13326,0x1a2231]},
+  tee:{female:[0xe4ded0,0x3c485d],male:[0xe4ded0,0x3c485d]},
+  chrome:{female:[0x222326,0x37373a],male:[0x222326,0x37373a]},
+  puffer:{female:[0x516054,0x29303e],male:[0x516054,0x29303e]},
+  jacket:{female:[0x2e3841,0x425574],male:[0x2e3841,0x425574]},
+  denim:{female:[0x8b919b,0x57738d],male:[0x828d9b,0x57738d]},
+  tights:{female:[0x914956,0x232330],male:[0x455768,0x232330]},
+  leatherPants:{female:[0xefe5d8,0x17171c],male:[0xe8e6e1,0x17171c]},
+  blackLeather:{female:[0x1a1a1e,0x17171c],male:[0x1a1a1e,0x17171c]},
+  redLeather:{female:[0x9e2027,0x17171c],male:[0x9e2027,0x17171c]},
   jk:{female:[0xe9e4db,0x30303a],male:[0xe9e4db,0x30303a]},
   mini:{female:[0x414047,0x30303a],male:[0x414047,0x30303a]},
   leather:{female:[0x482731,0x25262a],male:[0x282c30,0x333a40]},
@@ -147,7 +163,8 @@ const colours={
   crop:{female:[0xd6c6ad,0x344e66],male:[0xa0a397,0x445465]},
   stockings:{female:[0x8f4f53,0x34333f],male:[0x4a5c6a,0x343b46]},
 };
-const names={street:'短西装与格纹九分裤',jk:'水手领制服衬衣',mini:'针织修身上衣',leather:'紧身机车皮衣',yoga:'运动上衣与瑜伽裤',crop:'露腰半袖与高腰长裤',stockings:'短裤与半腿丝袜'};
+const names={sport:'运动装',racing:'赛车服',tee:'T 恤',chrome:'银饰印花',puffer:'绗缝棉袄',jacket:'夹克外套',denim:'牛仔裤',
+  blackLeather:'黑皮衣与黑皮裤',leatherPants:'短袖与黑皮裤',redLeather:'宽松红皮衣与黑皮裤',tights:'短裤与全腿黑丝',street:'短西装与格纹九分裤',jk:'水手领制服衬衣',mini:'针织修身上衣',leather:'紧身机车皮衣',yoga:'运动上衣与瑜伽裤',crop:'露腰半袖与高腰长裤',stockings:'短裤与半腿丝袜'};
 
 // Poly Haven's CC0 Brown Leather and Cotton Jersey scans, packed as
 // dye value / roughness / relief. A neutral sample covers the loading frame.
@@ -167,8 +184,8 @@ function textileUniform(kind) {
 
 // All distances used for cut lines, stitching and pattern repeats are in the
 // original driver's metric bind pose, regardless of preview scale and gait.
-function pattern(p,arm,j,style,female,replacedShoes) {
-  const blouse=style==='jk'||style==='mini';
+function pattern(p,arm,j,style,female,replacedShoes,blouse) {
+  const leather=moto.has(style), shorts=style==='stockings'||style==='tights';
   const side=p.x<0?'Right':'Left', ax=Math.abs(p.x), hip=j.Hips.y, neck=j.Neck.y;
   const rise=neck-hip, u=(p.y-hip)/rise;
   const shoulder=j[side+'UpperArm'],elbow=j[side+'LowerArm'],wrist=j[side+'Hand'];
@@ -179,35 +196,36 @@ function pattern(p,arm,j,style,female,replacedShoes) {
   const leg=j[side+'UpperLeg'],knee=j[side+'LowerLeg'];
   const stockingTop=knee.y+.54*(leg.y-knee.y);
   const front=smooth(-.015,.069,p.z);
-  const opening=style==='street'?.071:(female?.067:.073)*(style==='leather'?.83:style==='yoga'?1.23:1);
+  const opening=style==='street'?.071:(female?.067:.073)*(leather?.83:style==='yoga'?1.23:1);
   const round=Math.sqrt(Math.max(0,1-(ax/opening)**2));
-  const drop=style==='street'?.096:style==='leather'?.009:style==='yoga'?.083:style==='crop'?.047:.035;
-  const neckline=Math.max(ax-opening,neck+(style==='leather'?.030:.009)-round*T.MathUtils.lerp(.018,drop,front)-p.y);
-  const sleeveLength=style==='leather'||style==='street'||blouse ? shoulderToElbow+forearm+.003
+  const drop=style==='street'?.096:leather?.009:style==='yoga'?.083:style==='crop'?.047:.035;
+  const neckline=Math.max(ax-opening,neck+(leather?.030:.009)-round*T.MathUtils.lerp(.018,drop,front)-p.y);
+  const sleeveLength=longSleeves.has(style) ? shoulderToElbow+forearm+.003
     : shoulderToElbow*(style==='yoga'?.33:style==='crop'?.61:.54);
-  const cuff=T.MathUtils.lerp(.26,sleeveLength-sleeve,smooth(.07,.46,arm));
-  const hem=style==='street'?.012:style==='crop' ? .39 : style==='yoga' ? (female?.33:.165) : style==='stockings'?.17:.09;
+  const alongWrist=((p.x-wrist.x)*(wrist.x-elbow.x)+(p.y-wrist.y)*(wrist.y-elbow.y)+(p.z-wrist.z)*(wrist.z-elbow.z))/forearm;
+  const meetHand=arm>.50?(female?.032:-.045)-alongWrist:1;
+  const cuff=longSleeves.has(style)?meetHand-.008:T.MathUtils.lerp(.26,sleeveLength-sleeve,smooth(.07,.46,arm));
+  const hem=style==='redLeather'?.025:style==='street'?.012:style==='crop' ? .39 : style==='yoga' ? (female?.33:.165) : shorts?.17:.09;
   // Cut away both fronts below the blazer button. Keep the tails and
   // side seams longer than the centre without moving the hip surface.
   const jacketEdge=style==='street'?-.029+.068*front*(1-smooth(.021,.090,ax)):0;
   const hemDepth=p.y-(hip+hem*rise+.007*Math.cos(p.x*20)+jacketEdge);
   const upperHem=T.MathUtils.lerp(blouse?p.y-hip:hemDepth,Math.max(.10,hemDepth),smooth(.12,.56,arm));
-  const highSide=neck+(style==='leather'?.014:.007)+Math.max(0,ax-.073)*1.2-p.y;
+  const highSide=neck+(leather?.014:.007)+Math.max(0,ax-.073)*1.2-p.y;
   const upper=Math.min(neckline,upperHem,cuff,highSide);
-  const waistband=style==='yoga'?.225:style==='crop'?.195:style==='stockings'?.215:.15;
+  const waistband=style==='yoga'?.225:style==='crop'?.195:shorts?.215:.15;
   const waist=hip+rise*waistband+.006*Math.cos(p.x*20);
   const shortsBottom=knee.y+(female?.797:.745)*(leg.y-knee.y)-.011*front+.006*Math.cos((ax-Math.abs(knee.x))*27);
-  const ankle=style==='street'?.237:(female?(replacedShoes?.116:.144):.102)+(style==='leather'?-.012:style==='yoga'?.009:0);
-  const lower=blouse ? -1 : Math.min(waist-p.y,style==='stockings' ? p.y-shortsBottom : p.y-ankle,.15-arm*.43);
-  const hose=style==='stockings' ? Math.min(stockingTop-p.y,.15-arm*.43) : -1;
+  const ankle=style==='street'&&female?.237:(female?(replacedShoes?.116:.144):.102)+(leather?-.012:style==='yoga'?.009:0);
+  const lower=blouse ? -1 : Math.min(waist-p.y,shorts ? p.y-shortsBottom : p.y-ankle,.15-arm*.43);
+  const hose=style==='tights' ? Math.min(waist-p.y,.15-arm*.43) : style==='stockings' ? Math.min(stockingTop-p.y,.15-arm*.43) : -1;
   const meetShoe=blouse ? Math.max(p.y-(hip+.017), arm-.38) : p.y-(!replacedShoes && female?.134:.025);
   const meetHead=neck+(female?.044:.053)-p.y;
-  const alongWrist=((p.x-wrist.x)*(wrist.x-elbow.x)+(p.y-wrist.y)*(wrist.y-elbow.y)+(p.z-wrist.z)*(wrist.z-elbow.z))/forearm;
-  const meetHand=arm>.50?(female?.032:-.045)-alongWrist:1;
   return {cut:[upper,lower,hose,meetShoe,meetHead,meetHand],measurement:[u,arm,sleeve,waist-p.y]};
 }
 
 const shaderDetail={
+  ...sportswear,
   street:`
     float ax=abs(fitP.x);
     float opening=.028+.061*smoothstep(.15,.86,u);
@@ -312,21 +330,31 @@ const shaderDetail={
     dye*=1.-.17*twill-.13*top*(1.-smoothstep(.007,.012,edge));
     rough=mix(.85,.67-.10*grazing,hose);`,
 };
+for(const style of ['blackLeather','redLeather','leatherPants'])shaderDetail[style]=motoFinish(style,shaderDetail.leather);
+
 function material(style,scan,gender) {
+  const leather=leatherFinish(style);
   const [upper,lower]=colours[style][gender];
-  const m=new T.MeshStandardMaterial({roughness:.8,metalness:0,side:T.DoubleSide});
+  const mixed=style==='leatherPants';
+  const m=new T.MeshPhysicalMaterial({roughness:.8,metalness:0,side:T.DoubleSide,
+    sheen:!leather||mixed?1:0,clearcoat:leather?.31:0});
   m.name=names[style];
   const skin={value:skinColor(scan,'original')};
   m.userData.setSkin=tone=>skin.value.copy(skinColor(scan,tone));
   m.onBeforeCompile=shader=>{
+    if(mixed)shader.uniforms.suitJersey=textileUniform('jersey');
     Object.assign(shader.uniforms,{suitSkin:skin,suitUpper:{value:new T.Color(upper)},suitLower:{value:new T.Color(lower)},
-      suitTextile:textileUniform(style==='leather'?'leather':'jersey')});
+      suitTextile:textileUniform(leather?'leather':'jersey')});
     shader.vertexShader=`attribute vec3 _fitRest; attribute vec4 _fitPattern; attribute vec2 _fitRegion;
       varying vec3 fitP; varying vec4 fitPattern; varying vec2 fitRegion;\n`+shader.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nfitP=_fitRest;fitPattern=_fitPattern;fitRegion=_fitRegion;');
     neckNormals(shader,scan,'_fitRest');
-    shader.fragmentShader=`varying vec3 fitP; varying vec4 fitPattern; varying vec2 fitRegion;
+    shader.fragmentShader=(style==='tights'?blackHoseGLSL:'')+`varying vec3 fitP; varying vec4 fitPattern; varying vec2 fitRegion;
       uniform vec3 suitSkin,suitUpper,suitLower; uniform sampler2D suitTextile;
+      ${mixed?'uniform sampler2D suitJersey;':''}
+      vec3 sampleCloth(sampler2D swatches,vec3 uvw,vec3 weights){
+        return weights.x*texture2D(swatches,uvw.zy).rgb+weights.y*texture2D(swatches,uvw.xz).rgb+weights.z*texture2D(swatches,uvw.xy).rgb;
+      }
       float seam(float d){return 1.-smoothstep(.0008,.0025+min(.002,fwidth(d)*.4),abs(d));}
       float stitchDash(){return .65+.35*cos(fitP.y*830.)*clamp(1.-fwidth(fitP.y)*160.,0.,1.);}
       float suitNoise(vec2 p){vec2 a=floor(p);
@@ -342,12 +370,15 @@ function material(style,scan,gender) {
         float grain=(suitNoise(textile*830.)-.5)*clamp(1.-max(texel.x,texel.y)*600.,0.,1.);
         float wale=(.6*cos((textile.x+.23*textile.y)*1930.)+.4*cos((textile.y-.35*textile.x)*1700.)) * clamp(1.-max(texel.x,texel.y)*330.,0.,1.);
         vec3 surface=cross(dFdx(fitP),dFdy(fitP));surface*=surface;surface/=max(dot(surface,vec3(1.)),1.e-20);
-        vec3 uvw=fitP*${style==='leather'?'3.8':'6.2'};
-        vec3 swatch=surface.x*texture2D(suitTextile,uvw.zy).rgb+surface.y*texture2D(suitTextile,uvw.xz).rgb+surface.z*texture2D(suitTextile,uvw.xy).rgb;
+        vec3 swatch=sampleCloth(suitTextile,fitP*${leather?'3.8':'6.2'},surface);
+        ${mixed?'swatch=mix(swatch,sampleCloth(suitJersey,fitP*6.2,surface),top);':''}
+        float leatherArea=${mixed?'low':leather?'(top+low)':'0.'};
         float rough=.77,metalSurface=0.;
         ${shaderDetail[style]}
-        dye*=1.+(top+low)*(.035*wale+.036*grain+(swatch.r-.50)*${style==='leather'?'.25':'.18'})+.014*grain;
-        rough=clamp(rough+(swatch.g-.50)*(top+low)*.19,.19,.97);
+        ${foldRelief}
+        float fabricArea=clamp(top+low,0.,1.)*(1.-metalSurface);
+        dye*=1.+fabricArea*(.033*wale+.022*grain+(swatch.r-.5)*.14+.021*crease);
+        rough=clamp(rough+(swatch.g-.5)*fabricArea*.12+.018*abs(crease),.22,.97);
         // Recess the stitch beside the bound hem; antialias the subpixel relief.
         dye*=1.-(top+low)*.18*seam(edge-.0034);
         float jawShadow=smoothstep(1.386,1.512,fitP.y)*(1.-smoothstep(.036,.086,abs(fitP.x)));
@@ -360,10 +391,12 @@ function material(style,scan,gender) {
     shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       vec3 right=cross(dFdy(-vViewPosition),normal),up=cross(normal,dFdx(-vViewPosition));
       float det=dot(dFdx(-vViewPosition),right);
-      float relief=swatch.b*(top+low)*${style==='leather'?'.00053':'.00027'};
-      normal=normalize(abs(det)*normal-sign(det)*(right*dFdx(relief)+up*dFdy(relief))+normal*1.e-16);`);
+      float micro=(swatch.b-.5)*mix(.00016,.000112,leatherArea);
+      float relief=(micro+.000011*wale)*fabricArea+crease*${style==='redLeather'?'.00078':leather?'.00036':'.00028'};
+      normal=normalize(abs(det)*normal-sign(det)*(right*dFdx(relief)+up*dFdy(relief))+normal*1.e-16);`)
+        .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n'+fabricResponse(style));
   };
-  m.customProgramCacheKey=()=> 'fitted-driver-'+style;
+  m.customProgramCacheKey=()=> 'fitted-driver-'+style+'-'+gender;
   return m;
 }
 
@@ -378,14 +411,49 @@ function matchScannedAnkle(p,ring) {
   const scale=1+blend*(radius*(.996-.037*(1-smooth(-.006,.001,dy)))/Math.max(.001,r)-1);
   p.x=cx+dx*scale;p.z=cz+dz*scale;
 }
-function suitGeometry(data,source,style,gender,shoeFit) {
-  const j=scanJoints(source), female=gender==='female', n=data.points.length/3;
-  const skirt=style==='jk'||style==='mini', legFaces=[];
-  const body=[], thicknesses=[], position=[], rest=[], skinIndex=[],skinWeight=[], uvPattern=[],region=[],faces=[];
-  const driverBindings=[], driverFraction=[], made=new Map();
+// Cache only the neutral survey. Per-outfit cuts and live positions belong
+// to the actor so sliders cannot affect a second driver on the same rig.
+const surveys=new WeakMap();
+function carrierSurvey(data,j,female,shoeFit){
+  if(!surveys.has(data))surveys.set(data,new Map());
+  const cache=surveys.get(data);
+  if(cache.has(shoeFit))return cache.get(shoeFit);
+  const n=data.points.length/3,body=[];
   for(let i=0;i<n;i++) {
     const p=new T.Vector3().fromArray(data.points,i*3);
     const normal=new T.Vector3().fromArray(data.normals,i*3);
+    let arm=0;
+    for(let k=i*4;k<i*4+4;k++)if(data.joints[k]>=5 && data.joints[k]<=10)arm+=data.weights[k]/255;
+    refineCarrier(p,j,arm,female);
+    body.push({ids:[i],f:[1],p,normal,arm});
+  }
+  // Relax the registered surface before cutting. Adjacent panels retain
+  // the same boundary, including the high-curvature knee and underarm.
+  const adjacent=body.map(()=>new Set());
+  for(let k=0;k<data.index.length;k++){
+    const a=data.index[k],b=data.index[k%3===2?k-2:k+1];
+    adjacent[a].add(b);adjacent[b].add(a);
+  }
+  const means=body.map(()=>new T.Vector3());
+  for(let pass=0;pass<3;pass++){
+    for(const [i,{p}] of body.entries()){
+      const mean=means[i].set(0,0,0);
+      for(const other of adjacent[i])mean.add(body[other].p);
+      if(adjacent[i].size)mean.divideScalar(adjacent[i].size);
+      else mean.copy(p);
+    }
+    for(const [i,{p,arm}] of body.entries()){
+      const w=smooth(.20,.36,p.y)*(1-smooth(1.405,1.47,p.y));
+      const joint=1-smooth(.015,.16,Math.abs(p.y-j.LeftLowerLeg.y));
+      const roll=smooth(1.10,1.24,p.y)*(1-smooth(1.34,1.44,p.y));
+      const strength=w*(.115+.25*joint+.38*roll+.12*arm);
+      const mean=means[i];
+      p.x+=strength*(mean.x-p.x);p.z+=strength*(mean.z-p.z);
+    }
+  }
+  // Apply the shoe opening after smoothing. Its influence ends at
+  // the ankle, so it can never propagate to the calf or knee.
+  for(const {p} of body){
     // The photographed pumps retain their full raised instep. The man's
     // original low trainer needs the same descending ankle as a flat shoe.
     if(female && shoeFit==='original' && p.y<.20)matchScannedAnkle(p,data.ankles[p.x<0?'Right':'Left']);
@@ -397,22 +465,32 @@ function suitGeometry(data,source,style,gender,shoeFit) {
       p.x=T.MathUtils.lerp(p.x,foot.x,(flat?.32:.24)*inset);
       p.z=T.MathUtils.lerp(p.z,foot.z+(flat?.011:-.005),(flat?.46:.30)*inset);
     }
-    let arm=0;
-    for(let k=i*4;k<i*4+4;k++)if(data.joints[k]>=5 && data.joints[k]<=10)arm+=data.weights[k]/255;
-    refineCarrier(p,j,arm,female);
-    const fitted=pattern(p,arm,j,style,female,shoeFit!=='original');
+  }
+  cache.set(shoeFit,body);
+  return body;
+}
+function suitGeometry(data,source,outfit,gender,shoeFit,style) {
+  const j=scanJoints(source),female=gender==='female',heel=shoeFit==='heel';
+  const skirt=outfit==='jk'||outfit==='mini', legFaces=[];
+  const waistband=skirt?skirtCut(outfit,j.Hips.y,j.Neck.y).top:0;
+  const thicknesses=[], position=[], rest=[], skinIndex=[],skinWeight=[], uvPattern=[],region=[],faces=[];
+  const driverBindings=[], driverFraction=[], made=new Map();
+  const body=carrierSurvey(data,j,female,shoeFit).map(point=>({...point}));
+  for(const point of body){
+    const {p,arm}=point;
+    const fitted=pattern(p,arm,j,style,female,shoeFit!=='original',skirt);
     const footCut=heel?(female?.119:.106):shoeFit==='original'&&female?.134:.025;
     if(!skirt)fitted.cut[3]=p.y-footCut;
     if(skirt){
-      const overlap=style==='jk'?.044:.047;
-      const hem=j.Hips.y+.055-(style==='jk'?.388:.291);
+      const overlap=outfit==='jk'?.044:.047;
+      const {hem}=skirtCut(outfit,j.Hips.y,j.Neck.y);
       fitted.cut.push(hem+overlap-p.y,p.y-footCut);
-      if(style==='jk'){
+      if(outfit==='jk'){
         const cuff=j.LeftLowerLeg.y-.051;
         fitted.cut.push(cuff-.001-p.y,cuff+.001-p.y);
       }
     }
-    body.push({ids:[i],f:[1],p,normal,pattern:fitted.measurement,cut:fitted.cut});
+    point.pattern=fitted.measurement;point.cut=fitted.cut;
   }
   function between(a,b,t) {
     const mix=new Map();
@@ -440,9 +518,31 @@ function suitGeometry(data,source,style,gender,shoeFit) {
     if(made.has(key))return made.get(key);
     const id=position.length/3;made.set(key,id);
     const edge=layer===SKIN?.1:Math.max(0,v.cut[layer-1]);
-    let thickness=layer===HOSE?.0008:layer===UPPER?(style==='leather'?.0055:.0028):layer===LOWER?(style==='stockings'?.008:.0032):0;
+    let thickness=layer===HOSE?.0008:layer===UPPER?(moto.has(style)?.0055:.0028):layer===LOWER?(['stockings','tights'].includes(style)?.008:.0032):0;
     // Garment ease follows the displaced surface normal. The body under
     // the blazer and the waistband stays identical to the leather suit.
+    if(layer===UPPER){
+      const arm=smooth(.16,.72,v.pattern[1]), y=v.p.y;
+      const trim=smooth(.005,.04,edge);
+      if(style==='redLeather'){
+        // Ease at the shoulders, elbow and waist fades into the fitted cuffs.
+        const wrinkle=Math.cos(88*y+17*Math.abs(v.p.x)+9*v.p.z);
+        const gathered=arm*Math.exp(-(((y-1.13)/.14)**2))+(1-arm)*(1-smooth(1.06,1.23,y));
+        thickness+=trim*(.009+.0015*arm+.003*gathered*(1+wrinkle));
+      }
+      // Tuck only the waist of the leather top under the skirt belt.
+      // Wrist and sleeve geometry at the same height stays independent.
+      if(skirt&&moto.has(style)){
+        const tuck=(1-arm)*(1-smooth(waistband+.005,waistband+.07,y));
+        thickness=T.MathUtils.lerp(thickness,.0028,tuck);
+      }
+      if(style==='puffer')thickness+=trim*(.014+.015*(.5+.5*Math.cos(59*(y+.12*Math.abs(v.p.x)-.065*v.p.z))));
+      if(style==='jacket')thickness+=.009*trim;
+      if(['tee','denim','chrome','sport'].includes(style))thickness+=trim*.004;
+    }
+    if(layer===LOWER&&['tee','denim','chrome','jacket','puffer'].includes(style)){
+      thickness+=.0025+.006*(1-smooth(.22,.68,v.p.y));
+    }
     if(style==='street'){
       if(layer===UPPER)thickness=.006+.004*smooth(.06,.16,Math.abs(v.p.x))
         +.005*(1-smooth(.98,1.115,v.p.y))*(1-smooth(.16,.34,v.pattern[1]));
@@ -497,7 +597,7 @@ function suitGeometry(data,source,style,gender,shoeFit) {
       if(lower.some(v=>v.cut[7]<0))lower=split(lower,7)[0];
       // Keep the change of colour within a 2 mm band even on long shin
       // triangles. Each seam point inherits the same skinning as the leg.
-      if(style==='jk')for(const cut of [8,9]){
+      if(outfit==='jk')for(const cut of [8,9]){
         if(!lower.some(v=>v.cut[cut]>0)||!lower.some(v=>v.cut[cut]<0))continue;
         const [below,above]=split(lower,cut);
         legPanel(below);lower=above;
@@ -543,9 +643,9 @@ function suitGeometry(data,source,style,gender,shoeFit) {
   return {geom,surface,legs,refs:new Uint16Array(driverBindings),blend:new Float32Array(driverFraction),thicknesses};
 }
 
-export function createFittedOutfit(source,style,shoeFit) {
+export function createFittedOutfit(source,outfit,shoeFit,style=outfit) {
   const gender=source.scan==='cropped-trousers'?'female':'male', data=fittedBodySurface(gender);
-  const {geom,surface,legs,refs,blend,thicknesses}=suitGeometry(data,source,style,gender,shoeFit);
+  const {geom,surface,legs,refs,blend,thicknesses}=suitGeometry(data,source,outfit,gender,shoeFit,style);
   const mat=material(style,source.scan,gender), deform=bindGarmentShape(source,surface,data.geometry);
   const skeleton=source.scene.getObjectByProperty('isSkinnedMesh',true).skeleton;
   const contacts=medialLegContacts(geom,createDriverAnatomy(skeleton));

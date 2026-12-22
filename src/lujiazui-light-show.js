@@ -176,7 +176,44 @@ const magnoliaLed=`
     northBundFestive*mix(vec3(.17,.43,1.02),vec3(.66,.77,1.06),rise)*(.57+.70*rise);
 `;
 const magnoliaPetals=`totalEmissiveRadiance=vec3(.92,.86,1.12)*1.62;`;
+// The two mapped glass globes are lit exhibition spaces. Retain the
+// continent mask and shadow at the meridians in the original atlas.
+const globeInterior = `
+  float equator=1.-smoothstep(3.,22.,abs(riverShowPosition.y-22.));
+  vec3 mapped=totalEmissiveRadiance;
+  totalEmissiveRadiance=mapped*vec3(3.3,6.6,5.5)*(.67+.63*equator);
+  totalEmissiveRadiance+=vec3(.025,.058,.045)*equator;
+`;
+const globeFrame = `
+  float h=riverShowPosition.y;
+  totalEmissiveRadiance+=vec3(.28,.48,.51)*smoothstep(1.,14.,h);
+`;
+// Wash on the pale piers, with a cooler edge under the cornice. The
+// aperture channel keeps architectural light off the meeting room glass.
+const meetingHall = `
+  float h=riverShowPosition.y;
+  vec2 local=riverShowPosition.xz-vec2(-383.,-1744.);
+  float axis=dot(local,vec2(-.45,.893))/8.4;
+  float column=abs(fract(axis+.5)-.5);
+  float spread=.024+.003*max(h,0.);
+  float beam=exp(-column*column/(spread*spread));
+  float side=1.-smoothstep(.47,.84,abs(inverseTransformDirection(normal,viewMatrix).y));
+  float light=smoothstep(1.,6.,h)*(1.-smoothstep(37.,45.,h));
+  float cap=exp(-abs(h-41.)*.86);
+  float opaque=1.;
+  #ifdef USE_ROUGHNESSMAP
+    opaque=1.-texelRoughness.r;
+  #endif
+  totalEmissiveRadiance+=side*opaque*(vec3(.77,.81,1.)*cap*.36+
+    vec3(.94,.85,.72)*(.036+beam*.35)*light);
+`;
+const hallPodium = `
+  diffuseColor.rgb*=.39;
+  totalEmissiveRadiance+=vec3(.05,.037,.022)*exp(-abs(riverShowPosition.y-6.)*.19);
+`;
 const effects = {
+  'convention-center': {'globe-glass':globeInterior,'globe-grid':globeFrame,
+    'arcade-glass':meetingHall,limestone:hallPodium},
   'sinar-mas-plaza': {'office-media-glass':magnoliaOffice,'media-led-rail':magnoliaLed,'petal-rim':magnoliaPetals},
   'oriental-pearl': pearlNightSurfaces,
   'shanghai-tower': shanghaiTowerEffects,

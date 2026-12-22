@@ -3,10 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { after, before, test } from 'node:test';
 import { MeshStandardMaterial, Vector3 } from 'three';
 import { createDriverAvatar } from '../src/driver-avatar.js';
-import { APPEARANCE_OPTIONS, fitBuild, selectedBuild, normalizeAppearance } from '../src/driver-appearance.js';
+import { APPEARANCE_OPTIONS, applyDriverPreset, fitBuild, selectedBuild, normalizeAppearance, restoreDriverAppearance } from '../src/driver-appearance.js';
 import { maleDesigns } from '../src/driver-male-studio.js';
 import { createPeriodDriver } from '../src/shanghai1936/period-driver.js';
 import { pedalSupport } from '../src/driver-passage.js';
+import {preloadDriverHair} from '../src/driver-hair.js';
 import { preloadFootwear } from '../src/driver-shoes.js';
 import { createDriverSkin, skinColor } from '../src/driver-skin.js';
 import { portraitSkinReferences } from '../src/driver-head-landmarks.js';
@@ -390,4 +391,162 @@ test('standing wrists and fingers clear the actual female hip and skirt on both 
       assert.ok(gap>.002 && gap<.12,'lateral clearance '+outfit+' '+JSON.stringify(shape)+': '+gap);
     }
   }finally{actor.dispose();}
+});
+
+test('each preset keeps identical proportions in flats, original shoes and heels',async()=>{
+  await Promise.all([preloadFootwear('runner'),preloadDriverHair()]);
+  const landmarks=['Head','Neck','Chest','Hips','LeftUpperLeg','LeftLowerLeg','LeftFoot','RightUpperLeg','RightLowerLeg','RightFoot'];
+  for(const [id] of APPEARANCE_OPTIONS.faceProfile){
+    const preset=applyDriverPreset({outfit:'mini',skirtTop:'redLeather',hosiery:'black'},id);
+    const actor=await createDriverAvatar(preset);
+    try{
+      function sample(shoes){
+        actor.setAppearance({...preset,shoes});
+        actor.root.updateMatrixWorld(true);
+        const points=landmarks.map(name=>actor.root.getObjectByName(name).getWorldPosition(new Vector3()));
+        const skirt=actor.root.getObjectByName('百褶裙与腰带');
+        const p=skirt.geometry.attributes.position;
+        for(let i=0;i<p.count;i+=71)points.push(skirt.getVertexPosition(i,new Vector3()).applyMatrix4(skirt.matrixWorld));
+        return points;
+      }
+      const flat=sample('loafer');
+      for(const shoes of ['highHeel','runner','original','highHeel','loafer']){
+        const elevated=sample(shoes);
+        const offset=shoes==='highHeel'?.066:shoes==='original'&&preset.gender==='female'?.018:0;
+        elevated.forEach((p,i)=>assert.ok(p.clone().setY(p.y-offset).distanceTo(flat[i])<.0001,
+          id+' '+shoes+' '+(landmarks[i]??'skirt')+' moved relative to the body'));
+        if(shoes!=='original')for(const side of ['Left','Right'])assert.ok(Math.abs(attachedSole(actor,side))<.001);
+      }
+      // The six builds share a camera and a ground plane. Sample both
+      // knees in the standing pose, relative to the original unlifted rig.
+      const ratios={scan:[.510,.272],sehun:[.522,.280],wonyoung:[.552,.283],
+        irene:[.532,.274],yifei:[.539,.278],karina:[.545,.281]};
+      const rest=sample('original'),height=actor.root.userData.height;
+      for(const [joint,ratio] of [[3,ratios[id][0]],[5,ratios[id][1]],[8,ratios[id][1]]])
+        assert.ok(Math.abs(rest[joint].y/height-ratio)<.004,id+' '+landmarks[joint]);
+      if(id==='wonyoung'){
+        const base=sample('original');
+        assert.ok(base[3].y>.945&&base[3].y<.965);
+        assert.ok(base[5].y>.483&&base[5].y<.497);
+        actor.setAppearance({...preset,kneeHeight:.5});actor.root.updateMatrixWorld(true);
+        const at=i=>actor.root.getObjectByName(landmarks[i]).getWorldPosition(new Vector3());
+        assert.ok(at(5).y>base[5].y+.025);
+        assert.ok(at(3).distanceTo(base[3])<.0001&&at(6).distanceTo(base[6])<.0001);
+      }
+    }finally{actor.dispose();}
+  }
+});
+
+test('Blender head coordinates arrive on the skinned GLB and remain independent of wardrobe and face sliders',async()=>{
+  const data=JSON.parse(await readFile(new URL('../src/driver-blender-heads.json',import.meta.url),'utf8'));
+  const indices=Buffer.from(data.indices,'base64');
+  const actor=await createDriverAvatar({gender:'female',outfit:'tee'});
+  try{
+    const mesh=actor.root.getObjectByProperty('isSkinnedMesh',true);
+    const base=mesh.geometry.attributes.position.array.slice();
+    assert.equal(base.length,3*data.count);
+    const seen=[];
+    for(const faceProfile of ['wonyoung','karina','irene','yifei']){
+      const look={gender:'female',faceProfile,outfit:'tee'};
+      const vec=Buffer.from(data.heads[faceProfile],'base64');
+      assert.equal(vec.length,indices.length*3);
+      actor.setAppearance(look);
+      const pos=mesh.geometry.attributes.position.array;
+      let changed=0;
+      for(let i=0;i<indices.length/2;i++){
+        const k=3*indices.readUInt16LE(i*2);
+        assert.ok(base[k+1]>1.46);
+        for(let a=0;a<3;a++){
+          const d=vec.readInt16LE((i*3+a)*2)/data.scale;
+          assert.ok(Math.abs(pos[k+a]-base[k+a]-d)<1e-6,faceProfile+' vertex '+k);
+          if(Math.abs(d)>.001)changed++;
+        }
+      }
+      assert.ok(changed>1000);
+      for(const prior of seen)assert.ok(prior.some((n,i)=>Math.abs(n-pos[i])>.002));
+      const snapshot=pos.slice();seen.push(snapshot);
+      actor.setAppearance({...look,eyeOpen:.6,chinDepth:-.4});
+      assert.ok(pos.some((n,i)=>Math.abs(n-snapshot[i])>.001));
+      actor.setAppearance({...look,outfit:'redLeather'});
+      assert.deepEqual(pos,snapshot);
+    }
+  } finally{actor.dispose();}
+});
+
+test('hairstyles follow the head, keep the body fixed and hide cleanly inside the cockpit and helmet',async()=>{
+  await preloadDriverHair();
+  const initial=applyDriverPreset({outfit:'sport'},'wonyoung');
+  const actor=await createDriverAvatar(initial);
+  try{
+    const body=actor.root.getObjectByProperty('isSkinnedMesh',true);
+    const carrier=actor.root.getObjectByName('驾驶员衣片').children[0].geometry.attributes.position;
+    const saved=carrier.array.slice(),hairMeshes=()=>body.parent.children.filter(n=>n.userData.style&&n.visible);
+    for(const hair of ['straight','bangs','bob','long','scan','straight']){
+      const look={...initial,hair};
+      actor.setAppearance(look);
+      assert.equal(hairMeshes().length,hair==='scan'?0:1);
+      assert.deepEqual(carrier.array,saved);
+      if(hair==='scan')continue;
+      const mesh=hairMeshes()[0];
+      assert.equal(mesh.skeleton,body.skeleton);
+      assert.equal(mesh.userData.style,hair);
+      const {position,skinWeight}=mesh.geometry.attributes;
+      assert.ok(position.array.every(Number.isFinite));
+      mesh.geometry.computeBoundingBox();
+      if(hair==='bob')assert.ok(mesh.geometry.boundingBox.min.y>1.424);
+      if(hair==='straight')assert.ok(mesh.geometry.boundingBox.min.y<1.15);
+      for(let i=0;i<position.count;i+=13){
+        let sum=0;
+        for(let a=0;a<4;a++)sum+=skinWeight.getComponent(i,a);
+        assert.ok(Math.abs(sum-1)<1e-5);
+      }
+      actor.setAppearance({...look,helmet:'carbon'});
+      assert.equal(hairMeshes().length,0);
+      actor.setAppearance(look);actor.setCockpit(true);
+      assert.equal(hairMeshes().length,0);
+      actor.setCockpit(false);
+      assert.equal(hairMeshes().length,1);
+      assert.equal(applyDriverPreset(look,'irene',true).hair,hair);
+    }
+  }finally{actor.dispose();}
+});
+
+test('only unedited, complete old builds receive the recalibrated proportions on load',()=>{
+  const preset=applyDriverPreset({outfit:'mini',shoes:'highHeel'},'wonyoung');
+  const old={...preset,hair:'long',legLength:.32,kneeHeight:-.4,armLength:.16,chinWidth:.18};
+  for(const key of ['abdomenTone','thighTone','gluteTone'])delete old[key];
+  const restored=restoreDriverAppearance(old);
+  assert.deepEqual(restored,{...preset,hair:'long',chinWidth:.18});
+  assert.deepEqual(restoreDriverAppearance(restored),restored);
+  for(const change of [{waist:0},{kneeHeight:0},{stature:0},{thighTone:0}]){
+    const custom={...old,...change};
+    assert.deepEqual(restoreDriverAppearance(custom),normalizeAppearance(custom));
+  }
+  assert.deepEqual(restoreDriverAppearance(null),normalizeAppearance({}));
+});
+
+test('each muscle control reshapes just its own surface without retargeting the feet or skeleton',async()=>{
+  for(const gender of ['female','male']){
+    const base={gender,outfit:'leather'}, actor=await createDriverAvatar(base);
+    try{
+      const mesh=actor.root.getObjectByName('驾驶员衣片').children[0];
+      const {position:p,_fitRest:rest}=mesh.geometry.attributes;
+      const neutral=p.array.slice(),bones=()=>mesh.skeleton.boneInverses.flatMap(b=>b.elements);
+      const reference=bones();
+      for(const [key,lo,hi] of [['thighTone',.44,.975],['gluteTone',.63,1.145],['abdomenTone',.91,1.24]]){
+        actor.setAppearance({...base,[key]:1});
+        assert.deepEqual(bones(),reference);
+        let changed=0,peak=0;
+        for(let i=0;i<p.count;i++){
+          const diff=Math.hypot(...[0,1,2].map(j=>p.array[3*i+j]-neutral[3*i+j]));
+          if(diff<.0005)continue;
+          assert.ok(rest.getY(i)>lo&&rest.getY(i)<hi,gender+' '+key+' near '+rest.getY(i));
+          peak=Math.max(peak,diff);changed++;
+        }
+        assert.ok(changed>70&&peak>.005&&peak<.016,key);
+        actor.setAppearance(base);
+        assert.deepEqual(p.array,neutral);
+      }
+    }finally{actor.dispose();}
+  }
 });

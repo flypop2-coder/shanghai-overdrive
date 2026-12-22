@@ -96,3 +96,24 @@ test('22 running cars transmit a chain impact without squeezing through the cars
   }
   assert.ok(race.hits>0);
 });
+
+test('high speed rail impacts settle without a spin or an uncontrolled slide across the road',()=>{
+  const course=new Course({points:[[0,0],[0,-3000]]});
+  const axles={wheelbase:2.8,rearZ:1.4};
+  const model=cars.find(c=>c.id==='812');
+  for(const side of [-1,1])for(const angle of [8,30,60,80,90])for(const hz of [60,120]){
+    const race=new RaceState(course,[model],[axles]),p=race.player;
+    const heading=side*angle*Math.PI/180;
+    Object.assign(p,startingPose(course,180,side*5,axles),{speed:70,heading});
+    for(let i=0;i<hz*2;i++){
+      race.step(1/hz,{},false);
+      assert.ok(Math.abs(p.spin)<1.7 && Math.abs(p.sideSpeed)<5);
+      assert.ok(side*p.lane>0);
+      if(angle>=80)assert.ok(Math.abs(p.heading-heading)<.04);
+    }
+    assert.ok(race.hits>=1);
+    assert.ok(Math.abs(p.sideSpeed)<.1 && Math.abs(p.spin)<.05);
+    if(angle===8)assert.ok(p.speed>48);
+    if(angle>=80)assert.ok(Math.abs(p.speed)<.1);
+  }
+});

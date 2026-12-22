@@ -1,3 +1,5 @@
+import {joinStreetCorners} from './street-seams.js';
+import {mapWork} from './map-work.js';
 import {stationCuts} from './magnolia-cuts.js';
 import {boxRoute} from './box-route.js';
 import {mergeStreetAsphalt,MountedRoadAsphalt,roadAsphalt} from './asphalt-coverage.js';
@@ -46,7 +48,7 @@ import { streetLighting } from './street-lights.js';
 import { attachBundStreetLights, isBundLightPosition } from './bund-street-lights.js';
 import { outdoorAsphalt } from './retail-street-walls.js';
 import { streetBuildingRows, hasStreetSoffit } from './drivable-clearance.js';
-import { joinedGroundStreet } from './ground-road-joins.js';
+import { pavedStreetEdges } from './ground-road-joins.js';
 import {streetDatum,drapeGroundQuad} from './street-elevation.js';
 import { joinedEdges } from './street-plan.js';
 import { addRoadside } from './roadside.js';
@@ -212,35 +214,44 @@ function terrain(root, city, survey, course, roadMat, minorRoadMat, districtPain
   for (const [roadIndex, [cat,line,width,layer,style,way]] of city.roads.entries()) {
     if (ringWays.has(way)||parkSurvey.bridgeWays.includes(way)) continue;
     if (registeredDeckWay(way, line, layer) || surveyedApproach(way)) continue;
-    if (layer>=0 && style===0 && (elevatedWaySection(way) || isDistrictCreekBridge(way))) {
-      for (const piece of rest(line,way,layer)) {
-        const visible=namedStreetWays.has(way) ? uncoveredRoadLines(piece,(x,z)=>inSurvey(survey.streets,x,z)) : [piece];
-        for (const points of visible) sideStreet(deckDetail,deckAsphalt,[cat,points,width,layer,style,way]);
+    if (layer<0)continue;
+    const motor=layer>=0 && style===0;
+    const elevated=motor && (layer>0 || elevatedWaySection(way) || isDistrictCreekBridge(way));
+    const w=motor ? (districtStreetSection(way)?.width ?? width ?? [5.8,8.2,11.6][cat])/2 : [2.9,4.1,5.8][cat];
+    // Only remove a street if its owner actually has a replacement here.
+    // Cut precisely at the survey boundary, including on long OSM segments.
+    for(const piece of motor ? rest(line,way,layer) : [line]){
+      const visible=(!motor || namedStreetWays.has(way))
+        ? uncoveredRoadLines(piece,(x,z)=>inSurvey(survey.streets,x,z)) : [piece];
+      for(const points of visible){
+        if(elevated){
+          sideStreet(deckDetail,deckAsphalt,[cat,points,width,layer,style,way]);
+          continue;
+        }
+        const surface=motor ? outdoorAsphalt(mappedMinorWay(minorRoadMat,way) ? minorStreets : streets,way) : streets;
+        const surveyed=motor && surveyedRoadPoints(way,points);
+        const edges=motor ? pavedStreetEdges(way,surveyed || points,surveyed ? p=>streetWidthAt(way,p,2*w) : 2*w)
+          : joinedEdges(points,2*w);
+        if(motor)joinStreetCorners(surface,way,edges);
+        const at=q=>[q[0],motor ? streetDatum : -.06,q[1]];
+        let fragments=[];
+        const flush=()=>{
+          if(fragments.length>1 && !raceWays.has(way))districtPaint.add(way,fragments,w*2,streetDatum);
+          fragments=[];
+        };
+        for(let i=1;i<edges.length;i++){
+          const a=edges[i-1],b=edges[i];
+          if(!motor){
+            surface.quad(at(a.left),at(b.left),at(b.right),at(a.right),WHITE);
+            continue;
+          }
+          drapeGroundQuad(surface,at(a.left),at(b.left),at(b.right),at(a.right),WHITE);
+          if(cuts?.streets[roadIndex+'/'+i])flush();
+          else {if (!fragments.length)fragments.push(a.p);fragments.push(b.p);}
+        }
+        flush();
       }
-      continue;
     }
-    const surface = layer===0 && style===0 ? outdoorAsphalt(mappedMinorWay(minorRoadMat,way) ? minorStreets : streets,way) : streets;
-    const w = layer===0 && style===0 ? (districtStreetSection(way)?.width ?? width ?? [5.8,8.2,11.6][cat])/2 : [2.9,4.1,5.8][cat];
-    // Ground streets use the same datum in the Bund race and streamed city.
-    // The existing basemap underlays remain below the surveyed race corridor.
-    const bed=layer===0 && style===0 && !raceWays.has(way) && districtStreetSection(way) ? streetDatum : -.06;
-    let fragments=[];
-    const flush=()=>{if(fragments.length>1 && !raceWays.has(way))districtPaint.add(way,fragments,w*2,bed); fragments=[];};
-    const surveyed = layer===0 && style===0 && surveyedRoadPoints(way,line);
-    const edges = layer===0 && style===0
-      ? joinedGroundStreet(way,surveyed || line,surveyed ? p=>streetWidthAt(way,p,2*w) : 2*w)
-      : joinedEdges(line,2*w);
-    for (let i = 1; i < edges.length; i++) {
-      const a = edges[i - 1],
-        b = edges[i];
-      if (inSurvey(survey.streets,(a.p[0]+b.p[0])/2,(a.p[1]+b.p[1])/2)) { flush(); continue; }
-      const at = (q) => [q[0], bed, q[1]];
-      if (bed===streetDatum) drapeGroundQuad(surface,at(a.left),at(b.left),at(b.right),at(a.right),WHITE);
-      else surface.quad(at(a.left),at(b.left),at(b.right),at(a.right),WHITE);
-      if (cuts?.streets[roadIndex + '/' + i]) flush();
-      else if (layer===0) {if (!fragments.length) fragments.push(a.p); fragments.push(b.p);}
-    }
-    flush();
   }
   // Cut the current kerb-to-kerb asphalt. Baked ramp fragments contain the
   // historical class width and can leave a step beside a remeasured road.
@@ -703,6 +714,7 @@ export function cityScene(course, city, environment, panorama, district, kit, as
     if(boxRoute(road))acoustics.addTunnels(road,s=>road.roadEdges(s));
     root.add(pavement.mount(drawRoad(road,from,to,approachMats,plan,false,false)));
   }
+  const work=mapWork();
   let extra = addRoadside(scene, kit, roadMat, true);
   const first = course.at(0);
   extra.update(0, new T.Vector3(first.x, first.y, first.z));
@@ -712,15 +724,21 @@ export function cityScene(course, city, environment, panorama, district, kit, as
     sharedLamps.update(p);
     groundCover.update(p);
     crossingStream.update(p);
-    districtPaint.update(p);
+    districtPaint.update(p,work);
     extra ??= addRoadside(scene, kit, roadMat, scene.userData.night);
-    extra.update(s,p);
+    extra.update(s,p,work);
+    work.run();
     updateSun(p);
     atmosphere.lightAt(p);
     const clock = scene.userData.raceWater.material.uniforms?.clock;
     if (clock) clock.value = performance.now() * .001;
   };
-  scene.userData.suspend = () => { crossingStream.suspend(); districtPaint.suspend(); groundCover.suspend(); extra?.dispose(); extra = null; lighting.suspend(); };
+  scene.userData.readyAt = async (point,station) => {
+    scene.userData.stream(station,point);
+    await Promise.all([work.drain(),crossingStream.readyNearby(),groundCover.ready(point)]);
+    return true;
+  };
+  scene.userData.suspend = () => { crossingStream.suspend(); districtPaint.suspend(); groundCover.suspend(); pavement.removeTogether(()=>extra?.dispose()); extra = null; lighting.suspend(); };
   const streets = addShanghaiStreets(
     root,
     district.survey,
@@ -735,6 +753,7 @@ export function cityScene(course, city, environment, panorama, district, kit, as
   );
   districtPaint.update(first);
   const sharedLamps = attachBundStreetLights(scene,network,lighting,true,roadMat,kit.maps);
+  sharedLamps.update(first);
   const lightLamps = urbanFurniture(root, course, district.survey, junctions, lighting, plan, network);
   finishSign(root, course);
   const bridgeLights = addNanpuBridge(root,course,true);

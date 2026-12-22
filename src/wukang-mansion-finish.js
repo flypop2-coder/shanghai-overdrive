@@ -387,8 +387,8 @@ export function finishWukangMansion(entry,group,night) {
   shop.emissiveMap=shop.map;
   group.add(layer);
   function setNight(dark){
-    room.emissiveIntensity=dark?.64:.067;
-    shop.emissiveIntensity=dark?1.74:.91;
+    room.emissiveIntensity=dark?.34:.067;
+    shop.emissiveIntensity=dark?1.21:.91;
     pane.envMapIntensity=room.envMapIntensity=dark?.23:.73;
   }
   setNight(night);

@@ -48,10 +48,10 @@ function glazedSphere(upper) {
       float pearlReset = smoothstep(65., 72., lujiazuiShowTime);
       vec3 pearlCues = emissiveColor.rgb;
       float pearlDrive = mix(mix(mix(pearlCues.r, pearlCues.g, pearlGold), pearlCues.b, pearlRed), pearlCues.r, pearlReset);
-      vec3 pearlOff = mix(mix(mix(vec3(.38,.11,.62), vec3(.53,.11,.032), pearlGold),
-                               vec3(.56,.023,.065), pearlRed), vec3(.38,.11,.62), pearlReset);
-      vec3 pearlWhite = mix(mix(mix(vec3(.92,.84,.79), vec3(1.,.69,.28), pearlGold),
-                                 vec3(1.,.27,.16), pearlRed), vec3(.92,.84,.79), pearlReset);
+      vec3 pearlOff = mix(mix(mix(vec3(.065,.14,.49), vec3(.53,.11,.032), pearlGold),
+                               vec3(.56,.023,.065), pearlRed), vec3(.065,.14,.49), pearlReset);
+      vec3 pearlWhite = mix(mix(mix(vec3(.63,.81,1.), vec3(1.,.69,.28), pearlGold),
+                                 vec3(1.,.27,.16), pearlRed), vec3(.63,.81,1.), pearlReset);
       vec3 pearlLED = mix(pearlOff, pearlWhite, smoothstep(.12,.91,pearlDrive));
       float pearlPower = .045 + .955 * pearlDrive;
       float pearlFlux = mix(59.,${upper ? '33.' : '27.'},pearlGlare) * pearlHot.x * pearlHot.y
@@ -67,8 +67,10 @@ const floodPalette = `
   float pearlGold = smoothstep(18., 24., lujiazuiShowTime);
   float pearlRed = smoothstep(42., 48., lujiazuiShowTime);
   float pearlReset = smoothstep(65., 72., lujiazuiShowTime);
-  vec3 pearlFlood = mix(mix(mix(vec3(.39,.21,.84), vec3(.86,.34,.10), pearlGold),
-                            vec3(.84,.035,.067), pearlRed), vec3(.39,.21,.84), pearlReset);
+  vec3 baseWash=mix(vec3(.27,.079,.75),vec3(.97,.042,.265),
+                     smoothstep(86.,143.,riverShowPosition.y));
+  vec3 pearlFlood = mix(mix(mix(baseWash, vec3(.86,.34,.10), pearlGold),
+                            vec3(.84,.035,.067), pearlRed), baseWash, pearlReset);
 `;
 const shell = `${floodPalette}
   vec3 pearlNormal = inverseTransformDirection(normal, viewMatrix);
@@ -83,11 +85,16 @@ const shafts = `${floodPalette}
   float pearlBeam = pow(.5+.5*cos(atan(pearlNormal.z,pearlNormal.x)*3.+.45), mix(4.,1.1,pearlFoot));
   float pearlWash = .09 + 1.95 * smoothstep(.0,.065,pearlFoot)*exp(-3.0*pearlFoot);
   diffuseColor.rgb *= .19;
-  totalEmissiveRadiance = pearlFlood * (.045 + (.13+.87*pearlBeam)*pearlWash);
+  float pearlSide=smoothstep(114.,147.,riverShowPosition.y);
+  totalEmissiveRadiance = pearlFlood * (.028 + (.21+.79*pearlBeam)*pearlWash)*mix(.61,1.12,pearlSide);
 `;
 const antenna = `${floodPalette}
   float pearlMast = .5 + .5 * cos((riverShowPosition.y-306.)*.205);
-  totalEmissiveRadiance += pearlFlood * (.055 + .38*pearlMast*pearlMast);
+  float mastY=riverShowPosition.y;
+  float foot=1.-smoothstep(331.,359.,mastY);
+  float beacon=exp(-abs(mastY-467.)*.85)+exp(-abs(mastY-372.)*.63);
+  totalEmissiveRadiance += mix(vec3(.034,.044,.067),vec3(1.,.53,.065),foot)
+      *(.40+1.18*pearlMast*pearlMast)+vec3(3.6,3.4,3.1)*beacon;
 `;
 const gallery = `${floodPalette}
   diffuseColor.rgb *= .34;
@@ -95,7 +102,7 @@ const gallery = `${floodPalette}
   #ifdef USE_MAP
     float pearlRoom = step(.77, fract(floor(vMapUv.x*64.)*.61803));
     float pearlInside = smoothstep(.08,.28,vMapUv.y) * (1.-smoothstep(.73,.94,vMapUv.y));
-    totalEmissiveRadiance += vec3(.35,.22,.13) * (.06 + .50*pearlRoom*pearlInside);
+    totalEmissiveRadiance += vec3(.30,.17,.08) * (.035 + .39*pearlRoom*pearlInside);
   #endif
 `;
 const trim = `${floodPalette}

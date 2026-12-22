@@ -1,3 +1,4 @@
+import sections from '../tools/surveys/junction-grades.json' with {type:'json'};
 import ports from '../tools/surveys/ground-port-heights.json' with {type:'json'};
 
 // OSM layer describes stacking. The ordinary ground streets share the datum
@@ -90,12 +91,47 @@ for (const [dx,dz,cm] of ports) {
     }
 }
 
+// Project onto the whole carriageway, including the opposing lanes at
+// a level crossing. Keep a spatial index so a remote tile never has to
+// traverse other districts' junctions.
+const approaches=new Map(), taper=22;
+for(const [dx,dz,ux,uz,half,lo,hi,mm,grade] of sections){
+  const x=dx/10,z=dz/10,tx=ux/10000,tz=uz/10000;
+  const extent=Math.max(-lo,hi)/10, pad=taper+step*Math.SQRT2;
+  const w=Math.abs(tx)*half/10+Math.abs(tz)*extent+pad;
+  const h=Math.abs(tz)*half/10+Math.abs(tx)*extent+pad;
+  const row={x,z,tx,tz,half:half/10,l:lo/10,r:hi/10,y:mm/1000-streetDatum,
+    slope:grade/10000,x0:x-w,x1:x+w,z0:z-h,z1:z+h};
+  for(let a=Math.floor(row.x0/cellSize);a<=Math.floor(row.x1/cellSize);a++)
+    for(let b=Math.floor(row.z0/cellSize);b<=Math.floor(row.z1/cellSize);b++){
+      const key=cell(a,b);
+      if(!approaches.has(key))approaches.set(key,[]);
+      approaches.get(key).push(row);
+    }
+}
+
+function junctionRise(rows,x,z,base){
+  let distance=taper*taper, offset=base;
+  for(const p of rows){
+    const u=(x-p.x)*p.tx+(z-p.z)*p.tz;
+    const v=(z-p.z)*p.tx-(x-p.x)*p.tz;
+    const d=Math.max(0,Math.abs(u)-p.half)**2+Math.max(0,p.l-v,v-p.r)**2;
+    if(d>=distance)continue;
+    distance=d;
+    offset=p.y+p.slope*Math.max(-p.half,Math.min(p.half,u));
+    if(!d)break;
+  }
+  const t=Math.sqrt(distance)/taper;
+  return offset+(base-offset)*t*t*(3-2*t);
+}
+
 // Multiple registered mouths can overlap. An exact height at each connection
 // and a smooth falloff to the common ground avoid a step between their owners.
 function knot(x,z) {
   const key=cell(x/step,z/step);
   if (heights.has(key)) return heights.get(key);
-  const samples=grid.get(cell(Math.floor(x/cellSize),Math.floor(z/cellSize)));
+  const area=cell(Math.floor(x/cellSize),Math.floor(z/cellSize));
+  const samples=grid.get(area),rows=approaches.get(area);
 
   let sum=0, weight=1;
   for (const p of samples??[]) {
@@ -105,13 +141,22 @@ function knot(x,z) {
     const w=(1-u)**3/u;
     sum+=w*p.offset; weight+=w;
   }
-  const rise=apronRise(x,z)||sum/weight;
+  const apron=apronRise(x,z),base=apron||sum/weight;
+  let rise=rows ? junctionRise(rows,x,z,base) : base;
+  // The hand-surveyed PuCheng carriageway runs beside the ramp cut.
+  // Its taper and the level X3 forecourt must survive nearby junctions.
+  if(x>0 && apron>0)rise=Math.max(apron,rise);
+  if(x>122&&x<196&&z> -1152&&z< -1110){
+    const t=Math.min(1,Math.hypot(x-149,z+1135)/16);
+    rise=base+(rise-base)*t*t*(3-2*t);
+  }
   heights.set(key,rise);
   return rise;
 }
 
 export function groundRise(x,z) {
-  if (!grid.has(cell(Math.floor(x/cellSize),Math.floor(z/cellSize))) && !nearApron(x,z)) return 0;
+  const area=cell(Math.floor(x/cellSize),Math.floor(z/cellSize));
+  if (!grid.has(area) && !approaches.has(area) && !nearApron(x,z)) return 0;
   const a=Math.floor(x/step)*step, b=Math.floor(z/step)*step;
   const u=(x-a)/step,v=(z-b)/step,lo=knot(a,b),hi=knot(a+step,b+step);
   return u>=v ? lo*(1-u)+knot(a+step,b)*(u-v)+hi*v :
@@ -122,10 +167,23 @@ function nearGroundPorts(x0,z0,x1,z1) {
   for(const [l,t,r,b] of levelAreas)if(x1>l-reach&&x0<r+reach&&z1>t-reach&&z0<b+reach)return true;
   for (let a=Math.floor(x0/cellSize);a<=Math.floor(x1/cellSize);a++)
     for (let b=Math.floor(z0/cellSize);b<=Math.floor(z1/cellSize);b++) {
-      const samples=grid.get(cell(a,b));
+      const key=cell(a,b),samples=grid.get(key);
+      if(approaches.get(key)?.some(p=>x1>=p.x0&&x0<=p.x1&&z1>=p.z0&&z0<=p.z1))return true;
       if (samples?.some(p=>Math.max(x0-p.x,0,p.x-x1)**2+Math.max(z0-p.z,0,p.z-z1)**2<reach*reach)) return true;
     }
   return false;
+}
+
+// A flat block (including a raised junction) needs just its original
+// triangles. Check every lattice vertex in the box, not just its corners.
+function constantRise(x0,z0,x1,z1){
+  const left=Math.floor(x0/step)*step,top=Math.floor(z0/step)*step;
+  const right=Math.ceil(x1/step)*step,bottom=Math.ceil(z1/step)*step;
+  if((right-left+step)*(bottom-top+step)>64*step*step)return null;
+  const y=knot(left,top);
+  for(let x=left;x<=right;x+=step)for(let z=top;z<=bottom;z+=step)
+    if(Math.abs(y-knot(x,z))>1e-8)return null;
+  return y;
 }
 
 // Slice against the same world-space height triangles on either side of a
@@ -156,6 +214,10 @@ export function drapeGroundTriangle(batch,a,b,c,color) {
     const xs=poly.map(p=>p[0]),zs=poly.map(p=>p[2]);
     const x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);
     if (!nearGroundPorts(x0,z0,x1,z1)) return emit(poly,false);
+    if(x1-x0>step || z1-z0>step){
+      const rise=constantRise(x0,z0,x1,z1);
+      if(rise!==null)return emit(poly,rise!==0);
+    }
     const split=(lo,hi)=>{
       const first=Math.floor((lo+1e-6)/step)+1,last=Math.ceil((hi-1e-6)/step)-1;
       return first<=last ? Math.floor((first+last)/2)*step : null;

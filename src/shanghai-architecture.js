@@ -26,6 +26,7 @@ import { loadBuildingUses } from './shanghai-building-use.js';
 import { tenantInteriors } from './shanghai-night-use.js';
 import { surveyedMasonryDay, surveyedMasonryNight, surveyWindowLayout } from './surveyed-masonry-night.js';
 import elevations from './lujiazui-elevations.json' with { type: 'json' };
+import { exchangeSpan, exchangeTrusses } from './securities-exchange.js';
 import {
   buildingFinish,
   curtainMaterial,
@@ -1316,11 +1317,12 @@ export function addShanghaiBuildings(
     const parent = byID.get(b.parent);
     const finish =
       !front && buildingFinish(b, parent, reflectionCatalog?.buildings[b.id]);
-    const footprint = b.id === infoSpec.sourceBuildingId ? infoSpec.retainedPoly : b.poly;
+    const footprint = b.id === infoSpec.sourceBuildingId ? infoSpec.retainedPoly : exchangeSpan(b);
     for (const [h,base,outer,,holes,id] of waterfrontStreetRows(b,bodyTop,bodyBase,footprint)) {
       const poly = [outer,...holes], roofLevel = h===bodyTop;
       const [x, z] = mean(poly[0]);
       const solid = localBatch(x, z, front ? 'historicStone' : 'plain');
+      if (b.id === 'w153273252') exchangeTrusses(solid, outer, base, h);
       if (hasStreetSoffit(id,outer,base,holes))
         flat({tri:(a,b,c,colour)=>solid.tri(c,b,a,colour)},outer,base,greyRoof,holes);
       if (roofLevel && b.id === 'w520990200') auroraSign(poly[0], h, localBatch(x, z, 'aurora'));

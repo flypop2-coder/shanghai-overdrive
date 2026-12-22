@@ -1,6 +1,6 @@
 import { Matrix3, Matrix4, Vector3, MathUtils } from 'three';
 
-const rigKeys = ['stature','legLength','legShape','legGap','armLength','hips'];
+const rigKeys = ['stature','legLength','kneeHeight','legShape','legGap','armLength','hips'];
 const smooth = (x,a,b) => MathUtils.smoothstep(x,a,b);
 const cache = new WeakMap();
 
@@ -45,6 +45,10 @@ export function createDriverAnatomy(skeleton) {
       const fromHip=1-smooth(y,s.knee.y,s.hip.y);
       write('legGap',s.sign*(.027-.014*rise)*w,0,0);
       if (!k.foot) {
+        // Redistribute length between femur and shin. The same field
+        // moves the knee joint and both sides of the cloth at the knee,
+        // and is zero at the hip and ankle, regardless of shoe lift.
+        write('kneeHeight',0,.036*fromAnkle*fromHip*w,0);
         write('legShape',s.sign*.024*fromAnkle*fromHip*w,0,0);
         write('hips',s.sign*Math.abs(s.hip.x-pelvis.x)*.17*smooth(y,s.knee.y-.04,s.hip.y)*w,0,0);
       }

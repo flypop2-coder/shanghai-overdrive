@@ -1,7 +1,7 @@
 import { MeshLambertMaterial, NoColorSpace, TextureLoader } from 'three';
 import { mapAsset } from './course.js';
 import { daylightGlazing, authoredPane, namedGlazing } from './daylight-glazing.js';
-import { tenantInteriors } from './shanghai-night-use.js';
+import { lampSpectrum, tenantInteriors } from './shanghai-night-use.js';
 
 // Original Rob Li UV repeats: bays, storeys, probable office band. The glass
 // colour mask was baked by build_jingan_authored_buildings.texture_variant.
@@ -103,6 +103,7 @@ function nightVariant(day, type, mask) {
       `;
     } else {
       shader.uniforms.importedWindowLight={value:mask};
+      shader.fragmentShader=lampSpectrum+shader.fragmentShader;
       shader.fragmentShader='uniform sampler2D importedWindowLight;\n'+shader.fragmentShader;
       const sample=mask ? 'vec2 registeredLights = texture2D(importedWindowLight,vMapUv).rg * wallSide;'
                         : 'vec2 registeredLights=vec2(0.);';
@@ -116,23 +117,27 @@ function nightVariant(day, type, mask) {
         `);
         emission=sample+`
           float phase=fract(round(wallPhase)*.61803399);
-          vec3 room=mix(vec3(.77,.62,.46),vec3(.75,.72,.65),smoothstep(.2,.83,phase));
           // Preserve frames, curtains and texture inside the source window.
           // Light ceiling edges occupy less area than the darker rear wall.
           float transmission=clamp(luma/(luma+.07),.17,.91);
           vec2 cell=wallMetres/vec2(3.4,3.65)+phase;
+          float width=max(fwidth(cell.x)*.5,fwidth(cell.y));
+          float filtered=smoothstep(.3,1.1,width);
+          float suite=fract(dot(floor(cell*vec2(.5,1.)),vec2(.38197,.75488))+phase);
+          vec3 room=roomWhite(mix(.24+.67*suite,.58,filtered),phase);
           vec2 edge=abs(fract(cell)-.5);
           float shade=.41+.32*smoothstep(.09,.43,edge.y)+.14*(1.-smoothstep(.34,.49,edge.x));
           shade=mix(shade,.66,smoothstep(.25,.8,max(fwidth(cell.x),fwidth(cell.y))));
-          totalEmissiveRadiance+=room*registeredLights.r*mix(.28,.56,phase)*transmission*shade;
+          totalEmissiveRadiance+=room*registeredLights.r*mix(.12,.34,phase)*transmission*shade;
           totalEmissiveRadiance+=diffuseColor.rgb*vec3(.12,.083,.052)*registeredLights.g;
         `;
       } else {
         emission=sample+`
           // The photography already includes the visible shop interiors.
           // Preserve its real doors, displays and dark frame outlines.
-          totalEmissiveRadiance+=diffuseColor.rgb*vec3(.85,.79,.68)*registeredLights.g;
-          totalEmissiveRadiance+=vec3(.58,.45,.32)*registeredLights.r;
+          totalEmissiveRadiance+=diffuseColor.rgb*vec3(.61,.58,.50)*registeredLights.g;
+          float phase=fract(round(wallPhase)*.61803399);
+          totalEmissiveRadiance+=roomWhite(.29+.58*phase,.56)*.22*registeredLights.r;
         `;
       }
     }

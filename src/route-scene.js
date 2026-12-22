@@ -1,3 +1,4 @@
+import {approachEdges,approachHeight,joinStreetCorners} from './street-seams.js';
 import {changzhiEdges,changzhiWay} from './changzhi-road.js';
 import {boxRoute} from './box-route.js';
 import {xinjianRoad} from './xinjian-tunnel.js';
@@ -9,7 +10,8 @@ import { yananMainline, addYananDeck, yananPier } from './yanan-deck-finish.js';
 import { nanjingPavingWay } from './nanjing-paving.js';
 import { squareBuilding } from './peoples-square-architecture.js';
 import { nanjingBuildingTags } from './nanjing-building-survey.js';
-import {mergeStreetAsphalt,MountedRoadAsphalt,roadAsphalt} from './asphalt-coverage.js';
+import {blockRange,blockStream,gridStream,mapWork,finishWork} from './map-work.js';
+import {mergeSteps,MountedRoadAsphalt,roadAsphalt} from './asphalt-coverage.js';
 import { parkSurvey } from './north-bund-park-site.js';
 import {addNanpuBridge} from './nanpu-bridge.js';
 import {addNanpuApproaches,nanpuApproachRange,nanpuSupportsOwned} from './nanpu-approaches.js';
@@ -22,13 +24,14 @@ import { centerYellow, laneWhite } from './road-paint.js';
 import { yananGlazing } from './yanan-glazing.js';
 import { documentedHengfuWall, hengfuSpire, loadHengfu, nearHengfu } from './hengfu-streetscape.js';
 import { addWukangPavements, loadWukangPavements, nearWukang } from './wukang-pavements.js';
+import {wukangPlaza} from './wukang-place.js';
 import { installWukangShops, wukangBuilding } from './wukang-junction.js';
 import { registerPlaza } from './wukang-plaza.js';
 import { loadYananCorridor } from './yanan-corridor.js';
 import { junctionsForRace, districtCrossingPath, districtPaintBatches, districtRoadStyles, attachDistrictPaint, districtStreetDetails } from './district-junctions.js';
 import { districtStreetSection, surveyedRoadPoints, streetWidthAt } from './district-road-sections.js';
 import { isEastDaming, northBundRoad } from './north-bund-road.js';
-import { trimCrossingBeds } from './bund-junctions.js';
+import { trimCrossingBeds, trimBedSteps } from './bund-junctions.js';
 import {approachKerbs} from './century-kerbs.js';
 import { portalOpenings, portalStations, portalTerrain } from './portal-terrain.js';
 import { addBundPaint } from './bund-road-markings.js';
@@ -50,7 +53,7 @@ import { elevatedDeck, elevatedLanePaint } from './elevated-road-paint.js';
 import {addVerifiedBridgeSides,hasVerifiedBridgeBed} from './verified-bridge-sections.js';
 import {deckHeight,hasDeckGrade,isGroundApproach} from './elevated-road-grades.js';
 import {elevatedWayStation} from './elevated-road-sections.js';
-import { joinedGroundStreet } from './ground-road-joins.js';
+import { pavedStreetEdges } from './ground-road-joins.js';
 import {atStreetGrade,streetDatum,streetGradeEdges,drapeGroundQuad} from './street-elevation.js';
 import { joinedEdges } from './street-plan.js';
 import { loadAsphalt, asphaltMaterial, mappedMinorWay, minorStreetRuns } from './road-surface.js';
@@ -184,7 +187,10 @@ function box(batch, x, y, z, rx, ry, rz, col) {
   batch.quad(d, D, A, a, col);
   batch.quad(D, C, B, A, col);
 }
-export function drawRoad(course, start, end, mats, plan, hasModelSurface, raceMarkings = true, replacements) {
+export function drawRoad(...args) {
+  return finishWork(drawRoadSteps(...args));
+}
+export function* drawRoadSteps(course, start, end, mats, plan, hasModelSurface, raceMarkings = true, replacements) {
   if(course.data?.renmin)return renminRoad(course,start,end,mats);
   if(boxRoute(course))return ringUnderpass(course,start,end,mats);
   if(course.data.xinjian)return xinjianRoad(course,start,end,mats,plan);
@@ -193,14 +199,14 @@ export function drawRoad(course, start, end, mats, plan, hasModelSurface, raceMa
   const owned = course.data.modelDeck;
   if (owned) {
     const group=new T.Group();
-    if(start<owned[0])group.add(roadGeometry(course,start,Math.min(end,owned[0]),mats,plan,hasModelSurface,raceMarkings));
-    if(end>owned[1])group.add(roadGeometry(course,Math.max(start,owned[1]),end,mats,plan,hasModelSurface,raceMarkings));
+    if(start<owned[0])group.add(yield* roadGeometrySteps(course,start,Math.min(end,owned[0]),mats,plan,hasModelSurface,raceMarkings));
+    if(end>owned[1])group.add(yield* roadGeometrySteps(course,Math.max(start,owned[1]),end,mats,plan,hasModelSurface,raceMarkings));
     const from=Math.max(start,owned[0]), to=Math.min(end,owned[1]);
     const bucket=replacements?.forBridge(course.data.modelLandmark);
     if(bucket && from<to){
       // Supply tyres and the loading frame with the same graded pavement until
       // the painted, surveyed deck is mounted. Keep this fallback on a failed load.
-      const fallback=roadGeometry(course,from,to,mats,plan,false,false);
+      const fallback=yield* roadGeometrySteps(course,from,to,mats,plan,false,false);
       fallback.traverse(mesh=>{delete mesh.userData.asphaltOwner;});
       group.add(fallback);
       group.userData.releaseBridgeFallback=replacements.bind(bucket,fallback);
@@ -212,18 +218,18 @@ export function drawRoad(course, start, end, mats, plan, hasModelSurface, raceMa
     const [first,last]=spec.range;
     const g=new T.Group();
     if (course.id!=='bund-lujiazui' && start<first)
-      g.add(roadGeometry(course,start,Math.min(end,first),mats,plan,hasModelSurface,raceMarkings));
+      g.add(yield* roadGeometrySteps(course,start,Math.min(end,first),mats,plan,hasModelSurface,raceMarkings));
     if (end>last+.002) {
       const from=Math.max(start,last);
       if (replacements && course.data.bridgeSurvey) {
         const [lo,hi]=nanpuApproachRange;
-        if(from<lo)g.add(roadGeometry(course,from,Math.min(end,lo),mats,plan,hasModelSurface,raceMarkings));
-        if(end>hi)g.add(roadGeometry(course,Math.max(from,hi),end,mats,plan,hasModelSurface,raceMarkings));
-      } else g.add(roadGeometry(course,from,end,mats,plan,hasModelSurface,raceMarkings));
+        if(from<lo)g.add(yield* roadGeometrySteps(course,from,Math.min(end,lo),mats,plan,hasModelSurface,raceMarkings));
+        if(end>hi)g.add(yield* roadGeometrySteps(course,Math.max(from,hi),end,mats,plan,hasModelSurface,raceMarkings));
+      } else g.add(yield* roadGeometrySteps(course,from,end,mats,plan,hasModelSurface,raceMarkings));
     }
     return g;
   }
-  return roadGeometry(course,start,end,mats,plan,hasModelSurface,raceMarkings);
+  return yield* roadGeometrySteps(course,start,end,mats,plan,hasModelSurface,raceMarkings);
 }
 
 // Fixed bridge pavement remains visible from the opposite bank and high above
@@ -333,7 +339,10 @@ export function addBundRoadSurface(scene,network,mats,lighting=scene.userData.st
   return group;
 }
 
-function roadGeometry(course,start,end,mats,plan,hasModelSurface,raceMarkings,registered=false) {
+function roadGeometry(...args) {
+  return finishWork(roadGeometrySteps(...args));
+}
+function* roadGeometrySteps(course,start,end,mats,plan,hasModelSurface,raceMarkings,registered=false) {
   const surface = new Batch(), hengfuSurface = new Batch(), grass = new Batch(),
     markings = new Batch(),
     plain = new Batch(),
@@ -362,6 +371,7 @@ function roadGeometry(course,start,end,mats,plan,hasModelSurface,raceMarkings,re
   const pairedBatches = { tarmac: plain, mark: markings, structure: detail, grass,
     colors: { white: paint.line, curb: paint.curb, planted: paint.grass, rail: paint.steel, deck: paint.deck } };
   for (let k = 1; k < knots.length; k++) {
+    if(k%12===0)yield;
     const s = knots[k - 1], next = knots[k], mid = (s + next) / 2,
       a = course.at(s),
       b = course.at(next);
@@ -528,19 +538,19 @@ function roadGeometry(course,start,end,mats,plan,hasModelSurface,raceMarkings,re
   }
   const g = new T.Group();
   const spanRange=[start,last];
-  if (mats.hengfuRoad) roadAsphalt(meshInto(g, trimCrossingBeds(hengfuSurface,plan.crossingBeds), mats.hengfuRoad),course.id,spanRange);
-  roadAsphalt(meshInto(g, trimCrossingBeds(surface,plan.crossingBeds), mats.streetRoad ?? mats.road),course.id,spanRange);
-  roadAsphalt(meshInto(g, trimCrossingBeds(plain,plan.crossingBeds), circuitRoad ? mats.trackRoad ?? mats.road : mats.road),course.id,spanRange);
-  walkSurface(meshInto(g, trimCrossingBeds(grass,plan.crossingBeds), mats.medianGrass ?? mats.solid), 'grass');
+  if (mats.hengfuRoad) roadAsphalt(meshInto(g, yield* trimBedSteps(hengfuSurface,plan.crossingBeds), mats.hengfuRoad),course.id,spanRange);
+  roadAsphalt(meshInto(g, yield* trimBedSteps(surface,plan.crossingBeds), mats.streetRoad ?? mats.road),course.id,spanRange);
+  roadAsphalt(meshInto(g, yield* trimBedSteps(plain,plan.crossingBeds), circuitRoad ? mats.trackRoad ?? mats.road : mats.road),course.id,spanRange);
+  walkSurface(meshInto(g, yield* trimBedSteps(grass,plan.crossingBeds), mats.medianGrass ?? mats.solid), 'grass');
   meshInto(g, promenade, mats.quayStone);
   meshInto(g, concreteWalk, mats.quayConcrete);
   if(mats.tunnelLens) meshInto(g, ceilingLights, mats.tunnelLens);
-  const paintMesh=meshInto(g, trimCrossingBeds(markings,plan.crossingBeds), mats.districtPaint ?? mats.roadDetail ?? mats.solid);
+  const paintMesh=meshInto(g, yield* trimBedSteps(markings,plan.crossingBeds), mats.districtPaint ?? mats.roadDetail ?? mats.solid);
   if(paintMesh && course.id==='yanan-central'){
     paintMesh.userData.roadMarkingOwner=course.id;
     paintMesh.userData.asphaltSpan=spanRange;
   }
-  const structure = meshInto(g, trimCrossingBeds(detail,approachKerbs(course,plan.crossingBeds,start,last)), mats.roadDetail ?? mats.solid);
+  const structure = meshInto(g, yield* trimBedSteps(detail,approachKerbs(course,plan.crossingBeds,start,last)), mats.roadDetail ?? mats.solid);
   g.children.forEach((n) => {
     n.receiveShadow = true;
     // Only the solid spans block sunlight. Markings, surface streets and
@@ -582,12 +592,14 @@ export function sideStreet(batch, roads, item, district, protectedPoint) {
   const color = style === 2 ? paint.apron : style === 3 ? paint.steel : style === 4 ? paint.sidewalk : white;
   const surveyedPoints = !layer && !style && surveyedRoadPoints(way,pts);
   let edges = deck ?? (layer===0 && style===0
-    ? joinedGroundStreet(way,surveyedPoints || pts,surveyedPoints ? p=>streetWidthAt(way,p,half*2) : half*2)
+    ? pavedStreetEdges(way,surveyedPoints || pts,surveyedPoints ? p=>streetWidthAt(way,p,half*2) : half*2)
     : joinedEdges(pts,half*2));
+  if(!deck && layer===1 && !style && !riverSpans.has(way))edges=approachEdges(way,edges);
   const onGround=!deck && y===streetDatum;
   const changzhi=onGround && style===0 && changzhiWay(way);
   if(changzhi)edges=changzhiEdges(changzhi,edges);
   if (onGround && riverSpans.has(way)) edges=streetGradeEdges(edges);
+  if(!style)joinStreetCorners(surface,way,edges,color);
   const groundPoint=p=>[p[0],streetDatum,p[1]];
   for (let i = 1; i < edges.length; i++) {
     const a = edges[i - 1],
@@ -874,7 +886,7 @@ export function nativeRoadRemainders(course,approaches=[]) {
     const graded=hasDeckGrade(way);
     return uncoveredRoadLines(line,(x,z,dx,dz,len)=>{
       const y=graded ? atStreetGrade(x,z,deckHeight(way,elevatedWayStation(way,x,z))) :
-        layer>0 ? layer*5.45+.05 : atStreetGrade(x,z,streetDatum);
+        layer>0 ? approachHeight(way,x,z) ?? layer*5.45+.05 : atStreetGrade(x,z,streetDatum);
       return owners.some(({road,from,to,opposing,nearest})=>{
         const p=nearest(x,z);
         if (!p || p.d<from || p.d>to ||
@@ -923,9 +935,7 @@ const frontageBuildings = {
   'yuyuan-changle-huashan': [449196807],
 };
 function addStreamingGeometry(scene, course, city, mats, plan, maps, district, landmarks, localIds, network, paving, junctions, pavement, approaches) {
-  const cells = new Map(),
-    sectors = new Map(),
-    visible = new Map();
+  const cells = new Map();
   const key = (x, z) => x + ',' + z;
   function add(type, p, item) {
     const k = key(Math.floor(p[0] / cellSize), Math.floor(p[1] / cellSize));
@@ -986,7 +996,8 @@ function addStreamingGeometry(scene, course, city, mats, plan, maps, district, l
   }
   for (const barrier of city.barriers ?? [])
     add('barriers', barrier[1][barrier[1].length >> 1], barrier);
-  function cell(data) {
+  function* cell(id) {
+    const data=cells.get(id);
     const group = new T.Group(),
       solid = new Batch(),
       facades = mats.facades.map(() => new FacadeBatch());
@@ -994,15 +1005,17 @@ function addStreamingGeometry(scene, course, city, mats, plan, maps, district, l
     const districtPaint=districtPaintBatches(junctions);
     if (paving) addWukangPavements(group,data.paving,paving.size,mats);
     for (const row of data.roads) {
+      yield;
       const target = row[3]===0 && row[4]===0 && mappedMinorWay(mats.streetRoad,row[5]) ? minorRoads : roads;
       sideStreet(solid,target,row,districtPaint,plan.bundArea?.hasCrossing.bind(plan.bundArea));
     }
-    mergeStreetAsphalt(districtPaint.hengfuAsphalt,roads,minorRoads);
+    yield* mergeSteps([districtPaint.hengfuAsphalt,roads,minorRoads]);
     attachDistrictPaint(group,districtPaint,mats);
     walkSurface(roadAsphalt(meshInto(group, roads, mats.road),'native-streets'), 'asphalt');
     walkSurface(roadAsphalt(meshInto(group, minorRoads, mats.streetRoad),'native-streets'), 'asphalt');
     const substitutes = new Map(), unbind = [];
-    data.buildings.forEach((b) => {
+    for (const b of data.buildings) {
+      yield;
       const p = b[2][0],
         r = nearest(p[0], p[1]);
       const bucket = landmarks.replacements.forId(b[5]);
@@ -1018,7 +1031,7 @@ function addStreamingGeometry(scene, course, city, mats, plan, maps, district, l
         !!r && Math.abs(r.lane) < 31,
         maps,
       );
-    });
+    }
     for (const [bucket, batches] of substitutes) {
       const item = new T.Group();
       item.userData.flightStructure = true;
@@ -1055,65 +1068,51 @@ function addStreamingGeometry(scene, course, city, mats, plan, maps, district, l
     scene.remove(object);
     object.traverse((n) => n.geometry?.dispose());
   };
-  let lastTile = '',
-    lastSector = -999;
-  function update(s, p) {
-    district?.update(p);
-    const tx = Math.floor(p.x / cellSize),
-      tz = Math.floor(p.z / cellSize),
-      tile = key(tx, tz);
-    if (tile !== lastTile) {
-      lastTile = tile;
-      const want = new Set();
-      for (let x = tx - 2; x <= tx + 2; x++)
-        for (let z = tz - 2; z <= tz + 2; z++) {
-          const k = key(x, z);
-          if (cells.has(k)) want.add(k);
-        }
-      for (const [k, g] of visible)
-        if (!want.has(k)) {
-          clear(g);
-          visible.delete(k);
-        }
-      for (const k of want)
-        if (!visible.has(k)) {
-          const g = cell(cells.get(k));
-          visible.set(k, g);
-          scene.add(pavement.mount(g));
-        }
-    }
-    const sector = Math.floor(s / sectorSize),
-      count = Math.ceil((course.length + (course.closed ? 0 : 120)) / sectorSize);
-    if (sector !== lastSector) {
-      lastSector = sector;
-      const want = new Set();
-      for (let i = sector - 3; i <= sector + 3; i++) {
-        let n = i;
-        if (course.closed) n = ((i % count) + count) % count;
-        if (n >= 0 && n < count) want.add(n);
+  // The hand-built Wukang corner includes a plaza, shop canvases and
+  // detailed facades. Build this single outlier behind the loading screen.
+  // It still enters and leaves the scene with its normal neighbours.
+  const [px,pz]=wukangPlaza.center.map(v=>Math.floor(v/cellSize));
+  const plazaKey=key(px,pz);
+  const passesPlaza=paving && cells.has(plazaKey) && course.points.some(([x,z])=>{
+    const [l,r]=blockRange(x,cellSize,2),[t,b]=blockRange(z,cellSize,2);
+    return px>=l && px<=r && pz>=t && pz<=b;
+  });
+  const plaza=passesPlaza ? finishWork(cell(plazaKey)) : null;
+  const scenery=gridStream(scene,pavement,cells,cellSize,2,function* (id){
+    if(plaza && id===plazaKey)return plaza;
+    return yield* cell(id);
+  },group=>{
+    if(group===plaza)group.removeFromParent();
+    else clear(group);
+  });
+  const count=Math.ceil((course.length+(course.closed ? 0 : 120))/sectorSize);
+  const sectors=blockStream(scene,pavement,function* (n) {
+    const start=n===0 && !course.closed ? course.pavementStart : n*sectorSize;
+    return yield* drawRoadSteps(course,start,(n+1)*sectorSize,mats,plan,district?.hasRoadSurface);
+  },clear);
+  let lastStart,lastEnd;
+  function update(s,p,work) {
+    district?.update(p,work);
+    const [start,end]=blockRange(s,sectorSize,3);
+    if(start!==lastStart || end!==lastEnd){
+      lastStart=start;
+      lastEnd=end;
+      const wanted=new Set();
+      for(let i=start;i<=end;i++){
+        const n=course.closed ? ((i%count)+count)%count : i;
+        if(n>=0 && n<count)wanted.add(n);
       }
-      for (const [n, g] of sectors)
-        if (!want.has(n)) {
-          clear(g);
-          sectors.delete(n);
-        }
-      for (const n of want)
-        if (!sectors.has(n)) {
-          const start = n === 0 && !course.closed ? course.pavementStart : n * sectorSize;
-          const g = drawRoad(course, start, (n + 1) * sectorSize, mats, plan, district?.hasRoadSurface);
-          sectors.set(n, g);
-          scene.add(pavement.mount(g));
-        }
+      sectors.set(wanted,work);
     }
+    scenery.update(p,work);
   }
   function suspend() {
-    for (const cache of [visible, sectors]) {
-      cache.forEach(clear);
-      cache.clear();
-    }
-    lastTile = ''; lastSector = -999;
+    district?.suspend();
+    scenery.clear();
+    sectors.clear();
+    lastStart=lastEnd=undefined;
   }
-  return {update, suspend};
+  return {update, suspend, close(){suspend();if(plaza)clear(plaza);}};
 }
 // Some original precinct chunks include a plain body under a more accurate
 // waterfront building. Swap only that co-registered cell for its cropped version.
@@ -1296,6 +1295,7 @@ export async function routeScene(course, city, info, environment, renderer, netw
     if(hall) landmarks.replacements.bind(landmarks.replacements.forId(hall),part);
   }
   const approaches=junctionApproaches(network,course);
+  const work=mapWork();
   const terrain = addStreamingGeometry(scene, course, city, mats, plan, kit.maps, district, landmarks, localIds, network, paving, junctions, pavement, approaches);
   for (const material of [mats.road,mats.roadDetail,mats.streetRoad,mats.hengfuRoad,mats.trackRoad,mats.wukangWalk].filter(Boolean)) lighting?.bindSurface(material);
   const bundLamps = seesBund ? attachBundStreetLights(scene,network,lighting,false,mats.road,kit.maps) : null;
@@ -1325,6 +1325,7 @@ export async function routeScene(course, city, info, environment, renderer, netw
   });
   const updateSun = streetSunShadows(renderer, atmosphere.sun);
   updateSun(origin);
+  bundLamps?.update(origin);
   const reflection = captureStreetReflection(scene, renderer, origin);
   atmosphere.setDayReflection(reflection.texture,origin);
   scene.userData.setNight = (night) => {
@@ -1349,25 +1350,25 @@ export async function routeScene(course, city, info, environment, renderer, netw
   scene.userData.stream = (s, p) => {
     bundLamps?.update(p);
     groundCover.update(p);
-    terrain.update(s, p);
+    terrain.update(s, p, work);
     landmarks.update(p);
     roadside ??= addRoadside(scene, precinct, mats.road, scene.userData.night);
-    roadside.update(s, p);
+    roadside.update(s, p, work);
+    work.run();
     waterMat.uniforms.clock.value = performance.now() / 1000;
     atmosphere.lightAt(p);
     updateSun(p);
   };
   scene.userData.readyAt = async (point, station) => {
     scene.userData.stream(station, point);
-    await Promise.all([landmarks.readyNearby(),groundCover.ready(point)]);
+    await Promise.all([work.drain(),landmarks.readyNearby(),groundCover.ready(point)]);
     return true;
   };
   scene.userData.suspend = () => {
     lighting?.suspend();
     groundCover.suspend();
     landmarks.suspend();
-    terrain.suspend();
-    roadside?.dispose();
+    pavement.removeTogether(()=>{terrain.suspend();roadside?.dispose();});
     roadside = null;
   };
   // Release both currently visible chunks and shared materials unused by the last tile.
@@ -1378,7 +1379,7 @@ export async function routeScene(course, city, info, environment, renderer, netw
     groundCover.close();
     bundLamps?.dispose();
     landmarks.close();
-    terrain.suspend();
+    terrain.close();
     releaseCrops();
     roadside?.dispose();
     renderer.shadowMap.enabled = false;

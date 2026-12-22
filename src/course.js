@@ -2,7 +2,7 @@ import {southGaps,onSouthCourse} from './lujiazui-south-junctions.js';
 import {onRingCourse} from './century-junctions.js';
 import finishRoads from './finish-roads.json' with {type:'json'};
 import { finishPath } from './finish-path.js';
-import { stationBankOffset } from './road-registration.js';
+import { approachProfile, stationBankOffset } from './road-registration.js';
 import { bundRoadSurveys, bundLaneSection, bundLaneCenter, riverSection } from './bund-road-survey.js';
 import { runningLaneCenter } from './motor-lanes.js';
 import { elevatedWaySection, elevatedWayStation } from './elevated-road-sections.js';
@@ -63,6 +63,7 @@ export function rampGapAt(data, s) {
 
 export class Course {
   constructor(data) {
+    data=approachProfile(data);
     this.data = data;
     this.id = data.id || original;
     this.bundSurvey = bundRoadSurveys.get(this.id);
@@ -322,6 +323,9 @@ export class Course {
         next = profile[i + 1];
       return next ? y + (next[1] - y) * clamp((s - d) / Math.max(0.1, next[0] - d), 0, 1) : y;
     }
+    // The Bund finish straight continues through the surface junction at
+    // Middle Yincheng beyond the timing line, above the two tunnel mouths.
+    if(s>this.length)return .45-.37*smooth((s-this.length-32)/42);
     // The open-ramp vertical curve can continue onto the bridge beyond the
     // retaining wall. The surveyed portal and ground cut keep their own limits.
     const approach = this.data.underpasses?.find(v=>s>=v.levels[0][0] && s<v.levels.at(-1)[0]);

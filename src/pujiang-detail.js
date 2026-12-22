@@ -2,6 +2,7 @@ import * as T from 'three';
 import { Batch, linear, flat, meshInto } from './city-geometry.js';
 import { joinedEdges } from './street-plan.js';
 import { mapAsset } from './course.js';
+import { paneLighting } from './pane-lighting.js';
 
 export const mix=([x,z],[u,v],t)=>[x+(u-x)*t,z+(v-z)*t];
 export const len=([x,z],[u,v])=>Math.hypot(x-u,z-v);
@@ -248,7 +249,10 @@ export function detailKit(captions=labels,sharedWalls=null,sharedSigns=null){
     if(white)washes.push(wash(white.material,'beacon'));
     if(brickwork)for(const m of [brickwork,wall])washes.push(wash(m.material,'hall'));
     const windows=draw(glass,'窗框内玻璃',glass.p.length?galleryWindows():null);
-    if(windows)windows.material.emissiveMap=windows.material.map;
+    if(windows){
+      windows.material.emissiveMap=windows.material.map;
+      paneLighting(windows);
+    }
     const lightsMesh=draw(lights,'沿江照明',null,null,true);
     const text=sharedSigns?null:draw(signs,'场馆字标和路面标记',signs.p.length?lettering(captions):null,null,true);
     const plants=draw(foliage,'沿江花境');
@@ -272,7 +276,7 @@ export function detailKit(captions=labels,sharedWalls=null,sharedSigns=null){
       if(reflect)reflect.uniforms.night.value=+!!value;
       for(const apply of washes)apply(value);
       for(const [obj,tone] of [[wall,0x312a23],[brickwork,0x351d11],[trim,0x171619],
-          [steps,0x252320],[windows,0xeaa660],[plants,0x272b1b],[frame,0x211c17]])
+          [steps,0x252320],[windows,0xe4ddd7],[plants,0x272b1b],[frame,0x211c17]])
         if(obj)obj.material.emissive.setHex(value?tone:0);
       if(lightsMesh)lightsMesh.material.color.setScalar(value?1.8:.65);
       if(text)text.material.color.setScalar(value?1.35:.93);

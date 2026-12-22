@@ -14,6 +14,9 @@ export function instantiateLandmark(entry, source) {
   const group = new Group();
   for (const part of entry.roots ? entry.roots.map(i => source.children[i]) : [source])
     group.add(part.clone(true));
+  group.traverse(node=>{
+    if(node.isMesh && !node.customDepthMaterial)node.onBeforeShadow=landmarkDepth;
+  });
   group.position.fromArray(entry.position ?? [0, 0, 0]);
   group.rotation.y = entry.rotationY ?? 0;
   if (Array.isArray(entry.scale)) group.scale.fromArray(entry.scale);
@@ -23,6 +26,15 @@ export function instantiateLandmark(entry, source) {
   if (entry.role === 'bridge') group.userData.walkSurface = 'paving';
   else if (entry.role !== 'detail') group.userData.flightStructure = true;
   return group;
+}
+
+// Three reuses a single depth material for opaque meshes. Its sampler
+// uniforms can otherwise retain the last GLB's bitmap after a district
+// unloads. The renderer copies the current mesh maps before every shadow
+// draw, so only strip colour maps from opaque, unmasked shadow passes.
+function landmarkDepth(renderer,object,camera,shadowCamera,geometry,depth) {
+  if (!depth.isMeshDepthMaterial || depth.alphaTest>0 || depth.alphaHash) return;
+  depth.map=null;
 }
 
 // Subtrees in a catalog often share one GLB. Geometry and image bitmaps

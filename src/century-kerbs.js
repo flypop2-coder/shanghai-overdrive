@@ -1,5 +1,4 @@
 import {pavementFootprint} from './bund-junctions.js';
-import {drapeGroundTriangle,streetDatum} from './street-elevation.js';
 import axes from '../tools/surveys/century-axes.json' with {type:'json'};
 
 // Remove the two old footway tips that extended into the southbound turn
@@ -38,19 +37,6 @@ export function approachKerbs(course,beds,start,end){
 export const ringCrossingCut=footprint(
   [[808.21,-1213.77],[826.17,-1216.52],[824.33,-1201.6],[810.17,-1202.55]],.45);
 
-// The original roadside junction polygons own the top layer over the
-// vector streets. Use the same ground triangles for these mouths, else the
-// legacy approach slope cuts away the top 12 cm of the new carriageway.
-export function centuryAsphalt(batch){
-  const base=p=>[p[0],streetDatum-.004,p[2]];
-  return {tri(a,b,c,tint,...uv){
-    const x=(a[0]+b[0]+c[0])/3,z=(a[2]+b[2]+c[2])/3;
-    if((x>772&&x<896&&z>-1326&&z< -1181||x>1135&&x<1294&&z>-1201&&z< -1034)&&
-        Math.max(Math.abs(a[1]),Math.abs(b[1]),Math.abs(c[1]))<.65)
-      drapeGroundTriangle(batch,base(a),base(b),base(c),tint);
-    else batch.tri(a,b,c,tint,...uv);
-  }};
-}
 // The west kerb of southbound Dongtai follows the turn pocket as it
 // opens from 10.2 to 13.2 m. Keep the walking strip outside the taper.
 export const dongtaiPocket=[

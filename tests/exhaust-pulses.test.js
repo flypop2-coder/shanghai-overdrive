@@ -211,3 +211,127 @@ test('cancelling an armed audition fades immediately even with a cached final ze
   voice.stop();
   assert.deepEqual(events.slice(-2),[['cancel',2],['target',0,2]]);
 });
+
+test('lower chamber uses the existing gas pulses and pressure fades on lift at fixed RPM', () => {
+  for (const id of Object.keys(exhaustProfiles)) {
+    const profile = exhaustProfiles[id].pipe;
+    if (!profile) continue;
+    const {voice,engine,ctx} = rig(id);
+    const {jets,chamber,body,lowpass} = voice.pulses.flow;
+    assert.equal(chamber.input.input,jets,id);
+    assert.equal(chamber.input.frequency.value,profile.chamber[0]);
+    assert.ok(lowpass.frequency.value < profile.edge[0]);
+    assert.equal(body.gain.value,0);
+    const run = load => {
+      Object.assign(engine,{rpm:.8*engine.spec.redline,load,pedal:load,braking:load===0});
+      for (let i=0; i<75; i++) {
+        ctx.currentTime+=1/60;
+        voice.update(engine,1);
+      }
+      return {pressure:body.gain.value,volume:voice.exhaust.gain.value};
+    };
+    const pull = run(1), cruise = run(.31), coast = run(0);
+    assert.ok(pull.pressure > coast.pressure && coast.pressure>0,id);
+    assert.ok(pull.volume > cruise.volume && cruise.volume > coast.volume,id);
+    assert.ok(coast.volume < .45*pull.volume,id);
+    assert.equal(body.gain.smoothing,profile.decay);
+  }
+});
+
+test('neutral refires stay aligned to the simulated cut cycle and release on pedal up', () => {
+  for (const id of ['jesko','f488','veyron']) {
+    let reference;
+    for (const fps of [24,60,120]) {
+      const {voice,engine,ctx} = rig(id);
+      const events = [], gain = voice.manifold.gain;
+      gain.setTargetAtTime = (v,t,tau) => events.push({v,t,tau});
+      gain.cancelScheduledValues = t => {
+        while (events.length && events.at(-1).t>=t) events.pop();
+      };
+      for (let i=1;i<=fps*2;i++) {
+        ctx.currentTime=1+i/fps;
+        engine.update(0,1,false,false,1/fps,false,true);
+        voice.update(engine,1);
+      }
+      assert.ok(engine.refirePeriod > 0);
+      const period = engine.refirePeriod;
+      ctx.currentTime += 1/fps;
+      engine.update(0,0,false,false,1/fps,false,true);
+      voice.update(engine,1);
+      assert.equal(engine.refirePeriod,0);
+      assert.equal(events.at(-1).v,1);
+      assert.equal(events.at(-1).t,ctx.currentTime);
+      const times = events.filter(e=>e.v>1).map(e=>e.t);
+      assert.ok(times.length>12,id);
+      for (let i=1;i<times.length;i++) assert.ok(Math.abs(times[i]-times[i-1]-period)<1e-6,id);
+      reference ??= times;
+      for (let i=0; i<Math.min(times.length,reference.length); i++)
+        assert.ok(Math.abs(times[i]-reference[i])<1e-6,id);
+    }
+  }
+});
+
+test('a downshift shorter than one frame has an audible rev match but a collision does not', () => {
+  function run(contact) {
+    const {voice,engine,ctx} = rig('zonda');
+    Object.assign(engine,{rpm:6500,braking:true,shiftRemaining:engine.spec.shiftTime,shiftDirection:-1});
+    ctx.currentTime+=1/24;
+    voice.update(engine,1,0,1,0,null,contact);
+    return voice.exhaust.gain.value;
+  }
+  assert.ok(run(false)>run(true)*1.15);
+});
+
+test('synthetic idle orders keep the Vitesse firing line and GT3 third harmonic', () => {
+  const w = orders.veyron.bands.idle.orders, flat = orders.gt3.bands.idle.orders;
+  assert.ok(w[15] > w[16] && w[15]-w[7] >= 12);
+  assert.ok(flat[17]>flat[11] && flat[17]-flat[5] < 8);
+});
+
+test('LaFerrari keeps its two microphones and a continuous V12 firing line through the pull', () => {
+  const {voice} = rig('laferrari');
+  const db = (wave, order) => 20*Math.log10(Math.hypot(wave.re[order*2],wave.im[order*2]));
+  for (const band of library.laferrari.bands.filter(b => b.exteriorOrdersDb)) {
+    const source = orders.laferrari.bands[band.name];
+    const {running} = voice.drive.find(b => b.rpm === band.rpm);
+    for (const [wave,raw] of [[running.exteriorWave,source.exteriorOrders],[running.wave,source.orders]]) {
+      const total = raw.reduce((sum,p) => sum + (p <= -90 ? 0 : 10**(p/10)),0);
+      const output = wave.re.reduce((sum,x,i) => sum+x*x+wave.im[i]**2,0);
+      assert.ok(Math.abs(10*Math.log10(output/total)) < .6,band.name);
+      assert.ok(db(wave,6) >= db(wave,3)-.01,band.name);
+      assert.ok(db(wave,3) > db(wave,6)-10,band.name);
+    }
+    assert.ok(db(running.exteriorWave,6) > db(running.exteriorWave,3)+2,band.name);
+  }
+  const {wave,exteriorWave} = voice.drive.at(-1).running;
+  assert.ok(db(exteriorWave,12)-db(exteriorWave,6) > db(wave,12)-db(wave,6)+4);
+});
+
+test('Revuelto keeps the upper half-order harmonics distinct from the LaFerrari octave', () => {
+  const {voice} = rig('revuelto');
+  const running = voice.drive.at(-1).running;
+  const level = o => Math.hypot(running.wave.re[2*o],running.wave.im[2*o]);
+  const main = level(6);
+  assert.ok(level(1.5) < .34 * main);
+  for (const order of [4.5,7.5,10.5]) {
+    assert.ok(level(order) > .3*main && level(order) < .6*main);
+    assert.ok(level(order) > level(12));
+  }
+  assert.ok(level(9) < level(7.5));
+});
+
+test('V12 idle pressure blends with recorded idle and the blend clears under load', () => {
+  for (const id of ['revuelto','laferrari']) {
+    const {voice,engine,ctx} = rig(id);
+    const {pressure,recording} = voice.pulses;
+    assert.ok(!voice.drive[0].running);
+    Object.assign(engine,{rpm:engine.spec.idle,pedal:0,load:0});
+    voice.update(engine,1);
+    assert.ok(pressure.gain.value > .12);
+    assert.ok(recording.gain.value > .5 && recording.gain.value < .75);
+    ctx.currentTime+=1/60;
+    Object.assign(engine,{rpm:engine.spec.redline,pedal:1,load:1,gear:3});
+    voice.update(engine,1);
+    assert.ok(Math.abs(recording.gain.value-.82)<1e-6);
+  }
+});

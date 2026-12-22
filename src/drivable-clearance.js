@@ -1,4 +1,5 @@
 import {dockHeights} from './fucheng-site.js';
+import elevations from './lujiazui-elevations.json' with {type:'json'};
 import {bankEastTop,bankTop,bankRetailTop,annexTop,bricsTop,taipingTop} from './x3-site.js';
 import {energyBase,financeBase,energySkirt,financeSkirt} from './dongcheng-site.js';
 import {northWing,southWing,hangId,hangTip,hangSkirt} from './yincheng-site.js';
@@ -15,6 +16,11 @@ import district from './district-clearance.json' with {type:'json'};
 import subsurface from '../tools/surveys/subsurface-building-sites.json' with {type:'json'};
 
 const key = (x,z) => Math.round(x*100)+','+Math.round(z*100);
+// Only apply these corrections to the original footprints. Other survey
+// corrections include split roofs and custom landmarks with separate rules.
+const revisedTowers = new Map([
+  1573409046,1573409047,1573409048,153273252,957643179,281580982,164971463,499430063,
+].map(id => [id,elevations['w'+id]]));
 const avenueTrees=new Map(corridor.moved.map(([x,z,a,b,w])=>[key(x,z),[a,b,w]]));
 const affected = new Set(Object.keys(survey.shells).map(id=>Number(id.split('/')[0])));
 const districtIds = new Set(Object.keys(district.shells).map(k=>Number(k.split('/')[0])));
@@ -89,6 +95,12 @@ export function streetBuildingRows(rows,tile=false) {
   return rows.flatMap(original=>{
     let row=squareBuildingRow(nanjingBuildingRow(original));
     const id=row[5];
+    const revision=revisedTowers.get(id);
+    if(revision){
+      row=row.slice();
+      row[0]=revision.h;
+      if(revision.base!=null)row[floorIndex]=revision.base;
+    }
     // The entire court is tagged as the underground store in both surveys.
     if(id===pudongStore)return [];
     if(dockHeights[id])row=[dockHeights[id],...row.slice(1)];

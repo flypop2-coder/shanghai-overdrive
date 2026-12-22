@@ -19,9 +19,8 @@ const glass={name:'东园路 · 汇亚玻璃与上海银行办公窗',fragment:`
   float shade=mix(1.,.43,smoothstep(.26+.56*n,.31+.56*n,uvw.y));
   float rib=mix(.59,1.07,light)*(1.-.19*(1.-shade));
   diffuseColor.rgb*=mix(.89,rib,sharp)*(.82+.26*n);
-  float lit=step(.715-bank*.055,n)*mix(.23,light*shade,sharp);
-  vec3 lamp=mix(vec3(.47,.66,.94),vec3(1.,.74,.44),fract(n*7.45));
-  totalEmissiveRadiance+=evening*(lit*lamp*(.28+.37*n)+mix(vec3(.009,.036,.052),vec3(.018,.022,.034),bank));
+  vec3 suites=districtRoom(41.+28.*bank,0.,.206+.036*bank,light);
+  totalEmissiveRadiance+=evening*(suites+mix(vec3(.004,.013,.021),vec3(.008,.010,.015),bank));
 `};
 function windows(r,A,B,start,top,cols,rows,offset,tone,phase=0){
   const m=phase+cols,z=offset+rows;
@@ -112,8 +111,9 @@ function aziaTower(k,r){
     if(front){
       for(const [s,t] of [[0,19.09],[38.05,w]])windows(r,e(s),e(t),.09,8.21,12,1,0,teal,s);
     }else windows(r,u,v,.09,8.21,n,1,0,teal,i*43);
-    windows(r,u,v,8.19,155.44,n,30,1,i%2?0x458c8b:0x457a85,i*43);
-    windows(r,u,v,155.44,cap,n,2,31,0x487481,43*i);
+    // The lobby and the two upper rows are included in AZIA's 32 floors.
+    windows(r,u,v,8.21,155.44,n,29,1,i%2?0x458c8b:0x457a85,i*43);
+    windows(r,u,v,155.44,cap,n,2,30,0x487481,43*i);
     for(let j=0;j<=n;j++){
       const x=j*l/n;
       let start=.11;

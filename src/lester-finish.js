@@ -60,8 +60,9 @@ export function lesterFinish(k){
       diffuseColor.rgb=mix(vec3(.014,.03,.023),tint*(.41+.47*key)+blind*.112,pane);
       float strip=exp(-abs(uvw.y-.86)*68.)*step(.17,uvw.x)*step(uvw.x,.83);
       float light=(.115+.59*smoothstep(.113,.68,key)+.31*strip)*(.65+.35*uvw.y);
+      vec3 lamp=mix(vec3(.52,.39,.23),vec3(.36,.43,.48),smoothstep(.52,.86,key));
       totalEmissiveRadiance+=pane*((1.-lesterNight)*tint*.26+
-        vec3(1.,.683,.364)*lesterNight*light+vec3(.13,.123,.096)*strip*key);
+        lamp*lesterNight*light+vec3(.13,.123,.096)*strip*key);
     `);
     layer(fluted,'雷士德 · 窗间竖纹面砖',new MeshLambertMaterial(settings),'lester-reeds',`
       float u=lutUV.x*15.;

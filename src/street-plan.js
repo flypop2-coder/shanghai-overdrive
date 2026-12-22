@@ -1,6 +1,8 @@
-import {centuryApron,centuryAsphalt} from './century-kerbs.js';
+import {finishWork} from './map-work.js';
+import {centuryApron} from './century-kerbs.js';
+import {atStreetGrade,streetDatum,drapeGroundQuad,drapeGroundTriangle} from './street-elevation.js';
 import {roadAsphalt} from './asphalt-coverage.js';
-import { trimCrossingBeds } from './bund-junctions.js';
+import { trimBedSteps } from './bund-junctions.js';
 import * as T from 'three';
 import { Batch, linear, meshInto, WHITE } from './city-geometry.js';
 
@@ -55,12 +57,17 @@ export class StreetPlan {
   }
   // Fade out on the branch itself to its surveyed at-grade road mesh. The
   // asphalt patch, the kerb face and the sidewalk use the identical bed height.
-  ground([, , s, lane]) {
+  ground([x, z, s, lane]) {
     const [left, right] = this.width(s);
     const outside = Math.max(0, left - lane, lane - right);
-    const t = clamp01(outside / 16),
-      blend = t * t * (3 - 2 * t);
-    return this.course.height(s) * (1 - blend) + 0.072 * blend;
+    const y = this.course.height(s);
+    if(!outside)return y;
+    const ground=atStreetGrade(x,z);
+    // A rising side street already has its own approach slope. Blending
+    // that slope a second time leaves a lip across the bridge entrance.
+    if(ground>y && y>=streetDatum && ground<1.08 && this.street(s))return ground;
+    const t=clamp01(outside/16);
+    return y+(ground-y)*t*t*(3-2*t);
   }
   kerbRise(v) {
     const s = v[2],
@@ -188,7 +195,7 @@ function kerbRampPoints(line, plan) {
   }
   return result;
 }
-function polygon(batch, rings, point, uv, ramps) {
+function* polygon(batch, rings, point, uv, ramps) {
   const vectors = (ring) => ring.map(([x, z]) => new T.Vector2(x, z));
   const vertices = rings.flat();
   const triangles = T.ShapeUtils.triangulateShape(
@@ -196,6 +203,7 @@ function polygon(batch, rings, point, uv, ramps) {
     rings.slice(1).map(vectors),
   );
   for (const indices of triangles) {
+    yield;
     const tri = indices.map((i) => vertices[i]);
     for (const poly of ramps ? rampTriangles(tri, ramps) : [tri]) {
       const points = poly.map(point),
@@ -205,21 +213,59 @@ function polygon(batch, rings, point, uv, ramps) {
     }
   }
 }
+// Remaining slivers between independently clipped survey polygons. Stations
+// follow the course axis, never the straight chord through a tight turn.
+// This is the lowest-priority asphalt so the original surfaces win overlaps.
+const returns={
+  'xintiandi-jingan':[[1492.5,1513.5,1,1.5],[2872,2882,-1,3.6]],
+  'bund-lujiazui':[[9379.5,9388.5,-1,3.6],[10676,10685,1,3.6]],
+};
+function cornerReturns(tile,plan){
+  const batch=new Batch();
+  for(const [start,end,side,reach] of returns[plan.course?.id]??[]){
+    const middle=plan.course.at((start+end)/2);
+    if(Math.floor(middle.x/160)!==tile[0] || Math.floor(middle.z/160)!==tile[1])continue;
+    const edge=(s,offset)=>{
+      const lane=plan.width(s)[side<0?0:1];
+      const p=plan.course.at(s,lane+side*offset);
+      return [p.x,streetDatum-.008,p.z];
+    };
+    for(let s=start;s<end;s+=.75){
+      const next=Math.min(s+.75,end);
+      const a=edge(s,-.35),b=edge(s,reach),c=edge(next,reach),d=edge(next,-.35);
+      if(side>0)drapeGroundQuad(batch,a,b,c,d,WHITE);
+      else drapeGroundQuad(batch,b,a,d,c,WHITE);
+    }
+  }
+  return batch;
+}
 export function makeStreetTile(tile, plan, mats) {
+  return finishWork(streetTileSteps(tile,plan,mats));
+}
+export function* streetTileSteps(tile, plan, mats) {
   const [, , asphalt, pavement, kerbs, bands] = tile;
   const road = new Batch(),
     walk = new Batch(),
     stone = new Batch();
   const repeat = mats.pavingRepeat ?? [2.4, 2.4];
-  const surface=plan.course?.id==='bund-lujiazui'?centuryAsphalt(road):road;
+  // A long corner triangle can bridge an entire grade transition. Split it
+  // against the same terrain as the side street when all three vertices
+  // belong to that surface. Independent bridge and tunnel decks stay intact.
+  const surface={tri(a,b,c,color){
+    const onGround=([x,y,z])=>Math.abs(y+.004-atStreetGrade(x,z))<.015;
+    const base=([x,,z])=>[x,streetDatum-.004,z];
+    if(onGround(a)&&onGround(b)&&onGround(c))
+      drapeGroundTriangle(road,base(a),base(b),base(c),color);
+    else road.tri(a,b,c,color);
+  }};
   for (const rings of asphalt)
-    polygon(
+    yield* polygon(
       surface,
       rings,
       (v) => [v[0], plan.ground(v) - 0.004, v[1]],
     );
   for (const rings of pavement)
-    polygon(
+    yield* polygon(
       walk,
       rings,
       (v) => [v[0], plan.ground(v) + plan.kerbRise(v) - 0.004, v[1]],
@@ -227,6 +273,7 @@ export function makeStreetTile(tile, plan, mats) {
       plan,
     );
   for (const line of kerbs) {
+    yield;
     const edges = joinedEdges(kerbRampPoints(line, plan), 0.39);
     let distance = 0;
     for (let i = 1; i < edges.length; i++) {
@@ -283,18 +330,22 @@ export function makeStreetTile(tile, plan, mats) {
   }
   const group = new T.Group();
   const beds=plan.roadsideBeds??plan.crossingBeds;
-  roadAsphalt(meshInto(group, trimCrossingBeds(road,beds), mats.road),'surveyed-junction');
+  roadAsphalt(meshInto(group, yield* trimBedSteps(road,beds), mats.road),'surveyed-junction');
+  if(returns[plan.course?.id]){
+    const seams=cornerReturns(tile,plan);
+    if(seams.p.length)roadAsphalt(meshInto(group,yield* trimBedSteps(seams,beds),mats.road),'street-return');
+  }
   const walkCuts=plan.course?.id==='bund-lujiazui'
     ?[...(plan.walkCuts??beds??[]),...centuryApron] : plan.walkCuts??beds;
-  meshInto(group, trimCrossingBeds(walk,walkCuts), mats.paving);
-  meshInto(group, trimCrossingBeds(stone,walkCuts), mats.kerb);
+  meshInto(group, yield* trimBedSteps(walk,walkCuts), mats.paving);
+  meshInto(group, yield* trimBedSteps(stone,walkCuts), mats.kerb);
   for (const [kind, surfaces] of Object.entries(bands ?? {})) {
     const batch = new Batch();
     const rise = kind === 'planting' ? .16 : 0;
     const size = { setts: 1, planting: 2, cycle: 6 }[kind];
     const top = (v) => [v[0], plan.ground(v) + plan.kerbRise(v) + rise - .004, v[1]];
     for (const rings of surfaces) {
-      polygon(batch, rings, top, (v) => [v[3] / size, -v[2] / size], plan);
+      yield* polygon(batch, rings, top, (v) => [v[3] / size, -v[2] / size], plan);
       if (kind === 'planting') {
         for (const ring of rings)
           for (let i = 0; i < ring.length; i++) {
@@ -307,7 +358,7 @@ export function makeStreetTile(tile, plan, mats) {
           }
       }
     }
-    meshInto(group, trimCrossingBeds(batch,walkCuts), kind === 'cycle' ? mats.road : mats[kind]);
+    meshInto(group, yield* trimBedSteps(batch,walkCuts), kind === 'cycle' ? mats.road : mats[kind]);
   }
   group.children.forEach((n) => {
     n.receiveShadow = true;

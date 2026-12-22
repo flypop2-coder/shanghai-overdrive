@@ -1,4 +1,5 @@
 import { gardenGate } from './yuyuan-gate.js';
+import { paneLighting } from './pane-lighting.js';
 import { Group, MeshLambertMaterial, DoubleSide, BoxGeometry, InstancedMesh, Object3D, Color } from 'three';
 import { flat, meshInto } from './city-geometry.js';
 import { pondOrigin, pondAngle, pondUV, pondXZ, gardenWall, gardenBridges, gardenHalls, gardenBuildings, teaHouseId } from './yuyuan-site.js';
@@ -180,6 +181,7 @@ export async function createGarden(data,night,pause){
   group.add(frame);
   if(pause)await pause();
   const windows=put(kit.windows,'窗棂与回纹',timberGlass());
+  paneLighting(windows,true);
   const roof=put(kit.roof,'黛瓦与飞檐',roofTiles());
   roof.userData.flightStructure=true;
   const lights=put(kit.lanterns,'门灯与茶堂灯');
@@ -194,7 +196,7 @@ export async function createGarden(data,night,pause){
   function setNight(value){
     windows.material.emissiveMap=windows.material.map;
     windows.material.emissive.setHex(value?0xffab55:0);
-    windows.material.emissiveIntensity=2.45;
+    windows.material.emissiveIntensity=1.82;
     signs.material.emissiveMap=art.map;
     signs.material.emissive.setHex(value?0xffb95e:0);
     lights.material.emissive.setHex(value?0xff6a20:0);

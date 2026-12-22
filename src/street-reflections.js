@@ -123,7 +123,13 @@ export function streetReflections(renderer, scene, apply) {
       blend(performance.now());
     }
   }
-  return {update, pause, prime(p) {anchor.copy(p);face=-1;}, close() {
+  return {update, pause, prime(p) {
+    // Warm the moving probe's override shaders during grid preparation.
+    // The grid already owns a full-resolution capture, so discard this face.
+    if(!cube && !scene.userData.night)update(p);
+    anchor.copy(p);
+    face=-1;
+  }, close() {
     cube?.dispose(); current?.dispose(); next?.dispose(); mixTarget?.dispose();
     surface.dispose();
     generator?.dispose(); filter?.dispose(); quad?.dispose();

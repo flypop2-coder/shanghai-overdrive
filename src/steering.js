@@ -18,6 +18,7 @@ export function startingPose(course, d, lane, axles) {
     rearSlip: 0,
     sideSpeed: 0,
     spin: 0,
+    railRecovery: 0,
   };
 }
 
@@ -100,6 +101,7 @@ export function advanceCar(course, r, input, drifting, dt, buttons = false) {
   const rackStep = (demand - oldAngle) * -Math.expm1(-(20 + 7 * streetGrip) * dt);
   r.frontAngle += clamp(rackStep, -rackLimit, rackLimit);
   if (r.speed === 0 && !r.sideSpeed && !r.spin) {
+    r.railRecovery = 0;
     r.yawRate = 0;
     r.rearSlip = 0;
     return;
@@ -138,7 +140,7 @@ export function advanceCar(course, r, input, drifting, dt, buttons = false) {
     rearWorldZ - travel * Math.cos(travelHeading) - rearZ * Math.cos(r.heading);
 
   r.yawRate += r.spin ?? 0;
-  if(r.sideSpeed || r.spin){
+  if(r.sideSpeed || r.spin || r.railRecovery){
     const mu=course.parkingArea ? .78 : (course.active??course).id==='shanghai-circuit' ? 1.16 : 1.02;
     advanceContactMotion(r,dt,drifting,mu);
   }

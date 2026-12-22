@@ -3504,23 +3504,15 @@ dialog p {
 .practice-opponent:last-child {border-bottom:none;}
 .practice-opponent small {grid-column:2/-1;color:#a9b3b6;font:12px var(--cn);}
 .solo-note {padding:4px 16px;color:#c3cacb;}
-.appearance-layout {grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);}
-.appearance-stage {position:sticky;top:12px;height:clamp(340px,67vh,690px);background:#171b20;}
 .appearance-canvas {position:relative;width:100%;height:100%;display:grid;place-items:center;color:#bec8c9;}
 .appearance-canvas, .appearance-canvas canvas {touch-action:none;}
 .appearance-canvas canvas {display:block;cursor:grab;}
 .appearance-canvas canvas:active {cursor:grabbing;}
-.appearance-camera {position:absolute;top:12px;right:12px;display:flex;gap:3px;padding:4px;border:1px solid #667078;background:#14191ee6;border-radius:6px;}
-.appearance-fields {padding:16px 20px;}
-.appearance-era {display:flex;gap:6px;margin:15px 16px 0;padding:4px;border-radius:7px;background:#101416;}
-.appearance-fields .appearance-era button {flex:1;border-color:transparent;background:transparent;color:#b5c0c2;font-variant-numeric:tabular-nums;letter-spacing:.02em;}
-.appearance-fields .appearance-era button[aria-pressed=true] {background:#303a40;color:#f4f7f9;border-color:#4d5b61;}
 .appearance-fields [data-field=periodOutfit] .appearance-options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
 .appearance-fields [data-field=periodOutfit] .appearance-swatch {background-image:url('assets/routes/bund-lujiazui/people/period-looks.webp');background-size:300% 200%;aspect-ratio:230/304;max-height:none;}
 .period-note {margin:6px 0 18px;line-height:1.65;color:#c2cccf;font-size:14px;}
 .appearance-fields fieldset {margin:0 0 14px;padding:0;border:0;min-width:0;}
 .appearance-fields legend {font-size:15px;color:#eef1ee;font-weight:700;margin-bottom:8px;}
-.appearance-choice-list fieldset > div {display:flex;gap:6px;flex-wrap:wrap;}
 .appearance-fields button,.appearance-camera button {min-height:34px;padding:6px 13px;border:1px solid #485259;color:#e2e8e5;background:#20272c;border-radius:4px;font-size:14px;white-space:nowrap;}
 .appearance-camera button {border:0;background:transparent;}
 .appearance-fields [aria-pressed=true],.appearance-camera [aria-pressed=true] {background:var(--lime);color:#141912;border-color:var(--lime);font-weight:700;}
@@ -3530,12 +3522,10 @@ dialog p {
 .shape-controls output {color:var(--lime);font:13px var(--en);text-align:end;}
 .appearance-fields .appearance-reset {background:transparent;color:#b7c1c3;}
 @media(max-width:720px) {
-  .practice-grid,.appearance-layout {grid-template-columns:1fr;gap:12px;}
+  .practice-grid {grid-template-columns:1fr;gap:12px;}
   .setup-page {padding:14px 12px 22px;}
   .practice-map {height:145px;}
   .practice-scroll {max-height:none;}
-  .appearance-stage {height:clamp(215px,38svh,340px);position:sticky;top:0;z-index:1;}
-  .appearance-fields {padding:14px;}
   .practice-opponent {gap:5px 8px;padding-inline:10px;}
 }
 @media(orientation:portrait) and (max-width:720px) {
@@ -3552,7 +3542,6 @@ dialog p {
 }
 @media(orientation:landscape) and (max-height:545px) {
   .practice-scroll {max-height:59vh;}
-  .appearance-stage {height:75vh;}
 }
 
 .appearance-fitting-note {position:absolute;bottom:12px;left:12px;color:#e7ede9;background:#172026c9;border-radius:4px;padding:4px 8px;font-size:12px;pointer-events:none;}
@@ -3574,40 +3563,29 @@ dialog p {
 .ship-options button:disabled { opacity:.45; }
 
 .appearance-fields [hidden],.appearance-stage [hidden] {display:none;}
-.appearance-fields {padding:0 0 14px;}
-.appearance-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #394248;}
+.appearance-tabs {display:grid;border-bottom:1px solid #394248;}
 .appearance-fields .appearance-tabs button {background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;min-height:49px;color:#aeb9bd;font-weight:650;}
 .appearance-fields .appearance-tabs button[aria-pressed=true] {color:var(--lime);border-bottom-color:var(--lime);background:#242d29;}
-.appearance-panel {padding:18px 18px 2px;}
 .appearance-options,.sculpt-regions {display:flex;flex-wrap:wrap;gap:7px;}
 .appearance-panel legend {margin-bottom:10px;}
-.appearance-fields .appearance-reset {margin:0 18px;}
 .appearance-fields .appearance-region-reset {background:none;border:0;color:#a4b1b4;font-size:12px;margin-top:5px;padding:4px 0;}
 .appearance-fields fieldset:disabled {opacity:.48;}
 .appearance-fields .shape-controls {margin:14px 0;padding-top:5px;}
 .appearance-fields .shape-controls label {min-height:39px;grid-template-columns:minmax(76px,auto) minmax(45px,1fr) 34px;}
-.appearance-angles {position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:2px;border:1px solid #61696b;border-radius:6px;background:#151b1ee8;padding:3px;}
-.appearance-angles button {border:0;background:none;color:#c3cdce;border-radius:4px;padding:6px 10px;white-space:nowrap;font-size:12px;min-height:30px;}
-.appearance-angles button[aria-pressed=true] {background:#414c4d;color:white;}
-.appearance-fitting-note {bottom:auto;top:14px;}
-@media(max-width:720px) {.appearance-panel {padding:13px 12px 0;}.appearance-fields .appearance-reset {margin:0 12px;}.appearance-fields .appearance-tabs button {min-height:42px;}}
 .appearance-fields :is([data-field=outfit],[data-field=helmet],[data-field=shoes],[data-field=faceProfile]) .appearance-options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;}
 .appearance-fields :is([data-field=helmet],[data-field=faceProfile]) .appearance-options {grid-template-columns:repeat(3,minmax(0,1fr));}
 .appearance-fields [data-field=shoes] .appearance-options {grid-template-columns:repeat(4,minmax(0,1fr));}
 .appearance-fields .appearance-options button:has(.appearance-swatch) {min-width:0;padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;text-align:center;line-height:1.2;}
-.appearance-swatch {display:block;aspect-ratio:180/168;background-color:#252b32;background-size:1400% 200%;background-position:var(--sheet-x) 0;background-image:url('assets/routes/bund-lujiazui/people/driver-outfit-cards.webp?v=4');border-bottom:1px solid #394249;}
+.appearance-swatch {display:block;background-color:#252b32;background-position:var(--sheet-x) 0;border-bottom:1px solid #394249;}
 [data-driver-gender=female] .appearance-swatch {background-position:var(--sheet-x) 100%;}
 [data-field=helmet] .appearance-swatch {background-image:url('assets/routes/bund-lujiazui/people/driver-helmet-cards.webp?v=3');background-size:700% 100%;aspect-ratio:160/148;}
 [data-field=shoes] .appearance-swatch {background-image:url('assets/routes/bund-lujiazui/people/driver-shoe-cards.webp?v=2');background-size:1200% 200%;aspect-ratio:160/116;}
-[data-field=faceProfile] .appearance-swatch {background-image:url('assets/routes/bund-lujiazui/people/driver-face-cards.webp');background-size:600% 100%;aspect-ratio:160/128;}
 .appearance-fields [data-field=skinTone] button {display:inline-flex;gap:6px;align-items:center;}
 .appearance-tone {width:16px;height:16px;border-radius:50%;border:1px solid #ffffff4d;}
 .appearance-source {display:inline-block;color:#b8c8c5;font-size:12px;margin:0 0 15px;text-underline-offset:3px;}
 .appearance-shoe-note {font-size:13px;line-height:1.5;color:#d2dbd8;margin:2px 0 6px;}
 .appearance-swatch + span {font-size:12px;white-space:normal;min-height:31px;display:grid;place-items:center;padding:3px;}
 .appearance-options [aria-pressed=true] .appearance-swatch {border-bottom-color:var(--lime);}
-@media (max-width:450px) {.appearance-fields [data-field=outfit] .appearance-options {grid-template-columns:repeat(4,minmax(0,1fr));}.appearance-options .appearance-swatch {max-height:74px;}}
-@media (max-width:540px) {.appearance-fitting-note{top:auto;bottom:55px;left:8px;}.appearance-camera{top:7px;right:7px;}.appearance-camera button{padding:5px 9px;}.appearance-fields [data-field=shoes] .appearance-options{grid-template-columns:repeat(3,minmax(0,1fr));}}
 
 .npc-settings { margin:0 21px 8px; border-block:1px solid #ffffff25; }
 .npc-settings summary { padding:14px 0; font-weight:700; cursor:pointer; color:var(--lime); }
@@ -4017,12 +3995,11 @@ dialog p {
 .appearance-fields .shape-looks legend {color:#d9ddde;font-size:14px}
 .appearance-camera{max-width:calc(100% - 14px);justify-content:center}
 .appearance-angles{max-width:calc(100% - 12px)}
-@media(max-width:870px){.appearance-stage :is(.appearance-camera,.appearance-angles) button{white-space:nowrap;padding-inline:clamp(4px,1.15vw,9px);font-size:12px}}
 .shape-looks [data-figure] {display:flex;align-items:center;justify-content:center;gap:8px}
 .shape-looks [data-figure]::before {content:"";flex:none;width:35px;aspect-ratio:1;border-radius:50%;background:url("assets/models/driver-studio.webp") 4% 43%/218% auto}
 .shape-looks [data-figure="athletic"]::before {background-position-x:98%}
 @media(max-width:700px){.shape-looks [data-figure]{font-size:12px;gap:4px}.shape-looks [data-figure]::before{width:25px}}
-[data-driver-gender=male] :is(.women-looks,.build-female),[data-driver-gender=female] :is(.men-looks,.build-male){display:none!important}
+[data-driver-gender=male] .build-female,[data-driver-gender=female] .build-male{display:none!important}
 .appearance-fields .men-looks [data-figure]{display:flex;flex-direction:column;gap:3px;padding:0 0 6px;overflow:hidden}
 .appearance-fields .men-looks [data-figure]::before{display:none}
 .men-looks [data-figure] i{width:100%;aspect-ratio:4/5;background:url("assets/models/driver-men.webp") var(--head) 32%/545.7% auto}
@@ -4031,7 +4008,6 @@ dialog p {
 @media(max-width:500px){.appearance-fields .shape-looks .build-male{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row}.appearance-fields .men-looks .appearance-options{gap:4px}.appearance-angles button{padding-inline:6px}}
 [data-field=shoes] [value=highHeel] .appearance-swatch{background:url("assets/models/driver-heel.webp") center/cover}
 .appearance-fields [data-field=shoes] [value=highHeel]{min-width:0}
-@media(max-width:390px){.appearance-angles button{font-size:11px;padding:5px}.appearance-angles{gap:0}}
 
 /* Indoor close-ups keep the stage, exhibits and reflections clear of buttons. */
 #shanghai-1936 .observing .era-pads{display:none}
@@ -4132,4 +4108,193 @@ dialog p {
  .press-sheet article[hidden]{display:none}
  .press-sheet article table{grid-area:1/2/4/3;line-height:1.25}
  .press-sheet aside{break-inside:avoid;padding:5px 0;margin-top:5px}
+}
+/* Driver studio. The viewport and tab rail stay in place while the catalogue scrolls. */
+#shell[data-page=appearance]{height:100dvh;min-height:0;overflow:hidden}
+#shell[data-page=appearance] .control-strip{display:none}
+#appearance{flex:1;min-height:0;display:flex;flex-direction:column;width:min(1320px,100%);padding:clamp(12px,2.2vh,26px) var(--gutter) 22px}
+#appearance .setup-title{margin:0 0 16px}
+#appearance h1{font-size:clamp(22px,2.25vw,34px);letter-spacing:.03em}
+.appearance-identity{border-left:1px solid #444a50;padding-left:16px;font-size:14px;font-weight:600;color:#d6dce0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appearance-history{margin-left:auto;display:flex;align-items:center;gap:6px}
+.appearance-history span{display:flex;align-items:center;gap:7px;font-size:12px;color:#b8c1c4;margin-right:10px}
+.appearance-history span::before{content:"";width:6px;height:6px;background:var(--lime);border-radius:50%}
+.appearance-history button{border:1px solid #45515a;border-radius:5px;font-size:13px;min-height:34px;padding:4px 12px;white-space:nowrap}
+.appearance-history button:disabled{opacity:.42;cursor:default}
+.appearance-layout{grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:18px;grid-template-rows:minmax(0,1fr);flex:1;min-height:0;align-items:stretch}
+.appearance-stage{position:relative;isolation:isolate;min-height:0;background:#232b33;top:auto;height:auto}
+.appearance-canvas{position:absolute;inset:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.appearance-stage :is(.appearance-camera,.appearance-angles,.appearance-zoom){display:flex;position:absolute;background:#11171ed9;border:1px solid #77849470;padding:4px;gap:3px;border-radius:9px}
+.appearance-stage :is(.appearance-camera,.appearance-zoom){bottom:auto;top:calc(50% - 22px);transform:translateY(-50%);flex-direction:column}
+.appearance-stage .appearance-camera{left:14px;right:auto}
+.appearance-stage .appearance-zoom{right:14px}
+.appearance-stage .appearance-drag-help{position:absolute;top:-25px;font-size:12px;white-space:nowrap;left:50%;transform:translateX(-50%);color:#d6dfe3}
+.appearance-stage .appearance-canvas canvas{cursor:grab}
+.appearance-stage .appearance-canvas canvas:active{cursor:grabbing}
+.appearance-stage .appearance-canvas canvas:focus:not(:focus-visible){outline:none}
+.appearance-stage .appearance-canvas canvas:focus-visible{outline:1px solid var(--lime);outline-offset:-3px}
+@media(max-height:410px),(orientation:portrait) and (max-height:750px){
+  .appearance-stage .appearance-drag-help{display:none}
+}
+.appearance-stage .appearance-angles{left:50%;bottom:10px;transform:translateX(-50%);justify-content:center}
+.appearance-stage button{border:0;font-weight:550;font-size:13px;line-height:1;color:#d7dfe4;min-height:37px;border-radius:5px;background:transparent;white-space:nowrap;padding:6px 10px}
+.appearance-stage .appearance-zoom button{min-width:44px;padding:3px 6px}
+.appearance-stage .appearance-zoom [data-preview-zoom]{font-size:20px}
+.appearance-stage .appearance-zoom [data-camera-reset]{color:#c4d19c}
+.appearance-stage button[aria-pressed=true]{background:#e2f968;color:#101319;font-weight:700}
+.appearance-fitting-note{top:10px;left:10px;bottom:auto}
+.appearance-fields{display:flex;flex-direction:column;min-height:0;padding:0;background:#181c21;border-color:#343b43}
+.appearance-fields .appearance-tabs{grid-template-columns:repeat(6,minmax(0,1fr));background:#1c2127;flex:none}
+.appearance-fields .appearance-tabs button{padding:5px 0;font-size:15px;min-height:51px}
+.appearance-fields .appearance-tabs button[aria-pressed=true]{background:linear-gradient(0deg,#dafa4712,transparent)}
+.appearance-scroll{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#566069 transparent;padding:18px;min-height:0}
+.appearance-panel{padding:0}
+.appearance-fields .appearance-reset{margin:0;border-color:#41484e;padding:5px 10px;font-size:12px;min-height:34px}
+.appearance-fields button:focus-visible{outline-offset:-2px}
+.appearance-fields button{font-size:13px}
+.appearance-fields :is(.appearance-era,.driver-mode>div,.outfit-filter){display:flex;padding:3px;gap:4px;background:#101316;border-radius:7px}
+.appearance-fields :is(.appearance-era,.driver-mode,.outfit-filter){margin:0 0 14px}
+.appearance-fields :is(.appearance-era,.driver-mode,.outfit-filter) button{padding:4px 10px;color:#b7bdc5;border-color:transparent;background:transparent;min-height:33px}
+.appearance-fields :is(.appearance-era,.driver-mode,.outfit-filter) button[aria-pressed=true]{background:#313940;color:#fff;border-color:#47515b}
+.appearance-fields :is(.appearance-era,.outfit-filter) button{flex:1}
+.driver-mode{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.driver-mode h2{font-size:17px}
+.appearance-fields :is([data-field=outfit],[data-field=faceProfile],[data-field=gender],[data-field=hosiery]) legend{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.appearance-fields .appearance-options{gap:9px}
+.appearance-fields .appearance-options button:has(.appearance-swatch){border-radius:8px;border-color:#394149;background:#20262c;position:relative}
+.appearance-fields .appearance-options button[aria-pressed=true]:has(.appearance-swatch){background:#2b3124;color:var(--lime);border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.appearance-fields .appearance-options button[aria-pressed=true]:has(.appearance-swatch)::after{content:"✓";position:absolute;top:6px;right:6px;font:700 13px/20px var(--cn);background:var(--lime);color:#11171c;width:20px;border-radius:50%}
+.appearance-fields .appearance-swatch{max-height:none}
+.appearance-fields [data-field=faceProfile] .appearance-options{gap:11px}
+.appearance-fields [data-field=faceProfile] .appearance-swatch{aspect-ratio:1.26;background-image:url('assets/routes/bund-lujiazui/people/driver-face-cards.webp?v=7');background-size:600% 100%}
+.appearance-fields .driver-name{font-size:15px;padding:8px 3px 1px;min-height:0;font-weight:700}
+.appearance-fields [data-field=faceProfile] small{font-size:12px;font-weight:400;color:#adb9c3;padding:3px 0 9px}
+.appearance-fields [data-field=faceProfile] [aria-pressed=true] small{color:#d3dda9}
+.studio-library{border-block:1px solid #343b43;margin-bottom:16px}
+.studio-library summary{padding:12px 0;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+.studio-library summary::after{content:"＋";float:right;color:#bdc6ce}
+.studio-library[open] summary::after{content:"−"}
+.studio-library summary::-webkit-details-marker{display:none}
+.appearance-fields [data-field=gender]{display:flex;float:right;margin:0 0 12px 10px}
+.appearance-fields [data-field=gender] .appearance-options{gap:3px;padding:3px;border-radius:7px;background:#101316}
+.appearance-fields [data-field=gender] button{padding:3px 14px;min-height:33px;border-color:transparent}
+.appearance-fields [data-field=gender]+.appearance-era{min-height:39px}
+.appearance-fields .modern-closet{clear:both}
+.appearance-fields .outfit-filter{background:transparent;padding:0;gap:5px;margin-bottom:12px}
+.appearance-fields .outfit-filter button{padding:3px 6px;flex:auto;border-color:#3c444d;border-radius:18px}
+.appearance-fields .outfit-filter button[aria-pressed=true]{color:var(--lime);border-color:#a5b850;background:#292f21}
+.outfit-description{display:inline-flex;font-size:13px;color:#c6cfd5;min-height:34px;align-items:center;margin-bottom:10px}
+.appearance-fields [data-field=outfit]{clear:both}
+.appearance-fields [data-field=outfit] .appearance-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.appearance-fields [data-field=outfit] .appearance-swatch{aspect-ratio:4/5;background-size:1800% 200%;background-image:url('assets/routes/bund-lujiazui/people/driver-outfit-cards.webp?v=7')}
+.appearance-fields .shape-controls label{grid-template-columns:9em minmax(45px,1fr) 33px;font-size:13px}
+.appearance-fields .shape-controls input{margin:0}
+@media (hover:hover){
+  .appearance-stage button:not([aria-pressed=true]):hover,.appearance-fields button:not([aria-pressed=true]):hover,.appearance-history button:enabled:hover{background:#36404a;color:#fff}
+  .appearance-fields .appearance-options button:has(.appearance-swatch):hover{border-color:#b8c1c7}
+}
+@media(max-width:1000px){
+  #appearance{padding:12px 14px}
+  .appearance-layout{gap:12px;grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+  .appearance-scroll{padding:12px}
+  .appearance-fields .appearance-tabs button{min-height:43px;font-size:14px}
+  .appearance-stage .appearance-camera{left:8px}
+  .appearance-stage .appearance-zoom{right:8px}
+  .appearance-stage button{min-height:34px;font-size:12px;padding:5px 8px}
+  .appearance-fields [data-field=faceProfile] .appearance-options,.appearance-fields [data-field=outfit] .appearance-options{gap:6px}
+  .appearance-fields .appearance-swatch+span{font-size:12px}
+  .appearance-fields .driver-name{font-size:14px}
+  .appearance-fields [data-field=faceProfile] small{font-size:11px}
+}
+@media(max-width:720px) and (orientation:portrait){
+  #appearance{padding:6px 8px max(6px,env(safe-area-inset-bottom))}
+  .appearance-layout{grid-template-rows:minmax(0,44fr) minmax(0,56fr);grid-template-columns:100%;gap:8px}
+  .appearance-stage .appearance-angles{bottom:5px}
+  .appearance-stage .appearance-camera{left:7px}
+  .appearance-stage .appearance-zoom{right:7px}
+  #appearance .setup-title{margin:0 2px 6px;gap:6px}
+  #appearance h1,.appearance-history span{display:none}
+  .appearance-identity{font-size:13px;border:0;padding:0}
+  .appearance-history button{min-height:31px;padding:3px 9px;font-size:12px}
+  .appearance-fields .appearance-tabs button{min-height:41px}
+  .appearance-fields .shape-controls label{min-height:41px}
+}
+@media(max-height:545px) and (orientation:landscape){
+  #appearance{padding:5px 10px 7px}
+  #appearance h1,.appearance-history span{display:none}
+  #appearance .setup-title{margin-bottom:5px}
+  .appearance-history button{min-height:28px;padding:2px 10px;font-size:12px}
+  .appearance-identity{font-size:13px;border:0;padding:0}
+  .appearance-stage .appearance-angles{bottom:4px}
+  .appearance-layout{gap:8px}
+  .appearance-scroll{padding:9px}
+  .appearance-fields .appearance-tabs button{min-height:36px;font-size:13px}
+  .appearance-stage button{min-height:31px;padding:4px 7px}
+}
+@media(max-width:760px){
+  .appearance-scroll{padding:10px}
+  .appearance-fields :is(.outfit-filter,.appearance-era,.driver-mode) button{font-size:12px;padding:4px}
+  .appearance-fields .driver-mode button{padding-inline:8px}
+  .appearance-fields [data-field=gender] button{padding:3px 10px}
+  .appearance-fields [data-field=hosiery] button{font-size:12px;padding:3px 7px}
+  .appearance-fields .shape-controls label{grid-template-columns:8em minmax(45px,1fr) 28px}
+  .appearance-fields .appearance-options{gap:5px}
+  .appearance-fields .appearance-options button[aria-pressed=true]:has(.appearance-swatch)::after{width:17px;line-height:17px;top:3px;right:3px;font-size:12px}
+  .appearance-fields [data-field=shoes] .appearance-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:370px),(max-height:365px) and (orientation:landscape){
+  .appearance-stage button{min-height:30px;padding:4px 6px;font-size:11px}
+  .appearance-stage .appearance-zoom button{min-width:30px}
+  .appearance-fields .appearance-tabs button{font-size:13px}
+  .appearance-fields [data-field=outfit] .appearance-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .appearance-fields .driver-name{font-size:13px}
+  .appearance-fields [data-field=faceProfile] small{font-size:10px}
+  .outfit-description{font-size:11px}
+  .appearance-fields .appearance-swatch+span{font-size:11px}
+}
+.skirt-layers{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;margin:0 0 12px}
+.appearance-fields .skirt-layers fieldset{margin:0;float:none}
+.skirt-layers legend{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+.appearance-fields .skirt-layers .appearance-options{padding:3px;gap:2px;border-radius:6px;background:#101316}
+.appearance-fields .skirt-layers fieldset button{min-height:32px;padding:3px 9px;border:none}
+.appearance-fields [data-reference-build]{display:block;margin-bottom:14px;color:var(--lime);border-color:#5f6842;background:#262b21}
+.appearance-fields [data-panel=body] .shape-looks{clear:both}
+@media(max-width:860px){
+  .appearance-fields .skirt-layers fieldset button{font-size:12px;padding:3px 6px}
+}
+@media(max-width:370px){
+  .appearance-fields .skirt-layers fieldset button{font-size:11px;padding:3px 4px}
+}
+.shoe-height{font-size:13px;color:#d5dde3;padding:0 0 12px;font-variant-numeric:tabular-nums}
+.appearance-fields [data-field=hair] .appearance-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.appearance-fields [data-field=hair] button{min-width:0;min-height:36px;padding:4px 1px;white-space:nowrap}
+@media(max-width:1000px){
+  .appearance-fields [data-field=hair] button{font-size:12px}
+}
+@media(max-width:380px),(max-height:400px){
+  .appearance-fields [data-field=hair] .appearance-options{gap:3px}
+  .appearance-fields [data-field=hair] button{font-size:11px;min-height:32px}
+}
+/* Keep the entire navigation and camera rail reachable in compact viewports. */
+@media(max-width:860px){
+  #shell[data-page=appearance] .topbar{gap:9px;padding-inline:12px}
+  #shell[data-page=appearance] .topbar .nav{gap:9px}
+  #shell[data-page=appearance] .topbar .nav-tab{font-size:13px;padding-inline:5px}
+}
+@media(max-width:640px){
+  #shell[data-page=appearance] .topbar{gap:4px;padding-inline:7px}
+  #shell[data-page=appearance] .topbar .brand-type{display:none}
+  #shell[data-page=appearance] .topbar .nav{gap:1px}
+  #shell[data-page=appearance] .topbar .nav-tab{font-size:11.5px;padding-inline:4px}
+  #shell[data-page=appearance] .topbar .tools{gap:3px;margin-left:0}
+}
+@media(max-width:350px){
+  #shell[data-page=appearance] .topbar .nav-tab{font-size:11px;padding-inline:2px}
+  #shell[data-page=appearance] .bgm-toggle{padding-inline:5px}
+  #shell[data-page=appearance] .brand{padding:0;width:23px}
+}
+@media(orientation:portrait) and (max-height:650px){
+  .appearance-stage :is(.appearance-camera,.appearance-zoom){top:48%;padding:2px;gap:1px}
+  .appearance-stage :is(.appearance-camera,.appearance-zoom) button{min-height:29px;font-size:11px;padding-inline:6px}
+  .appearance-stage .appearance-angles{gap:1px;padding:2px;bottom:3px}
 }

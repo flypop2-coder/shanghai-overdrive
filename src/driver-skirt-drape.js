@@ -1,7 +1,13 @@
 import {MathUtils} from 'three';
 
 const {clamp,lerp,smoothstep}=MathUtils;
-const count=32,levels=18;
+// Waist seam and concealed end of the legs share a single measurement.
+// The waistband sits between pelvis and navel. The hem stays on the thigh.
+export function skirtCut(style,hip,neck){
+  const top=hip+(neck-hip)*(style==='mini'?.31:.235);
+  return {top,hem:hip-(style==='mini'?.236:.333)};
+}
+const count=48,levels=26;
 const axes=Array.from({length:count},(_,i)=>{
   const angle=2*Math.PI*i/count;
   return [Math.cos(angle),Math.sin(angle)];
@@ -25,7 +31,7 @@ export function skirtDrape(data){
     seen.add(key);edges.push(3*a,3*b);
   }
   const support=new Float32Array(count*(levels+1));
-  return (body,cloth,{panelEnd,liningStart,segments,liningRows})=>{
+  return (body,cloth,{panelEnd,liningStart,segments,liningRows,mini})=>{
     let top=-Infinity,hem=Infinity;
     for(let i=panelEnd;i<liningStart;i++){
       top=Math.max(top,cloth[3*i+1]);hem=Math.min(hem,cloth[3*i+1]);
@@ -65,7 +71,13 @@ export function skirtDrape(data){
       // Keep relief in the donor pleats and let the inset cover the
       // spaces between them without either layer changing the waist.
       const pleat=lining?0:clamp((r-radius-min)*.34,0,.006+.014*drape);
-      const gain=(radius+min+pleat)/r;
+      // The tailored mini uses a raised waistband and shallow knife folds
+      // that start below the high hip. Their depth is independent of girth.
+      const phase=(i%(segments+1))/segments*16*Math.PI*2;
+      const fold=(.5-.5*Math.cos(phase+.58*Math.sin(phase)))*smoothstep(t,.38,.98);
+      const band=1-smoothstep(t,.084,.112);
+      const ease=mini?.0075+.0025*band+.006*drape+.009*fold:min+pleat;
+      const gain=(radius+ease)/r;
       cloth[p]*=gain;cloth[p+2]*=gain;
     }
     // The underside follows the fitted hem, including non-circular hips.

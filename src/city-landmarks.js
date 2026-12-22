@@ -186,7 +186,7 @@ export function createLandmarkStream(scene, catalog, night, acoustics, renderer,
   const replacements = replacementGroups(entries);
   const shaderCamera = new T.PerspectiveCamera();
   const parallelShaders = renderer?.extensions?.has('KHR_parallel_shader_compile');
-  const upload=aerial && renderer?.initTexture ? flightTextureUploads(renderer) : null;
+  const upload=renderer?.initTexture && renderer.properties ? flightTextureUploads(renderer) : null;
   const stream = spatialStream(async (e, wanted) => {
     const campusLoader = campusLoaders.get(e.kind);
     const record = e.shoreScene ? await import('./pujiang-waterfront.js')
@@ -203,11 +203,14 @@ export function createLandmarkStream(scene, catalog, night, acoustics, renderer,
     if (e.venue) group.userData.walkSurface = 'paving';
     // Approaching a bridge opens a sightline to whole blocks on the far bank.
     // Link their screen shaders during streaming, before the first visible draw.
-    if ((parallelShaders || upload) && wanted()) {
+    // Send distant facade textures to the GPU one per frame on the road
+    // too. Nearby spawns keep priority over the background upload queue.
+    const stageTextures=upload && (aerial || boxDistance(e.bounds,lastX,lastZ)>200);
+    if ((parallelShaders || stageTextures) && wanted()) {
       try {
         record.setNight(night);
         scene.userData.prepareDaylight?.(group);
-        await Promise.all([parallelShaders && renderer.compileAsync(group,shaderCamera,scene),upload?.prepare(group,wanted)]);
+        await Promise.all([parallelShaders && renderer.compileAsync(group,shaderCamera,scene),stageTextures && upload.prepare(group,wanted)]);
       } catch (error) {
         console.warn('街景材质将在首次显示时准备', e.id, error);
       }

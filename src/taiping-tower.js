@@ -9,7 +9,8 @@ import {lobby,glassWall,serviceRoof,centered,insideScale} from './x3-facades.js'
 // surveyed planes. The depth of the joint is inferred from photographs.
 const podium=18.38,lip=184.6,body=177.74,shaft=0x415869;
 function facets({k,r},f,i,u){
-  const w=f.lengthM,n=Math.round(w/1.57),pitch=w/n,rows=31,h=(body-podium)/rows;
+  // 38 storeys, including three at the base, one louvred band and four above.
+  const w=f.lengthM,n=Math.round(w/1.57),pitch=w/n,rows=30,h=(body-podium)/rows;
   const tint=linear(i%2?0x537d8d:0x517b91);
   // Continuous dark backing remains visible in the small reveals.
   k.face(k.solid,f(0,-.155),f(w,-.155),podium,body-podium,0x233e49);
@@ -31,7 +32,7 @@ function facets({k,r},f,i,u){
     if(floor%2===0)k.beam(f(0,.28),f(w,.28),y-.036,.091,.067,0x75868d);
   }
   for(const s of [0,w])k.beam(f(s,-.22),f(s,.375),podium,.402,body-podium,steel);
-  glassWall(r,f,0,w,body,lip,n,1,0x3e5967,u,35);
+  glassWall(r,f,0,w,body,lip,n,1,0x3e5967,u,33);
   for(let j=0;j<16;j++)
     k.beam(f(0,.22),f(w,.22),body+j*.38,.261,.141,0x526978);
   return n;
@@ -44,7 +45,7 @@ function crown(ctx){
   serviceRoof(k,deck,196.74,4.02,9);
   edges(cornice,(a,b,i)=>{
     const f=frame(b,a),L=f.lengthM,n=Math.round(L/1.55);
-    glassWall(r,f,0,L,lip,high,n,4,0x537685,256,36);
+    glassWall(r,f,0,L,lip,high,n,4,0x537685,256,34);
     for(let j=0;j<=4;j++){
       const h=lip+(high-lip)*j/4;
       k.beam(a,b,h-.067,.34,.257,0x788b96);

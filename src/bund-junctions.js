@@ -1,3 +1,5 @@
+import {atStreetGrade} from './street-elevation.js';
+import {finishWork} from './map-work.js';
 import {bridgeheadHeight} from './suzhou-bridgehead.js';
 
 // A single road bed for each surveyed side-street crossing. The full polygon
@@ -5,7 +7,7 @@ import {bridgeheadHeight} from './suzhou-bridgehead.js';
 const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const length = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 
-function gradeAt(road, s, u) {
+function gradeAt(road, s, u, p) {
   const [l, r] = road.roadEdges(s),
     paired = road.parallelSection(s);
   const outside = Math.max(
@@ -14,13 +16,13 @@ function gradeAt(road, s, u) {
     u - Math.max(r, paired?.right ?? r),
   );
   const t = Math.min(1, outside / 16);
-  return road.height(s) + (0.072 - road.height(s)) * t * t * (3 - 2 * t);
+  return road.height(s) + (atStreetGrade(p.x,p.z) - road.height(s)) * t * t * (3 - 2 * t);
 }
 
 export function crossingBed(network, road, crossing) {
   const corners = crossing.corners.map(([s, u]) => {
     const p = road.at(s, u);
-    const y=crossing.id==='south-suzhou-west-south' ? bridgeheadHeight(p.x,p.z) : gradeAt(road,s,u);
+    const y=crossing.id==='south-suzhou-west-south' ? bridgeheadHeight(p.x,p.z) : gradeAt(road,s,u,p);
     return [p.x, crossing.axis === 'across' ? p.y : y, p.z];
   });
   const [a, b, c, d] = corners;
@@ -116,14 +118,14 @@ export function crossingBed(network, road, crossing) {
     makeLink([ring[0], ring[1]], innerJoin, true);
     const seam = yananSeams[crossing.id];
     const outlet = outlets[crossing.id];
-    if (seam) makeLink([ring[3], ring[2]], seam);
+    if (seam) makeLink([ring[3], ring[2]], seam.map(([x,z])=>[x,atStreetGrade(x,z)-.004,z]));
     else if (outlet) {
       const [u, s0, s1] = outlet;
       makeLink(
         [ring[3], ring[2]],
         [s0, s1].map((s) => {
           const p=road.at(s,u);
-          const y=crossing.id==='south-suzhou-west-south' ? bridgeheadHeight(p.x,p.z) : gradeAt(road,s,u);
+          const y=crossing.id==='south-suzhou-west-south' ? bridgeheadHeight(p.x,p.z) : gradeAt(road,s,u,p);
           return sample(s,u,y);
         }),
       );
@@ -149,12 +151,12 @@ const outlets = {
 // were sampled on the existing triangle surfaces ten metres west of each bar.
 const yananSeams = {
   'yanan-west-north': [
-    [-848.69, 0.45, -1021.51],
-    [-844.99, 0.45, -1011.42],
+    [-848.69, -1021.51],
+    [-844.99, -1011.42],
   ],
   'yanan-west-south': [
-    [-839.92, 0.16002, -1002.31],
-    [-836.99, 0.15429, -991.05],
+    [-839.92, -1002.31],
+    [-836.99, -991.05],
   ],
 };
 
@@ -244,7 +246,11 @@ export function exposedKerb(a,b,plan,beds) {
   return parts;
 }
 
-export function trimCrossingBeds(batch, beds) {
+export function trimCrossingBeds(batch,beds) {
+  return finishWork(trimBedSteps(batch,beds));
+}
+
+export function* trimBedSteps(batch, beds) {
   if (!beds?.length || !batch.p.length) return batch;
   const { p, c, uv } = batch;
   let xmin = Infinity,
@@ -274,6 +280,7 @@ export function trimCrossingBeds(batch, beds) {
     for (let j = (last / 3) * 2; j < (end / 3) * 2; j++) newUV.push(uv[j]);
   }
   for (let i = 0; i < p.length; i += 9) {
+    if (i%(9*192)===0) yield;
     const x0 = Math.min(p[i], p[i + 3], p[i + 6]),
       x1 = Math.max(p[i], p[i + 3], p[i + 6]);
     const z0 = Math.min(p[i + 2], p[i + 5], p[i + 8]),

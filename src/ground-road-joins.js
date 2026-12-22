@@ -1,3 +1,4 @@
+import {throughEdges,throughStreet} from './underpass-lanes.js';
 import { streetJoinKey as pointKey,streetJoins } from './street-join-width.js';
 import { joinedEdges } from './street-plan.js';
 
@@ -33,4 +34,70 @@ export function joinedGroundStreet(way, points, width, unit=false) {
     edge.right=[x-joint[0]*amount,z-joint[1]*amount];
   }
   return edges;
+}
+
+// The west frontage of Xizang Middle Road goes around the abutment.
+// The eastern edge still fills the merge. Extend the outside pavement
+// to the through lane. The whole way lies in a single city tile.
+function xizangFrontage(edges){
+  const rows=throughStreet(73897668);
+  const reversed=edges[0].p[1]>edges.at(-1).p[1];
+  const outside=reversed?'right':'left';
+  const result=[];
+  if(reversed)edges.reverse();
+  let station=0;
+  for(let i=1;i<edges.length;i++){
+    const a=edges[i-1],b=edges[i],dx=b.p[0]-a.p[0],dz=b.p[1]-a.p[1];
+    const length=Math.hypot(dx,dz);
+    if(length<.001)continue;
+    const add=s=>{
+      const t=(s-station)/length;
+      const at=key=>a[key].map((v,k)=>v+(b[key][k]-v)*t);
+      const edge={p:at('p'),left:at('left'),right:at('right')};
+      const extra=Math.max(0,throughEdges(rows,s)[1]-1.9);
+      edge[outside][0]-=dz/length*extra;
+      edge[outside][1]+=dx/length*extra;
+      result.push(edge);
+    };
+    if(!result.length)add(0);
+    for(const [s] of rows.slice(1))if(s>station && s<station+length)add(s);
+    add(station+length);
+    station+=length;
+  }
+  return reversed ? result.reverse() : result;
+}
+
+// A bounded miter collapses toward the axis when a street doubles back.
+// Give each leg its full end section and bevel the exposed outside corner.
+// The shared asphalt pass removes the overlap on the inside of the turn.
+export function pavedStreetEdges(way,points,width){
+  let edges=joinedGroundStreet(way,points,width);
+  if(way===73897668 && edges.length>1)return xizangFrontage(edges);
+  // A loop can double back at its closing vertex too. Rotate that vertex
+  // into the interior while retaining exactly the same closing section.
+  if(edges.length>3 && edges[0].p.every((v,i)=>v===edges.at(-1).p[i])){
+    const [x,z]=edges[0].p,[a,b]=edges[1].p,[c,d]=edges.at(-2).p;
+    if((a-x)*(c-x)+(b-z)*(d-z)>.45*Math.hypot(a-x,b-z)*Math.hypot(c-x,d-z))
+      edges=[...edges.slice(1),edges[1]];
+  }
+  let result;
+  for(let i=1;i<edges.length-1;i++){
+    const a=edges[i-1].p,p=edges[i].p,b=edges[i+1].p;
+    const dx=p[0]-a[0],dz=p[1]-a[1],ex=b[0]-p[0],ez=b[1]-p[1];
+    const u=Math.hypot(dx,dz),v=Math.hypot(ex,ez);
+    if(dx*ex+dz*ez>=-.45*u*v){
+      if(result)result.push(edges[i]);
+      continue;
+    }
+    result??=edges.slice(0,i);
+    const half=(typeof width==='function' ? width(p) : width)/2;
+    const frame=(x,z)=>({p,left:[p[0]-z,p[1]+x],right:[p[0]+z,p[1]-x]});
+    const start=frame(dx*half/u,dz*half/u),end=frame(ex*half/v,ez*half/v);
+    const side=dx*ez-dz*ex>0 ? 'right' : 'left';
+    const tip=edge=>({p,left:p,right:p,[side]:edge[side]});
+    result.push(start,tip(start),tip(end),end);
+  }
+  if(!result)return edges;
+  result.push(edges.at(-1));
+  return result;
 }

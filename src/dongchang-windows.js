@@ -40,7 +40,8 @@ export function riverWindows(model){
       float trim=smoothstep(0.035,.064,riverUV.x)*(1.-smoothstep(.92,.97,riverUV.x));
       float shade=1.-.47*step(.66+.24*riverBay.b,riverUV.y);
       float glint=.16+.84*smoothstep(.0,.52,riverUV.y);
-      vec3 tint=mix(vec3(1.,.90,.85),vec3(.65,1.17,2.46),min(1.,riverBay.g));
+      vec3 warm=mix(vec3(.46,.43,.41),vec3(.86,.74,.54),riverBay.b);
+      vec3 tint=mix(warm,vec3(.32,.76,1.47),min(1.,riverBay.g));
       totalEmissiveRadiance*=tint*riverBay.r*trim*shade*glint;`);
   };
   material.customProgramCacheKey=()=>'dongchang-windows-v2';

@@ -20,10 +20,9 @@ const facade={entrances:[[...h(10.32,2),17],[...j(20.47,6.1),15]],name:'银城�
   float frame=mix(.35,.93+.12*glazing,joints);
   float blinds=mix(1.,.44,smoothstep(.33+.52*seed,.38+.52*seed,c.y));
   diffuseColor.rgb*=mix(.88,frame*(.9+.15*blinds),fine)*(.88+.17*seed);
-  float n=step(.74-jasper*.085,seed);
-  vec3 tint=mix(vec3(.5,.64,.86),vec3(1.,.78,.48),fract(6.41*seed));
-  totalEmissiveRadiance+=evening*(mix(.33,glazing*joints*blinds,fine)*n*(.28+.42*seed)*tint+
-    mix(vec3(.012,.028,.056),vec3(.006,.052,.044),jasper)*(1.-.82*stone));
+  vec3 suites=districtRoom(13.+27.*jasper+48.*stone,0.,.19+.055*jasper,glazing*joints);
+  totalEmissiveRadiance+=evening*(suites+
+    mix(vec3(.006,.011,.021),vec3(.004,.017,.014),jasper)*(1.-.82*stone));
 `};
 function skin(r,a,b,c,d,y,z,H,G,u,v,x,X,col){
   r.office.quad(pt(a,y),pt(b,z),pt(c,H),pt(d,G),linear(col),[[u,x],[v,x],[v,X],[u,X]]);
@@ -88,30 +87,37 @@ function oneTower(k,r){
     const d=Math.min(Math.abs(i-mid),Math.abs(i-mid-1));
     return Math.max(9.1,26.32-1.72*Math.max(0,d-1));
   };
-  const bands=[[24,35.55,0,3],[35.55,89.4,3,14],[89.4,143.25,14,25],
-    [143.25,182.41,25,33],[182.41,221.57,33,41],[221.57,241.15,41,45],[241.15,251.35,45,47]];
+  // One Lujiazui has 47 storeys including the lobby. The sloping
+  // fanlight clips the first office bank without shifting the rows above.
+  const bands=[[24,35.55,1,6],[35.55,89.4,6,16],[89.4,143.25,16,26],
+    [143.25,182.41,26,33],[182.41,221.57,33,41],[221.57,241.15,41,45],[241.15,251.35,45,47]];
   for(const [y,Y,m,n]of bands){
+    const first=m===1;
     const A=onePlan(y),B=onePlan(Y);
     let run=0;
     edges(A,(a,b,i)=>{
       const l=(i+1)%A.length,d=Math.abs(i-mid);
-      const z=m?y:bottom(i),g=m?y:bottom(l);
+      const z=first?bottom(i):y,g=first?bottom(l):y;
       const rise=i=>Math.abs(i-mid-.5)>1.4?0:2.85;
       const high=i=>Y+(n===47?rise(i):0);
       const count=i===mid?6:Math.max(.26,len(oneShell[i],oneShell[l])/1.48);
       const officeTone=d===0?0x799cb5:d===1?0x1d3f56:n>45?0x7298ab:0x407da2;
-      if(!m){
+      if(first){
+        const at=h=>1+5*(h-9.1)/(Y-9.1);
         r.office.quad(pt(a,z),pt(b,g),pt(B[l],high(l)),pt(B[i],high(i)),linear(officeTone),
-          [[run,(z-11)/4.91],[run+count,(g-11)/4.91],[run+count,5],[run,5]]);
-      }else skin(r,a,b,B[l],B[i],z,g,high(l),high(i),run,run+count,m+2,n+2,officeTone);
+          [[run,at(z)],[run+count,at(g)],[run+count,n],[run,n]]);
+      }else skin(r,a,b,B[l],B[i],z,g,high(l),high(i),run,run+count,m,n,officeTone);
       if(d===0){
+        const start=first?9.1:y;
         for(let h=m;h<n;h++){
-          const t=(h-m)/(n-m),H=z*(1-t)+t*high(i);
+          const H=start+(high(i)-start)*(h-m)/(n-m);
+          if(H<z)continue;
+          const t=(H-z)/(high(i)-z);
           k.beam(mix(a,B[i],t),mix(b,B[l],t),H,.23,.21,ink);
         }
       }
       if(d===1||d===12)k.tube(a,B[i],z,high(i),d===1?.098:.135,steel,k.solid,5);
-      if(!m&&d>1){
+      if(first&&d>1){
         strip(r.panes,a,b,.08,.08,g,z,0x87b1b9);
         k.tube(a,a,.12,z,.059,steel);
         k.tube(a,b,z,g,.097,steel);
@@ -283,7 +289,9 @@ function jasper(k,r){
     const low=crown(a),high=crown(b);
     const corner=[0,18,42,44].includes(i);
     const door=i>=5&&i<13;
-    for(const [y,Y,z,N] of [[door?14.2:.21,78.59,door?73:70,door?15:18],[80.7,154.2,88,17],[156.33,198.24,105,10]]){
+    // 43 above ground. At the portal the lobby replaces three rows.
+    // The two recessed strips between banks have no office windows.
+    for(const [y,Y,z,N] of [[door?14.2:.21,78.59,door?73:70,door?14:17],[80.7,154.2,87,16],[156.33,198.24,103,10]]){
       pane(r,a,b,y,Y,n,N,i>=42&&i<=43?0x407272:0x449d93,z,run);
     }
     for(const y of [78.59,154.2]){

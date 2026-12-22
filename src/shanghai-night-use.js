@@ -1,5 +1,5 @@
-// The owner of Shanghai IFC describes 18 hotel floors above the offices in
-// its 58-storey south tower. The residence is a separate serviced-apartment block.
+// Shanghai IFC's upper hotel floors follow the south tower floor schedule.
+// The residence is a separate serviced-apartment block.
 const ifcSouth = 'w164968674';
 const ifcResidence = 'w165166878';
 const uses = {office:0, home:1, hotel:2, retail:3, industrial:5, civic:5};
@@ -21,10 +21,27 @@ export function buildingNightUse(b, parent, family) {
   return 0;
 }
 
+// Scene-linear lamp colours after adaptation to the street. These are art
+// direction anchors, not a measured spectrum. Keep the peak separate from
+// the white point: warmer offices should not always be the brightest ones.
+export const lampSpectrum = `
+  vec3 roomWhite(float warmth,float lampShift) {
+    vec3 white=mix(vec3(.44,.72,1.12),vec3(1.,.95,.82),smoothstep(.10,.46,warmth));
+    white=mix(white,vec3(1.22,.535,.187),smoothstep(.45,.78,warmth));
+    white=mix(white,vec3(1.24,.385,.105),smoothstep(.86,1.,warmth));
+    // Slight green or rose shifts from lamp phosphors and coated panes.
+    return white*mix(vec3(1.07,.92,1.02),vec3(.86,1.07,.96),lampShift);
+  }
+  float roomPower(float level) {
+    // Lots of dim indirect light, fewer task lights and a short bright tail.
+    return .105+.49*level*level+.52*smoothstep(.86,1.,level);
+  }
+`;
+
 // Return emitted linear light inside an aperture. Glass tint, the frame,
 // reflective coating and exterior architectural lighting belong to the caller.
 // Cells follow the unwrapped number of bays and storeys around the building.
-export const tenantInteriors = `
+export const tenantInteriors = lampSpectrum + `
   float tenantHash(vec2 p) {
     vec3 v=fract(p.xyx*vec3(.1031,.11369,.13787));
     v+=dot(v,v.yzx+19.19);
@@ -41,15 +58,17 @@ export const tenantInteriors = `
     float building=tenantHash(vec2(seed,11.7));
     // Stacked apartments share a plan. Office suites cover wider groups of
     // bays and can lease adjoining floors. Their light is switched together.
-    float span=privateRoom ? mix(apartment?2.0:1.5,apartment?4.2:2.5,building)
-                           : mix(shop?3.5:4.5,shop?7.5:8.5,building);
+    float span=floor(.5+(privateRoom ? mix(apartment?1.:1.5,apartment?3.5:2.5,building)
+                           : mix(shop?3.:3.5,shop?6.:7.,building)));
     float band=privateRoom ? 0. : floor(storey/4.);
-    float suite=floor((cells.x+span*tenantHash(vec2(seed+3.,band)))/span);
+    float suite=floor((floor(cells.x)+floor(span*tenantHash(vec2(seed+3.,band))))/span);
     float column=tenantHash(vec2(suite,seed+17.));
     float depth=privateRoom || shop ? 1. : 1.+step(.76,column);
     float leaseFloor=floor((storey+floor(column*2.))/depth);
     float district=tenantHash(vec2(floor(suite/3.)+seed,floor(storey/5.)));
-    float chance=min(.86,occupancy*mix(.44,1.56,district));
+    float floorActivity=tenantHash(vec2(seed+12.,storey));
+    float chance=min(.78,occupancy*mix(.52,1.48,district)*
+        mix(privateRoom?.80:.34,privateRoom?1.20:1.66,floorActivity));
     float unit=tenantHash(vec2(suite+seed*3.,leaseFloor+21.));
     float occupied=1.-step(chance,unit);
 
@@ -59,30 +78,40 @@ export const tenantInteriors = `
     float wide=smoothstep(.55,1.45,max(fw.x/(3.*span),fw.y/5.));
     occupied=mix(occupied,mix(chance,occupancy,wide),merged);
     float tenant=tenantHash(vec2(suite+23.+seed,leaseFloor));
-    float warm=privateRoom ? clamp(.52+.31*tenant+.14*building,0.,1.) :
-               shop ? .36+.27*building+.13*tenant : .06+.26*building+.10*tenant;
-    // Neutral office LEDs and warmer lamps in a dwelling share a white
-    // point within each suite. Window-to-window variation comes from shades.
-    vec3 white=mix(vec3(.97,.98,.94),vec3(1.,.77,.55),warm);
+    float circuit=tenantHash(vec2(leaseFloor+71.,seed+12.));
+    float level=tenantHash(vec2(suite+seed+9.,leaseFloor+63.));
+    float lampShift=tenantHash(vec2(suite+seed*2.,leaseFloor+13.));
+    float warm=hotelRoom ? .53+.38*tenant+.08*building :
+               apartment ? .16+.81*tenant : shop ? .36+.52*tenant :
+               .01+.51*tenant+.19*circuit+.09*building;
+    float avgWarm=privateRoom ? (hotelRoom?.79:.60) : shop?.62:.39;
+    vec3 white=roomWhite(mix(warm,avgWarm,merged),mix(lampShift,.5,merged));
     vec3 glassTint=tint/max(.04,dot(tint,vec3(.2126,.7152,.0722)));
-    white*=mix(vec3(1.),clamp(glassTint,vec3(.63),vec3(1.34)),.17);
+    white*=mix(vec3(1.),clamp(glassTint,vec3(.60),vec3(1.35)),.24);
     float bay=tenantHash(vec2(floor(cells.x)+seed,storey+39.));
     float cover=mix(.93,privateRoom?.18:.40,smoothstep(.32,.88,bay));
-    float cutoff=mix(.36,.92,bay);
+    float cutoff=mix(.21,.98,bay);
     float y=fract(cells.y), aa=min(.47,fw.y*.5);
     float behindBlind=mix(1.,cover,smoothstep(cutoff-aa-.025,cutoff+aa+.025,y));
-    float ceiling=1.-smoothstep(.047-aa,.080+aa,abs(y-.77));
+    float ceiling=1.-smoothstep(.016-aa,.042+aa,abs(y-.73-.054*lampShift));
     // The ceiling luminaires have a much smaller projected area than the
     // rear wall. Recesses, desks and partitions break up a lit suite.
     float x=fract(cells.x), ax=min(.42,fw.x*.5);
     float dividerShadow=1.-smoothstep(.018-ax,.045+ax,abs(x-mix(.35,.64,bay)));
     float desk=(1.-smoothstep(.15-aa,.30+aa,y))*smoothstep(.08-ax,.22+ax,x)*
                (1.-smoothstep(.68-ax,.86+ax,x));
-    float rear=mix(privateRoom?.15:.11,privateRoom?.25:.20,smoothstep(.11,.70,y));
-    float interior=(rear+ceiling*(privateRoom?.18:.43))*behindBlind*mix(.48,1.,bay);
+    // A bedside lamp is low and local, office strips run along the ceiling.
+    float tableLamp=1.-smoothstep(.065,.32+ax,length(vec2(x-.26-.47*lampShift,(y-.38)*1.24)));
+    float rear=mix(privateRoom?.12:.076,privateRoom?.22:.183,smoothstep(.11,.70,y));
+    float source=privateRoom ? .21*tableLamp+.047*ceiling : .27*ceiling;
+    float drape=privateRoom ? mix(.25,1.,smoothstep(.05,.13+ax,min(x,1.-x)+.22*bay-.12)) : 1.;
+    float interior=(rear+source)*behindBlind*mix(.48,1.,bay)*drape;
     interior*=(1.-.57*dividerShadow)*(1.-.61*desk);
-    interior=mix(interior,privateRoom?.14:.16,smoothstep(.34,1.,fw.y));
-    float brightness=mix(privateRoom?.55:.72,privateRoom?1.16:1.29,tenant);
-    return white*occupied*interior*mix(brightness,privateRoom?.86:1.,merged);
+    interior=mix(interior,privateRoom?.084:.095,smoothstep(.28,1.,max(fw.x,fw.y)));
+    float gain=shop?2.30:hotelRoom?1.81:privateRoom?1.74:1.94;
+    float brightness=roomPower(level)*gain;
+    // Filter the radiance, not just the on/off mask. The unresolved mean
+    // must not inherit the colour or power of the last visible room.
+    return white*occupied*interior*mix(brightness,.34*gain,merged);
   }
 `;

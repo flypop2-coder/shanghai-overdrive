@@ -20,11 +20,9 @@ const facade={name:'陆家嘴环路 · 客房与双层办公幕墙',fragment:`
   float detail=1.-smoothstep(.32,1.22,max(grad.x,grad.y));
   float blind=smoothstep(.56+seed*.2,.59+seed*.2,c.y);
   diffuseColor.rgb*=mix(.87,mix(.45,1.16,pane)*(1.-.16*blind),detail)*(.84+seed*.21);
-  float lit=step(.64+.14*hotel+.07*fox,seed);
-  vec3 tint=mix(mix(vec3(.35,.61,.96),vec3(1.,.78,.45),fract(seed*12.)),vec3(1.,.64,.28),hotel);
-  float lamp=mix(.24,pane*(1.-blind*.77),detail);
+  vec3 suites=districtRoom(52.+fox*39.+hotel*73.,2.*hotel,.215+.063*hotel,pane);
   float strip=(1.-smoothstep(.009,.034,abs(c.y-.027)))*mix(.05,1.,detail);
-  totalEmissiveRadiance+=evening*(tint*lamp*lit*(.18+.47*seed)+vec3(.005,.017,.036)
+  totalEmissiveRadiance+=evening*(suites+vec3(.004,.009,.018)
     +vec3(.018,.102,.76)*hotel*strip*(.48+.52*line));
 `};
 function panes(r,a,b,y,Y,n,t,rows,col,u=0){

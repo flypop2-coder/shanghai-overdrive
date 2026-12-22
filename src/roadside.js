@@ -10,7 +10,8 @@ import { loadBuildingUses } from './shanghai-building-use.js';
 import * as T from 'three';
 import { Batch, linear, meshInto, WHITE } from './city-geometry.js';
 import { canopyMaterial, makeCanopies, scanTrunk, withBundPromenadeTrees } from './street-canopy.js';
-import { makeStreetTile, StreetPlan } from './street-plan.js';
+import { gridStream } from './map-work.js';
+import { streetTileSteps, StreetPlan } from './street-plan.js';
 import {ringStopIds} from './x3-site.js';
 
 const base = 'assets/streets/';
@@ -258,7 +259,7 @@ export function objectFrame(obj, plan, registered=true) {
     cs = Math.cos(angle);
   return (u, y, v) => [x + cs * u + sn * v, baseY + y, z - sn * u + cs * v];
 }
-function makeFixtures(items, kit, atlas, mats) {
+function* makeFixtures(items, kit, atlas, mats) {
   const solid = new Batch(),
     paint = new Batch(),
     signs = atlas.materials.map(() => new Batch());
@@ -274,6 +275,7 @@ function makeFixtures(items, kit, atlas, mats) {
       cuboid(solid, at, x, 0.61 + n * 0.12, z - 0.25, 1.85, 0.09, 0.055, shades.wood);
   }
   for (const obj of items) {
+    yield;
     const [kind, , , , , name, flags, span, s] = obj,
       at = objectFrame(obj, plan),
       lab = atlas.labels.get(obj);
@@ -498,7 +500,6 @@ export function addRoadside(scene, kit, roadMaterial, night) {
     for (const m of atlas.materials) m.color.setHex(night ? 0xb9bec2 : 0xffffff);
   }
   const blocks = new Map(),
-    visible = new Map(),
     key = (x, z) => x + ',' + z;
   function block(x, z) {
     const id = key(x, z);
@@ -525,41 +526,23 @@ export function addRoadside(scene, kit, roadMaterial, night) {
     if (n.geometry && !n.geometry.userData.sharedCanopy) n.geometry.dispose();
     if (n.isInstancedMesh) n.dispose();
   };
-  let last = '';
-  function update(s, position) {
-    const x = Math.floor(position.x / 480),
-      z = Math.floor(position.z / 480),
-      k = key(x, z);
-    if (k === last) return;
-    last = k;
-    const wanted = new Set();
-    for (let i = x - 1; i <= x + 1; i++)
-      for (let j = z - 1; j <= z + 1; j++) if (blocks.has(key(i, j))) wanted.add(key(i, j));
-    for (const [id, g] of visible)
-      if (!wanted.has(id)) {
-        scene.remove(g);
-        g.traverse(disposeNode);
-        visible.delete(id);
-      }
-    for (const id of wanted)
-      if (!visible.has(id)) {
-        const b = blocks.get(id),
-          g = makeStreetTile(b.tile, plan, mats);
-        g.add(makeFixtures(b.objects, kit, atlas, mats));
-        if (b.crowns.length) {
-          const trees = makeCanopies(b.crowns, mats.leaves, maps.trunk, mats.bark);
-          g.add(trees);
-        }
-        g.name = '实测路口和路旁设施';
-        scene.add(kit.pavement?.mount(g) ?? g);
-        visible.set(id, g);
-      }
+  function* build(id) {
+    const b=blocks.get(id);
+    const g=yield* streetTileSteps(b.tile,plan,mats);
+    g.add(yield* makeFixtures(b.objects,kit,atlas,mats));
+    if(b.crowns.length)g.add(makeCanopies(b.crowns,mats.leaves,maps.trunk,mats.bark));
+    g.name='实测路口和路旁设施';
+    return g;
+  }
+  const stream=gridStream(scene,kit.pavement,blocks,480,1,build,g=>{
+    scene.remove(g);
+    g.traverse(disposeNode);
+  });
+  function update(s,position,work) {
+    stream.update(position,work);
   }
   function dispose() {
-    for (const g of visible.values()) {
-      scene.remove(g);
-      g.traverse(disposeNode);
-    }
+    stream.clear();
     for (const m of atlas.materials) {
       m.map.dispose();
       m.dispose();

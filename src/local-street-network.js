@@ -1,3 +1,4 @@
+import {throughStreet,throughEdges,throughCount} from './underpass-lanes.js';
 import {deckHeight,hasDeckGrade} from './elevated-road-grades.js';
 import {elevatedWayNormal,elevatedWaySection,elevatedWayStation} from './elevated-road-sections.js';
 import {hasVerifiedBridgeBed} from './verified-bridge-sections.js';
@@ -78,9 +79,14 @@ class LocalRoad {
     this.width = xiangyangSectionWidth(info[0],midZ,(graph.data.registeredWidths?.[index] ?? width)/10);
     this.clearances = graph.data.clearances?.[index];
     this.xy = graph.coordinates(index);
+    this.through = !this.clearances && throughStreet(info[0],this.xy);
     this.bridgeApproach = gradedApproach(info[0]);
     this.deckWay = hasDeckGrade(info[0]) ? info[0] : null;
-    this.bridgeBed=hasVerifiedBridgeBed(info[0]) ? info[0] : null;
+    // Some two-lane bridges carry a wider four-lane road name. The deck
+    // profile owns the drivable width as well as its paint and elevation.
+    const deck=this.deckWay && elevatedWaySection(this.deckWay);
+    this.bridgeBed=hasVerifiedBridgeBed(info[0]) || (deck && deck.width<this.width &&
+      !!deck.forward===!!(info[2]&1) && !!deck.opposing===!!(info[2]&2)) ? info[0] : null;
     this.distances = new Float64Array(this.xy.length / 2);
     for (let i = 1; i < this.distances.length; i++)
       this.distances[i] =
@@ -142,13 +148,13 @@ class LocalRoad {
       flags: 0,
     };
     this.lanes = this.measured?.shared ? 1 : this.forward + this.opposing + (this.measured?.center ?? 0);
-    this.widthJoins = !this.changzhi && !this.clearances && !this.bridgeApproach && !this.measured?.walkLeft &&
+    this.widthJoins = !this.through && !this.changzhi && !this.clearances && !this.bridgeApproach && !this.measured?.walkLeft &&
       this.huangpuStart==null && this.eastDamingStart==null && info[0]!==northBundRoad.haimen.way &&
       graph.data.registeredWidths?.[index]==null ? localJoinWidths(info[0],this.xy,this.distances,this.width) : null;
     this.profile = [0, 'street', this.width / 2, this.lanes];
   }
   section(s = 0) {
-    if(this.changzhi){
+    if(this.changzhi || this.through){
       const c=this.carriageway(s);
       return [0,'street',(c.right-c.left)/2,c.forward+c.opposing];
     }
@@ -165,6 +171,10 @@ class LocalRoad {
     return [0, 'street', this.halfWidth(s), this.lanes];
   }
   carriageway(s = 0) {
+    if(this.through){
+      const [left,right]=this.roadEdges(s);
+      return {...this.cross,left,right,leftMargin:.15,rightMargin:.15,forward:throughCount(right-left,this.forward)};
+    }
     if(this.changzhi){
       const {axis,start}=this.changzhi;
       return axis.within(start+s)?axis.section(start+s):this.cross;
@@ -191,6 +201,7 @@ class LocalRoad {
     return (right-left)/2;
   }
   roadEdges(s = 0) {
+    if(this.through)return throughEdges(this.through,s);
     if(this.changzhi){
       const {left,right}=this.carriageway(s);
       return [left,right];
@@ -255,7 +266,7 @@ class LocalRoad {
     p.y=y;
   }
   fitsPavedBend(s,r) {
-    if (this.clearances || this.widthJoins || this.deckWay || this.bridgeApproach || this.bridgeBed || this.changzhi ||
+    if (this.through || this.clearances || this.widthJoins || this.deckWay || this.bridgeApproach || this.bridgeBed || this.changzhi ||
         this.graph.data.registeredWidths?.[this.index]!=null || this.measured?.walkLeft || this.measured?.rangeMargins ||
         this.eastDamingStart!=null || this.huangpuStart!=null || this.distances.length<3) return false;
     const reach=r.car.length/2+this.width/2;
@@ -358,7 +369,7 @@ class LocalRoad {
     return [median-eastDamingMedianHalf,median+eastDamingMedianHalf];
   }
   trafficLane(s, reverse, index = 0) {
-    if(this.changzhi)return runningLaneCenter(this.carriageway(s),reverse,index);
+    if(this.changzhi || this.through)return runningLaneCenter(this.carriageway(s),reverse,index);
     if(this.fuchengStart!=null){
       const half=.78*dividedApproach(this.fuchengStart+s);
       return runningLaneCenter(this.carriageway(s),reverse,0,null,[-half,half]);

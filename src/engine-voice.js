@@ -335,6 +335,34 @@ export class EngineVoice {
     this.renderAt(this.ctx.currentTime,engine,level,pan,doppler,cabinSeal,contact,true);
   }
 
+  // Schedule pressure recovery on the manifold, so both intake and exhaust
+  // hear the same firing events. Never restart a loop or mute it abruptly.
+  freeRevLimiter(t, engine) {
+    const gain = this.manifold.gain;
+    const period = engine.refirePeriod;
+    if (engine.gear !== 0 || !(period >= .035 && period <= .1)) {
+      if (this.nextRefire != null) {
+        gain.cancelScheduledValues(t);
+        gain.setTargetAtTime(1,t,.012);
+        this.nextRefire = null;
+      }
+      return false;
+    }
+    if (this.nextRefire == null) {
+      this.nextRefire = t;
+      gain.setTargetAtTime(.61,t,.009);
+    }
+    // Cover at least one 24 Hz frame. Ignore the same predicted event
+    // arriving again a render quantum earlier or later.
+    for (let at = t + Math.max(0,engine.refireIn); at < t+.075; at += period) {
+      if (at < this.nextRefire) continue;
+      gain.setTargetAtTime(1.19,at,.0035);
+      gain.setTargetAtTime(.61,at+.29*period,.008);
+      this.nextRefire = at+.5*period;
+    }
+    return true;
+  }
+
   renderAt(t, engine, level, pan = 0, doppler = 1, cabinSeal = 0, contact = false, live = false) {
     const spec = this.spec, p = this.profile;
     const dt = clamp(t - this.lastTime, 0, .15);
@@ -350,8 +378,18 @@ export class EngineVoice {
       target(this.upperOrders.gain, -(p.upperTrimDb ?? 6) * smoothstep(.4, .85, rev), t, .045);
     }
     const change = clamp(engine.shiftRemaining / spec.shiftTime, 0, 1);
-    const cut = engine.shiftDirection > 0 ? 1 - p.cut * change : 1;
-    const blip = engine.shiftDirection < 0 ? Math.sin(change * Math.PI) * .38 : 0;
+    // A short shift (20 ms on the Zonda) can fit inside one video frame.
+    // Integrate the rev-match envelope over the frame so we still hear the
+    // middle of the blip. Do not prolong a torque interruption on slow frames.
+    const span = dt / spec.shiftTime;
+    const cut = engine.shiftDirection > 0 ? 1 - p.cut * change / Math.max(1,span) : 1;
+    let blip = 0;
+    if (!contact && engine.shiftDirection < 0 && change > 0) {
+      const end = Math.max(0,change-span);
+      blip = .38 * (span > .001
+        ? (Math.cos(Math.PI*end)-Math.cos(Math.PI*change))/(Math.PI*span)
+        : Math.sin(change*Math.PI));
+    }
     const pedal = Math.max(load, blip);
     const neutral = engine.gear === 0;
     // With the clutch open, accelerating the crank needs much more cylinder
@@ -381,7 +419,8 @@ export class EngineVoice {
     // The road-speed governor and a settled high gear do not chop the exhaust.
     // When the drivetrain actually requests more than redline, the soft
     // limiter progressively reduces combustion energy with the excess demand.
-    const limiter = 1 - (neutral ? .22 : .37) * (engine.fuelCut ?? 0);
+    const timedCut = this.pulses && this.freeRevLimiter(t,engine);
+    const limiter = timedCut ? 1 : 1 - (neutral ? .22 : .37) * (engine.fuelCut ?? 0);
     // The street 820RR has an electronic exhaust valve. Its opening curve
     // is modelled: an unloaded blip and a loaded pull need different timbres.
     const valve = p.valveRpm
@@ -405,12 +444,22 @@ export class EngineVoice {
       const flow = cylinderLoad*(.45 + .55*opening) + .23*attack + .26*coast;
       target(this.pipeMode.gain,mode[1]*flow*(1-.36*cabinSeal),t,coast > 0 ? decay : .034);
       this.pulses?.update(t,target,rpm*doppler/120,rev,cylinderLoad,attack,coast,cabinSeal,opening);
+      // At equal RPM an unloaded engine pumps less gas. Allow the pressure
+      // to decay through this car's pipe on lift. Retain the short rev-match
+      // in the loaded branch without firing a one-shot during braking.
+      const idle = 1-smoothstep(0,.18,rev);
+      const closed = .56 + .23*idle + .08*rev;
+      const demand = closed + (1-closed)*Math.sqrt(pedal);
+      const previous = this.delivery ?? demand;
+      const tau = demand < previous ? decay : .024;
+      this.delivery = previous + (demand-previous)*-Math.expm1(-dt/tau);
+      exhaustLevel *= this.delivery;
     }
     if (this.body) {
       // Let the higher firing orders come forward as the engine winds out.
       const bass = this.pulses ? 2.8 - 2.5*rev**2 : 2.8;
       target(this.body.gain, 1.4 + bass * throttle + 3.6 * attack, t, .020);
-      exhaustLevel *= .77 + .24 * throttle + .45 * attack;
+      exhaustLevel *= .77 + .24 * throttle + (this.pulses ? .30 : .45) * attack;
     } else {
       exhaustLevel *= 1 + .19 * attack;
     }
@@ -452,7 +501,11 @@ export class EngineVoice {
       // Residual exhaust energy dissipates while the driver feathers the pedal.
       const residual = Math.exp(-(t-this.lastLoaded)/.25);
       this.lastLoaded = null;
-      if (rev > .22) this.burst(280 + rev * 780, 145, p.report * rev * .49 * residual, .065 + .048 * rev, .7,t);
+      if (rev > .22 && p.pipe) {
+        const {chamber,mode,decay} = p.pipe;
+        const onset = (280 + rev*650)*.6 + Math.min(mode[0],1250)*.4;
+        this.burst(onset,chamber[0],p.report * rev * .4 * residual,.05 + .62*decay,.82,t);
+      }
     }
     this.shiftSerial = engine.shift;
   }

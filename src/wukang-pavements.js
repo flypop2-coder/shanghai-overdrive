@@ -8,7 +8,7 @@ import { mapTileJSON } from './map-tile-json.js';
 import { uncoveredRoadLines } from './parallel-road.js';
 import { centerYellow, crossingWhite, crosswalkBars, laneWhite } from './road-paint.js';
 import { walkSurface } from './walk-surfaces.js';
-import {liftGroundBatch,streetDatum} from './street-elevation.js';
+import {drapeGroundTriangle,drapeKerbEdge,liftGroundBatch,streetDatum} from './street-elevation.js';
 
 const center = [-5923.796, 2195.318];
 const radius = 2000;
@@ -87,12 +87,32 @@ function laneLine(batch,points,kind) {
   }
 }
 
+// Use the terrain triangles through each turn. Interpolating between the
+// baked corners alone can leave the centre of a junction below the road.
+class GradedPavement extends Batch {
+  constructor(paving=false){
+    super();
+    const uv=p=>[p[0]/2.4,-p[2]/2.4];
+    this.surface={tri:(a,b,c,tint)=>{
+      if(paving)super.tri(a,b,c,tint,uv(a),uv(b),uv(c));
+      else super.tri(a,b,c,tint);
+    }};
+  }
+  tri(a,b,c,tint){
+    drapeGroundTriangle(this.surface,a,b,c,tint);
+  }
+}
+
 export function addWukangPavements(group,cells,size,mats) {
   if (!cells.length) return;
   addHuaihaiPlanting(group,cells,size,mats);
-  const paths=new Batch(), kerbs=new Batch(), asphalt=new Batch(), paint=new Batch();
+  const paths=new GradedPavement(true), kerbs=new Batch(), asphalt=new GradedPavement(), paint=new GradedPavement();
   for (const [tx,tz,walks,edges,corners,ramps,crossings,markings,sharedAsphalt=[],minorAsphalt=[]] of cells) {
-    if(tx===-24 && tz===8 && size===256)wukangSquare(group,mats,paths,kerbs,paint,surface);
+    if(tx===-24 && tz===8 && size===256){
+      const start=kerbs.p.length;
+      wukangSquare(group,mats,paths,kerbs,paint,surface);
+      liftGroundBatch(kerbs,start);
+    }
     const decode=(raw,stride=2)=>{
       const points=[];
       for(let i=0;i<raw.length;i+=stride)
@@ -113,7 +133,11 @@ export function addWukangPavements(group,cells,size,mats) {
       const points=decode(edge);
       for(let i=1;i<points.length;i++) {
         const a=points[i-1],b=points[i];
-        kerbs.quad([a[0],.027,a[2]],[b[0],.027,b[2]],b,a,stone);
+        const lip=drapeKerbEdge(a,b);
+        for(let k=1;k<lip.length;k++){
+          const p=lip[k-1],q=lip[k];
+          kerbs.quad([p[0],p[1]-.129,p[2]],[q[0],q[1]-.129,q[2]],q,p,stone);
+        }
       }
     }
     for(const line of crossings) {
@@ -135,7 +159,6 @@ export function addWukangPavements(group,cells,size,mats) {
     [asphalt,mats.road,'asphalt','衡复街区 · 连铺路面与交叉口'],
     [paint,mats.districtPaint,null,'衡复街区 · 车行线与过街线'],
   ]) {
-    liftGroundBatch(batch);
     const mesh=meshInto(group,batch,mat);
     if (!mesh) continue;
     mesh.name=name;

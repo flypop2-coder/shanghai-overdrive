@@ -1,6 +1,23 @@
 import {DoubleSide,MeshStandardMaterial,MeshLambertMaterial} from 'three';
 import {Batch,linear} from './city-geometry.js';
 import {frame,pt} from './pujiang-detail.js';
+import {tenantInteriors} from './shanghai-night-use.js';
+
+// Custom tower meshes already have their own mullions, coatings and UV
+// offsets. Only the light behind those openings shares a common model.
+const suiteLighting = tenantInteriors + `
+  vec3 districtRoom(float seed,float use,float chance,float pane) {
+    if (evening < .5) return vec3(0.);
+    vec2 footprint=fwidth(moduleUV);
+    float filterWidth=smoothstep(.22,1.05,max(footprint.x,footprint.y));
+    float transmission=mix(pane,.62,filterWidth);
+    #ifndef FLAT_SHADED
+      float cosine=abs(dot(normalize(vViewPosition),normalize(vNormal)));
+      transmission*=mix(.44,1.,smoothstep(.03,.55,cosine));
+    #endif
+    return 1.58*transmission*tenantLight(moduleUV,seed,use,chance,vec3(1.));
+  }
+`;
 
 // Keep the clear entrance screens separate from reflective office glass.
 // Material ownership follows the streamed model, including its night switch.
@@ -67,7 +84,9 @@ export function publicRoom(k,facade){
     if(facade)glass.customProgramCacheKey=()=>facade.fragment;
     glass.onBeforeCompile=s=>{
       s.vertexShader='varying vec2 moduleUV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n moduleUV=uv;');
-      s.fragmentShader='varying vec2 moduleUV;uniform float evening;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+      s.fragmentShader=s.fragmentShader.replace('void main() {',
+        'varying vec2 moduleUV;uniform float evening;\n'+suiteLighting+'\nvoid main() {')
+        .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
         ${facade?.fragment??`vec2 m=moduleUV;
         float storey=floor(m.y);
         vec2 cell=fract(m);
@@ -77,10 +96,11 @@ export function publicRoom(k,facade){
         float pane=edge*clear;
         diffuseColor.rgb*=mix(.48,1.12,pane)*(.84+.24*key);
         float service=1.-step(.1,mod(storey+1.,10.));
-        float lit=step(.69,key)*step(storey,36.)*(1.-service);
-        vec3 office=mix(vec3(.47,.6,.77),vec3(.96,.66,.32),fract(8.*key));
-        float glow=mix(.17,pane,1.-smoothstep(.3,1.2,length(fwidth(m))));
-        totalEmissiveRadiance+=evening*(office*glow*lit*(.16+key*.54)+vec3(.009,.015,.023)+vec3(.054,.12,.18)*service*edge);`}
+        vec3 office=districtRoom(19.,0.,.218,pane)*step(storey,36.)*(1.-service);
+        totalEmissiveRadiance+=evening*(office+vec3(.005,.008,.014)+vec3(.035,.07,.12)*service*edge);`}
+        // Do not let the bright daylight albedo turn unlit glass cyan.
+        float paneLuma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(paneLuma),diffuseColor.rgb,.65)*.47,evening);
       `);
       s.uniforms.evening=evening;
     };
@@ -91,7 +111,7 @@ export function publicRoom(k,facade){
       glass.envMapIntensity=value?.34:1.09;
       window.opacity=value?.145:.27;
       window.envMapIntensity=value?.38:1;
-      warm.emissive.setScalar(value?.71:.12);
+      warm.emissive.setScalar(value?.39:.12);
       // Interior lighting follows the individual finish colour.
     };
     warm.onBeforeCompile=s=>{

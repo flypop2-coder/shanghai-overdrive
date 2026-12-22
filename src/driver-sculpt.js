@@ -1,9 +1,10 @@
 import * as T from 'three';
-import {shinRelief,skullRelief,trunkRelief,profileRelief} from './driver-contours.js';
+import {thighRelief,shinRelief,skullRelief,trunkRelief,profileRelief} from './driver-contours.js';
 import {maleStudio} from './driver-male-studio.js';
 import { createDriverAnatomy, medialLegContacts, resolveMedialLegs } from './driver-anatomy.js';
 import { headLandmarks as features, portraitSkinReferences, withFacePigment } from './driver-head-landmarks.js';
 import { EXTRA_SHAPE_KEYS, SHAPE_GROUPS } from './driver-sculpt-controls.js';
+import headSculpts from './driver-blender-heads.json' with { type: 'json' };
 import fields from './driver-portrait-field.json' with { type: 'json' };
 import moreFaces from './driver-reference-fields.json' with { type: 'json' };
 const portraitFields={wonyoung:fields,...moreFaces};
@@ -209,6 +210,7 @@ function prepare(source, scan, anatomy, reference=source, garment=false) {
   const hipsZ = scan === 'tied-knit' ? -0.02 : scan === 'cropped-trousers' ? 0.035 : 0.018;
   const roles=anatomy.names.map(n=>({
     trunk:['Hips','Spine','Chest','LeftUpperLeg','RightUpperLeg'].includes(n),
+    thigh:n.endsWith('UpperLeg'),
     shin:n.endsWith('Leg')||n.endsWith('Foot'),
     side:anatomy.sides[n.startsWith('Left')?0:1]
   }));
@@ -247,6 +249,7 @@ function prepare(source, scan, anatomy, reference=source, garment=false) {
       if (w < 0.008) continue;
       const role=roles[bone];
       if(role.trunk)torsoWeight+=w;
+      if(role.thigh)thighRelief(role.side,x,y,z,w,add);
       if(role.shin)shinRelief(role.side,x,y,z,w,add);
       anatomy.influences(bone,x,y,z,add,w);
       if (index < 0) continue;
@@ -298,12 +301,29 @@ export function bindGarmentShape(source, geometry, referenceGeometry=geometry) {
   fit.version=0;
   return fit;
 }
+// Blender works on a welded head. The export expands material and UV
+// splits back into the indices of the original skinned GLB (metres).
+function unpackHead(base64, signed){
+  const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+  const view=new DataView(bytes.buffer);
+  const out=signed?new Float32Array(bytes.length/2):new Uint16Array(bytes.length/2);
+  for(let i=0;i<out.length;i++)
+    out[i]=signed?view.getInt16(i*2,true)/headSculpts.scale:view.getUint16(i*2,true);
+  return out;
+}
+let headIndices;
 function portraitDeltas(position,scan,profile) {
+  if(scan==='cropped-trousers' && headSculpts.heads[profile]){
+    if(position.count!==headSculpts.count)throw Error('面部模型与车手拓扑不匹配');
+    headIndices??=unpackHead(headSculpts.indices,false);
+    return {indices:headIndices,vectors:unpackHead(headSculpts.heads[profile],true),ready:true};
+  }
   const indices=[],vectors=[],data=portraitFields[profile][scan],chin=features[scan][6];
   if(data) for(let i=0;i<position.count;i++){
     const y=position.getY(i);
     if(y<chin-.04)continue;
-    const v=registration(scan,position.getX(i),y,position.getZ(i),data);
+    const x=position.getX(i),z=position.getZ(i);
+    const v=registration(scan,x,y,z,data);
     if(Math.abs(v[0])+Math.abs(v[1])+Math.abs(v[2])>.000025) {indices.push(i);vectors.push(...v);}
   }
   return {indices:Uint32Array.from(indices),vectors:Float32Array.from(vectors),ready:true};
@@ -486,6 +506,7 @@ function faceTexture(scan,profile) {
 export function portraitMaterial(original, scan, profile='wonyoung') {
   if ((!portraitFields[profile]?.[scan] && !studio[profile]) || typeof document === 'undefined') return original;
   const id=profile+'-'+scan;
+  const refine=scan==='cropped-trousers'&&!!headSculpts.heads[profile];
   let byScan = materialCache.get(original);
   if (!byScan) {
     byScan = new Map();
@@ -526,7 +547,7 @@ export function portraitMaterial(original, scan, profile='wonyoung') {
           vec2 radius=fromNose/vec2(.019,.032);
           vec2 ridgeNormal=fromNose*vec2(42.,18.)*exp(-dot(radius,radius));
           vec3 broadNormal=normalize(vec3(facePlane*vec2(12.8,5.8)+ridgeNormal,1.));
-          objectNormal=normalize(mix(objectNormal,broadNormal,facialFront*internalFace*.86));
+          objectNormal=normalize(mix(objectNormal,broadNormal,facialFront*internalFace*${refine?'.52':'.86'}));
         }`,
       );
       shader.uniforms.registeredPortrait = { value: map };
@@ -542,17 +563,72 @@ export function portraitMaterial(original, scan, profile='wonyoung') {
         vec2 faceUV=(pixels-vec2(95.,65.))/vec2(530.,590.);
         vec4 portrait=texture2D(registeredPortrait,vec2(faceUV.x,1.-faceUV.y));`}
         float front=smoothstep(${(tip - 0.108).toFixed(5)},${(tip - 0.06).toFixed(5)},registeredHead.z);
+        ${profile==='sehun'?`
+        // Fade the donor stubble below the lip and along the jaw.
+        vec3 cheekTone=texture2D(registeredPortrait,vec2(.676,.54)).rgb*registeredSkinGain;
+        float beard=(1.-smoothstep(1.550,1.583,registeredHead.y))*
+          smoothstep(1.505,1.530,registeredHead.y)*smoothstep(.018,.075,registeredHead.z);
+        originalSkin=mix(originalSkin,cheekTone*(.65+.41*smoothstep(.030,.19,originalSkin.r)),.84*beard);`:''}
+        ${refine?`
+        // Local contrast at the photographed brows and lashes. Match the
+        // two iris centres separately and keep catchlights inside the lids.
+        vec2 p=registeredHead.xy;
+        // Feather only the contaminated edge of each photograph into its
+        // opposite cheek. Keep the rest of the natural asymmetry intact.
+        ${profile==='wonyoung'?'':`
+        float repair=${profile==='irene'?
+          'smoothstep(.037,.055,p.x)*(1.-smoothstep(1.597,1.626,p.y))':
+          profile==='karina'?'smoothstep(.021,.041,-p.x)*smoothstep(1.585,1.610,p.y)*(1.-smoothstep(1.638,1.660,p.y))':
+          'smoothstep(.016,.042,p.x)*(1.-smoothstep(1.574,1.610,p.y))'};
+        vec4 clean=texture2D(registeredPortrait,vec2(1.-faceUV.x,1.-faceUV.y));
+        portrait=mix(portrait,clean,repair);
+        `}
+        vec2 eyePos=p.x<0.?vec2(-.0318,1.6145):vec2(.0321,1.6138);
+        vec2 eye=p-eyePos;
+        float lids=1.-smoothstep(.64,1.06,length(eye/vec2(.0165,.0043)));
+        float brow=1.-smoothstep(.5,1.14,length((p-vec2(sign(p.x)*.034,1.635))/vec2(.024,.007)));
+        float lashes=1.-smoothstep(.56,1.15,length(eye/vec2(.019,.008)));
+        float ink=1.-smoothstep(.03,.49,dot(portrait.rgb,vec3(.22,.70,.08)));
+        portrait.rgb*=1.-ink*(${profile==='wonyoung'?'.38*brow+.31*lashes':'.14*brow+.22*lashes'});
+        // Soften the transition into the profile before the rectangular
+        // portrait edges or the edge of the donor temple can show.
+        float outer=smoothstep(.043,.067,abs(p.x));
+        float jawLine=1.505+.032*smoothstep(.022,.078,abs(p.x));
+        float lateral=smoothstep(jawLine-.023,jawLine+.003,p.y)*
+          (1.-smoothstep(1.614,1.661,p.y))*smoothstep(.014,.041,registeredHead.z);
+        // The face and cranium are separate materials in the GLB. Continue
+        // a common cheek colour across their join, then fade toward the ear.
+        vec3 skinSide=texture2D(registeredPortrait,vec2(.315,.507)).rgb*registeredSkinGain;
+        skinSide=mix(skinSide,vec3(.44,.165,.109),.4)*(.69+.23*smoothstep(jawLine-.005,1.592,p.y));
+        originalSkin=mix(originalSkin,skinSide,lateral);
+        portrait.a*=1.-outer*(1.-smoothstep(.071,.092,registeredHead.z));
+        ${profile==='yifei'?`
+        float shadow=1.-smoothstep(.42,1.,length((p-vec2(-.003,1.574))/vec2(.020,.012)));
+        portrait.rgb=mix(portrait.rgb,skinSide/registeredSkinGain,shadow*.26);
+        `:''}
+        float iris=1.-smoothstep(.0037,.0054,length(eye));
+        float pupil=1.-smoothstep(.0013,.0028,length(eye));
+        float glint=1.-smoothstep(.00022,.00088,length(eye-vec2(-.0015,.0011)));
+        float detail=1.-smoothstep(.0005,.0018,fwidth(eye.x));
+        portrait.rgb*=1.-lids*(.20*iris+.42*pupil);
+        portrait.rgb+=vec3(.69,.63,.57)*lids*glint*detail;
+        float lipMask=1.-smoothstep(.54,1.03,length((p-vec2(0.,1.548))/vec2(.027,.013)));
+        portrait.rgb=mix(portrait.rgb,portrait.rgb*vec3(.98,.94,.92),lipMask);
+        float lipLight=1.-smoothstep(.00038,.00165,abs(p.y-1.544+11.25*p.x*p.x));
+        portrait.rgb+=vec3(.055,.040,.036)*lipLight*lipMask*detail;
+        `:''}
         float mask=step(0.,faceUV.x)*step(faceUV.x,1.)*step(0.,faceUV.y)*step(faceUV.y,1.)*front;
         registeredCoverage=portrait.a*mask;
         float pigment=driverFacePigment(registeredHead.xy,portrait.rgb);
         vec3 matched=mix(portrait.rgb,portrait.rgb*registeredSkinGain,pigment);
         diffuseColor.rgb=mix(originalSkin,matched,registeredCoverage);
+        ${refine?'registeredCoverage=max(registeredCoverage,lateral);':''}
         registeredHair=${maleStudio[profile]?'locks':'0.'};
         ${maleStudio[profile]?'registeredCoverage=max(registeredCoverage,clean);':''}
         }`,
         );
     };
-    out.customProgramCacheKey = () => key + '|'+profile+'-registered-v4|' + scan;
+    out.customProgramCacheKey = () => key + '|'+profile+'-registered-v5|' + scan;
     function release() {
       m.removeEventListener('dispose', release);
       out.dispose();

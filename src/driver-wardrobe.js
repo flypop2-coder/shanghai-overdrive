@@ -1,5 +1,7 @@
 import * as T from 'three';
-import { createFittedOutfit, fittedScanCut, fittedScanMaterial, fittedStyles, fittedBodySurface } from './driver-fitted-clothing.js';
+import { createFittedOutfit, fittedScanCut, fittedScanMaterial, fittedBodySurface } from './driver-fitted-clothing.js';
+import { hosieryMaterial } from './driver-fabrics.js';
+import { skirtCut } from './driver-skirt-drape.js';
 import { waistRadius } from './driver-cloth-fit.js';
 import { bindGarmentShape } from './driver-sculpt.js';
 import { skinColor } from './driver-skin.js';
@@ -8,8 +10,6 @@ import skirtPanel from './driver-skirt-panel.json' with {type:'json'};
 // Skirt carrier preserves the original Marvelous Designer pleats, belt and UVs.
 // Both rigs name their 17 joints identically; never bind a second skeleton.
 const skirtKinds = new Set(['mini','jk']);
-export const clothingStyles = ['tee','chrome','denim','jacket','puffer','mini','jk',...fittedStyles];
-const styles = new Set(clothingStyles);
 const smooth = (a,b,x) => T.MathUtils.smoothstep(x,a,b);
 const vec = () => new T.Vector3();
 const restMatrix = new T.Matrix4();
@@ -23,7 +23,7 @@ function readArray(value,Type) {
 let pattern, panel;
 function skirtData() {
   return panel??={pos:readArray(skirtPanel.positions,Int16Array),uv:readArray(skirtPanel.uv,Uint16Array),
-    idx:readArray(skirtPanel.index,Uint16Array),plain:readArray(skirtPanel.plain,Uint16Array)};
+    plain:readArray(skirtPanel.plain,Uint16Array)};
 }
 function clothMap(){
   if (!pattern && typeof document!=='undefined') {
@@ -32,167 +32,9 @@ function clothMap(){
   }
   return pattern;
 }
-function makeCloth(original,style,scan) {
-  const m=original.clone();
-  const upper=({tee:0xe4ded0,chrome:0x222326,puffer:0x516054,jacket:0x2e3841,denim:0x828d9b})[style];
-  const lower=style==='denim'?0x57738d:style==='chrome'?0x37373a:0x3c485d;
-  const waist=scan==='cropped-trousers'?1.036:.956;
-  m.name='驾驶员 · '+style+' · '+original.name;
-  const clothRoughness=style==='jacket'?.53:style==='puffer'?.67:.86;
-  m.onBeforeCompile=(shader,renderer)=>{
-    original.onBeforeCompile.call(original,shader,renderer);
-    shader.uniforms.wearUpper={value:new T.Color(upper)};
-    shader.uniforms.wearLower={value:new T.Color(lower)};
-    shader.vertexShader='attribute vec3 _wearRest; attribute vec4 _wearZone; varying vec3 wearP; varying vec3 wearZone;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nwearP=_wearRest; wearZone=_wearZone.rgb;');
-    const upperCode=style==='puffer'||style==='jacket'?`
-      float front=smoothstep(.018,.083,wearP.z), center=abs(wearP.x);
-      float aa=max(.0009,fwidth(center)*.77);
-      float height=wearP.y-${waist.toFixed(4)};
-      float zip=(1.-smoothstep(.007,.011+aa,center))*front;
-      float welt=abs(center-.145+.47*(height-.04));
-      float entry=(1.-smoothstep(.004,.007+aa,welt))*smoothstep(.037,.046,height)*(1.-smoothstep(.155,.161,height))*front;
-      float hem=(1.-smoothstep(.038,.048,height))*(1.-smoothstep(.167,.21,center));
-      float rib=cos(1340.*wearP.x)*clamp(1.-aa*275.,0.,1.);
-      color*=1.-.62*entry-hem*(.29+.055*rib);
-      float tooth=cos(1850.*wearP.y)*clamp(1.-aa*310.,0.,1.);
-      color=mix(color,vec3(.018,.022,.023),zip);
-      color+=vec3(.136,.131,.115)*zip*(1.-smoothstep(.001,.003+aa,center))*(1.+tooth*.58);
-      ${style==='puffer'?`float band=abs(fract((wearP.y+.12*center-.065*wearP.z)*9.4)-.5);
-      color*=(.60+.42*smoothstep(.006,.16,band))*(1.+.069*cos(band*10.));
-      float yoke=smoothstep(1.326,1.332,wearP.y+.09*center);
-      color*=1.-.26*yoke;`:`float seam=abs(1.325-wearP.y+.27*center);
-      color*=1.-.42*(1.-smoothstep(.001,.004+aa,seam));
-      color*=1.+.20*smoothstep(1.326,1.333,wearP.y-.27*center);`}`:
-      style==='chrome'?`
-      vec2 chest=(wearP.xy-vec2(-.081,1.32))/vec2(.032,.051);
-      vec2 back=(wearP.xy-vec2(0.,1.245))/vec2(.078,.118);
-      vec2 motif=wearP.z>.0?chest:back;
-      float blade=.12+.30*pow(min(abs(motif.y),1.),2.7);
-      float shape=min(max(abs(motif.x)-blade,abs(motif.y)-1.),max(abs(motif.y+.07)-(.075+.17*pow(min(abs(motif.x),1.),2.)),abs(motif.x)-.95));
-      float aa=max(.028,fwidth(shape));
-      color=mix(color,vec3(.30,.31,.32),1.-smoothstep(-aa,aa,shape));
-      color=mix(color,vec3(.63,.63,.61),1.-smoothstep(aa,2.*aa,abs(shape+.08)));`:'';
-    shader.fragmentShader='varying vec3 wearP; varying vec3 wearZone; uniform vec3 wearUpper,wearLower;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      float up=smoothstep(.34,.66,wearZone.r),low=smoothstep(.34,.66,wearZone.g),arm=smoothstep(.34,.66,wearZone.b);
-      float albedo=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-      vec3 color=wearUpper*(.52+.70*sqrt(albedo));
-      ${upperCode}
-      float cottonThread=wearP.x*1480.-wearP.y*1250.;
-      color*=1.+.027*cos(cottonThread)*clamp(1.-fwidth(cottonThread)*.3,0.,1.);
-      diffuseColor.rgb=mix(diffuseColor.rgb,color,up);
-      float warp=wearP.x*1130.+wearP.y*610.;
-      float weave=1.+.045*cos(warp)*clamp(1.-fwidth(warp)*.26,0.,1.);
-      vec3 jeans=wearLower*(.54+1.15*sqrt(albedo))*weave;
-      float fly=(1.-smoothstep(.0018,.0047,abs(wearP.x-.011)))*smoothstep(.063,.11,wearP.z)*smoothstep(.82,.88,wearP.y);
-      jeans*=1.-.25*fly;
-      float frontDenim=smoothstep(.015,.08,wearP.z);
-      float absX=abs(wearP.x);
-      float wash=smoothstep(.25,.48,wearP.y)*(1.-smoothstep(.73,.89,wearP.y));
-      wash*=1.-smoothstep(.022,.079,abs(absX-.11));
-      jeans+=vec3(.051,.057,.059)*wash*frontDenim;
-      float pocket=abs(length((vec2(absX,wearP.y)-vec2(.162,${waist.toFixed(4)}))*vec2(1.,.96))-.104);
-      float stitch=1.-smoothstep(.0007,.0026+fwidth(absX),abs(pocket-.003));
-      float thread=cos(810.*(wearP.x+wearP.y))*clamp(1.-fwidth(wearP.y)*250.,0.,1.);
-      jeans=mix(jeans,vec3(.31,.19,.102),(.21+.095*thread)*stitch*frontDenim);
-      diffuseColor.rgb=mix(diffuseColor.rgb,jeans,low);
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.32,.165,.114)*(.87+.20*sqrt(albedo)),arm);`);
-    shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',
-      '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,'+clothRoughness+',max(wearZone.r,wearZone.g));');
-  };
-  m.customProgramCacheKey=()=> 'driver-tailoring-v2-'+style+'-'+scan+'-'+original.customProgramCacheKey();
-  return m;
-}
-
-// Preserve the actor's sculpted bind positions, grip morphs, skin attributes
-// and face/cockpit choice. Only the actor's garment wrapper owns these arrays.
-function tailor(base,source,mesh,style){
-  const geom=new T.BufferGeometry(),rest=source.geometry.attributes.position,pos=base.attributes.position;
-  const slots=base.attributes.skinIndex, weights=base.attributes.skinWeight,mask=base.attributes._garment;
-  const zone=new Float32Array(pos.count*4);
-  const padded=style==='puffer',jacket=style==='jacket',shortSleeve=style==='tee'||style==='chrome';
-  const bulky=padded||jacket||shortSleeve||style==='denim';
-  const xy=bulky?new Float32Array(pos.count*3):null;
-  const names=mesh.skeleton.bones.map(b=>b.name);
-  const arms=[['RightUpperArm','RightLowerArm','RightHand'],['LeftUpperArm','LeftLowerArm','LeftHand']]
-    .map(row=>row.map(n=>joint(mesh,n).point));
-  const torso=joint(mesh,'Hips').point,neck=joint(mesh,'Neck').point;
-  const female=source.scan==='cropped-trousers',waist=torso.y+.052;
-  const delta=vec(), ab=vec(), offset=vec();
-  for(let i=0;i<pos.count;i++){
-    const x=rest.getX(i),y=rest.getY(i),z=rest.getZ(i);
-    const g=mask?.getX(i)??0;
-    let arm=0, hand=0;
-    for(let k=0;k<4;k++){
-      const name=names[slots.getComponent(i,k)],w=weights.getComponent(i,k);
-      if(name.endsWith('Arm'))arm+=w;
-      if(name.endsWith('Hand'))hand+=w;
-    }
-    const limb=arms[x<0?0:1],cuff=limb[2].y+.009, elbow=limb[1].y;
-    // The old scan labels coarse triangles by atlas colour. Derive the
-    // hem from a single bind-space surface across all its material groups.
-    const body=arm+hand<.42, lowerEnd=female?.24:.103;
-    const waistLine=waist+.013*Math.cos(x*21);
-    const neckLine=neck.y-.008-.060*smooth(.012,.09,z)*(1-smooth(.036,.115,Math.abs(x)));
-    let value=g;
-    if(body && y>lowerEnd && y<neckLine && Math.abs(x)<.228) value=y>=waistLine?1:2;
-    if(body && y<=lowerEnd && y<.3)value=0;
-    if(smooth(.25,.72,arm)>.4 && y>cuff && hand<.34 && (padded||jacket)) value=1;
-    if(shortSleeve && female && g===1 && arm>.55 && y < elbow+.086)value=3;
-    if(shortSleeve && female && arm>.38 && y<elbow+.09 && hand<.36 && y>cuff) value=3;
-    if(style==='denim' && value===1) value=0;
-    zone[4*i]=Number(value===1);zone[4*i+1]=Number(value===2);zone[4*i+2]=Number(value===3);zone[4*i+3]=Number(body);
-    if(!xy)continue;
-    if(value===2 && body && y>lowerEnd){
-      const fall=smooth(lowerEnd,lowerEnd+.12,y)*(1-smooth(.55,.81,y));
-      const spread=style==='denim'?.24:padded?.125:.054;
-      const stack=.0019*Math.sin(89*y+15*x)*fall;
-      xy[i*3]=(x-Math.sign(x)*(.093+.02*y))*spread*fall+stack;
-      xy[i*3+2]=(z-torso.z)*spread*fall+stack;
-      continue;
-    }
-    if(!(value===1 || value===3))continue;
-    if(arm>.33){
-      const s=y>elbow?0:1,a=limb[s],b=limb[s+1];ab.subVectors(b,a);
-      offset.set(x,y,z).sub(a);delta.copy(ab).multiplyScalar(T.MathUtils.clamp(offset.dot(ab)/ab.lengthSq(),0,1));
-      delta.subVectors(offset,delta);
-    } else delta.set(x,0,z-torso.z);
-    if(delta.lengthSq()<.000001)continue;
-    const band=.5+.5*Math.cos((y+Math.abs(x)*.12-z*.065)*Math.PI*18.8);
-    const fade=smooth(cuff-.045,cuff+.055,y)*(1-smooth(1.412,1.493,y));
-    const hem=smooth(waist-.01,waist+.043,y);
-    const puff=arm>.33?.86:.82+.29*hem;
-    const amount=padded?(.013+.014*Math.pow(1-band,.82))*fade*puff:jacket?(.009+.005*hem)*fade:
-      value===3?-Math.min(.011,Math.max(0,delta.length()-.046)):(arm>.45?.002:.0015);
-    delta.normalize();
-    xy[i*3]+=delta.x*amount;xy[i*3+1]+=delta.y*amount;xy[i*3+2]+=delta.z*amount;
-    if((padded||jacket)&&body)xy[i*3+1]-=.017*(1-hem);
-  }
-  for (const [key,attr] of Object.entries(base.attributes))geom.setAttribute(key,attr);
-  geom.setAttribute('_wearZone',new T.BufferAttribute(zone,4));
-  geom.setAttribute('_wearRest',rest);
-  if(xy)geom.setAttribute('position',pos.clone().setUsage(T.DynamicDrawUsage));
-  geom.setIndex(base.index);geom.groups=base.groups.map(row=>({...row}));
-  if(xy) {
-    geom.deleteAttribute('normal');
-    // The cutting pattern and index never change during a drag. Apply its
-    // local seam allowances to the current sculpt, reusing the GPU buffers.
-    geom.userData.refit=()=>{
-      const live=geom.attributes.position;
-      for(let i=0;i<live.array.length;i++)live.array[i]=pos.array[i]+xy[i];
-      live.needsUpdate=true;
-      geom.computeVertexNormals();
-      const n=geom.attributes.normal, q=base.attributes.normal;
-      for(let i=0;i<pos.count;i++)if(!zone[i*4] && !zone[i*4+1] && !zone[i*4+2])n.setXYZ(i,q.getX(i),q.getY(i),q.getZ(i));
-      geom.computeBoundingSphere();
-    };
-    geom.userData.refit();
-  }
-  geom.morphAttributes=base.morphAttributes;geom.morphTargetsRelative=base.morphTargetsRelative;
-  geom.computeBoundingSphere();return geom;
-}
-
 function fabric(color,options={}){
-  return new T.MeshStandardMaterial({color,metalness:0,roughness:.85,side:T.DoubleSide,...options});
+  return new T.MeshPhysicalMaterial({color,metalness:0,roughness:.83,side:T.DoubleSide,
+    sheen:.22,sheenColor:0xb0aeb2,sheenRoughness:.68,...options});
 }
 function skinGeometry(points,indices,joints,weights,extras={}){
   const geometry=new T.BufferGeometry();
@@ -238,23 +80,24 @@ function makeCollar(mesh,style,scan){
 
 function makeSkirt(mesh,style,scan){
   const hips=joint(mesh,'Hips'),l=joint(mesh,'LeftUpperLeg'),r=joint(mesh,'RightUpperLeg');
-  const data=skirtData(),p=[],j=[],w=[],uv=[];
-  const length=style==='jk'?.388:.291;
+  const data=style==='jk'?skirtData():null,p=[],j=[],w=[],uv=[];
+  const mini=style==='mini', {top,hem:bottom}=skirtCut(style,hips.point.y,joint(mesh,'Neck').point.y);
+  const length=top-bottom;
   const width=Math.max(1.,Math.abs(l.point.x-r.point.x)/.224);
-  for(let i=0;i<data.pos.length;i+=3){
+  if(!mini)for(let i=0;i<data.pos.length;i+=3){
     const x=data.pos[i]/30000*width,fromY=data.pos[i+1]/30000+1;
-    const y=hips.point.y+.055-(1.035-fromY)*length/.495;
+    const y=top-(1.035-fromY)*length/.495;
     const z=data.pos[i+2]/30000 + hips.point.z-.006;
     p.push(x,y,z);
     const side=smooth(-.104,.104,x);
-    const thigh=smooth(.008,.123,hips.point.y+.055-y);
+    const thigh=smooth(.002,.145,hips.point.y-y);
     j.push(hips.index,l.index,r.index,0);w.push(1-thigh,thigh*side,thigh*(1-side),0);
   }
-  for(const n of data.uv)uv.push(n/65535);
-  const indices=Array.from(style==='jk'?data.plain:data.idx);
+  if(!mini)for(const n of data.uv)uv.push(n/65535);
+  const indices=mini?[]:Array.from(data.plain);
   // The gothic donor has open sides underneath detachable straps. A bias-cut
   // plaid lining forms a complete skirt in motion, even above both thighs.
-  const top=hips.point.y+.052,hem=hips.point.y+.055-length+.011,segments=64,rows=9;
+  const hem=bottom+(mini?0:.011),segments=mini?96:64,rows=mini?27:15;
   const start=p.length/3;
   for(let row=0;row<rows;row++){
     const t=row/(rows-1), y=T.MathUtils.lerp(top,hem,t);
@@ -263,10 +106,11 @@ function makeSkirt(mesh,style,scan){
       const rx=(.157+.043*Math.sin(.5*Math.PI*t))*(1-.022*t*pleat)*width;
       const rz=(.103+.031*Math.sin(.5*Math.PI*t))*(1-.050*t*pleat);
       const x=rx*Math.cos(angle),z=hips.point.z-.010+rz*Math.sin(angle);
-      p.push(x,y,z);const side=smooth(-.104,.104,x);
-      const thigh=smooth(.008,.123,hips.point.y+.055-y);
+      p.push(x,y+(mini?.007*(1-t)*Math.sin(-angle):0),z);const side=smooth(-.104,.104,x);
+      const thigh=smooth(.002,.145,hips.point.y-y);
       j.push(hips.index,l.index,r.index,0);w.push(1-thigh,thigh*side,thigh*(1-side),0);
-      uv.push(.11+.72*(1-Math.abs(2*((s/segments*2)%1)-1)),.032+.225*(1-Math.abs(2*t-1)));
+      if(mini)uv.push(s/segments,t);
+      else uv.push(.11+.72*(1-Math.abs(2*((s/segments*2)%1)-1)),.032+.225*(1-Math.abs(2*t-1)));
       if(row && s){const k=start+row*(segments+1)+s;indices.push(k-segments-2,k,k-1,k-segments-2,k-segments-1,k);}
     }
   }
@@ -280,50 +124,65 @@ function makeSkirt(mesh,style,scan){
       const y=hem+.030+.041*(1-radius),z=hips.point.z-.010+.129*radius*Math.sin(angle);
       p.push(x,y,z);const side=smooth(-.104,.104,x);
       j.push(hips.index,l.index,r.index,0);w.push(0,side,1-side,0);
-      uv.push(.936+.02*radius*Math.cos(angle),.556+.02*radius*Math.sin(angle));
+      if(mini)uv.push(s/segments,2);
+      else uv.push(.936+.02*radius*Math.cos(angle),.556+.02*radius*Math.sin(angle));
       if(row && s){const k=liningStart+row*(segments+1)+s;indices.push(k-segments-2,k,k-1,k-segments-2,k-segments-1,k);}
     }
   }
-  // Register the waistband to the actor's own scanned waist profile. Carry its
-  // adjustment into the first pleats and keep their relative depth and seams.
-  const band=Array.from({length:48},()=>[]);
-  for(let i=0;i<data.pos.length;i+=3){
-    if(p[i+1]<top-.014)continue;
-    const dx=p[i]-hips.point.x,dz=p[i+2]-hips.point.z;
-    const bin=T.MathUtils.euclideanModulo(Math.round(Math.atan2(dz,dx)*48/(2*Math.PI)),48);
-    band[bin].push(Math.hypot(dx,dz));
+  if(!mini){
+    // Register the waistband to the actor's own scanned waist profile. Carry its
+    // adjustment into the first pleats and keep their relative depth and seams.
+    const band=Array.from({length:48},()=>[]);
+    for(let i=0;i<data.pos.length;i+=3){
+      if(p[i+1]<top-.014)continue;
+      const dx=p[i]-hips.point.x,dz=p[i+2]-hips.point.z;
+      const bin=T.MathUtils.euclideanModulo(Math.round(Math.atan2(dz,dx)*48/(2*Math.PI)),48);
+      band[bin].push(Math.hypot(dx,dz));
+    }
+    const adjustment=band.map((r,i)=>{
+      const around=[...r,...band[(i+47)%48],...band[(i+1)%48]].sort((a,b)=>a-b);
+      return around.length ? waistRadius(scan,i*2*Math.PI/48)+.004-around[Math.floor(around.length/2)] : 0;
+    });
+    for(let i=0;i<p.length;i+=3){
+      const influence=smooth(top-.18,top-.012,p[i+1]);
+      if(!influence)continue;
+      const dx=p[i]-hips.point.x,dz=p[i+2]-hips.point.z, r=Math.hypot(dx,dz);
+      const u=T.MathUtils.euclideanModulo(Math.atan2(dz,dx)/(Math.PI*2),1)*48, at=Math.floor(u)%48;
+      const shift=influence*T.MathUtils.lerp(adjustment[at],adjustment[(at+1)%48],u-Math.floor(u))/Math.max(.02,r);
+      p[i]+=dx*shift;p[i+2]+=dz*shift;
+    }
   }
-  const adjustment=band.map((r,i)=>{
-    const around=[...r,...band[(i+47)%48],...band[(i+1)%48]].sort((a,b)=>a-b);
-    return around.length ? waistRadius(scan,i*2*Math.PI/48)+.004-around[Math.floor(around.length/2)] : 0;
-  });
-  for(let i=0;i<p.length;i+=3){
-    const influence=smooth(top-.18,top-.012,p[i+1]);
-    if(!influence)continue;
-    const dx=p[i]-hips.point.x,dz=p[i+2]-hips.point.z, r=Math.hypot(dx,dz);
-    const u=T.MathUtils.euclideanModulo(Math.atan2(dz,dx)/(Math.PI*2),1)*48, at=Math.floor(u)%48;
-    const shift=influence*T.MathUtils.lerp(adjustment[at],adjustment[(at+1)%48],u-Math.floor(u))/Math.max(.02,r);
-    p[i]+=dx*shift;p[i+2]+=dz*shift;
-  }
-  const material=fabric(style==='jk'?0xffffff:0x303039,{map:clothMap()??null});
-  if(style==='mini' && material.map) {
+  const material=mini?fabric(0x292932,{roughness:.69}):fabric(0xffffff,{map:clothMap()??null});
+  if(mini){
     material.onBeforeCompile=shader=>{
-      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
-        '#ifdef USE_MAP\nvec4 sampleCloth=texture2D(map,vMapUv); diffuseColor.rgb*=.76+.40*sqrt(dot(sampleCloth.rgb,vec3(.2126,.7152,.0722)));\n#endif');
+      shader.vertexShader='varying vec2 skirtUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nskirtUV=uv;');
+      shader.fragmentShader='varying vec2 skirtUV;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+        float v=skirtUV.y;
+        float belt=1.-smoothstep(.092,.10,v);
+        float edge=min(abs(v-.09),abs(v-.981));
+        float thread=1.-smoothstep(.001,.004+fwidth(v),edge);
+        float stitch=.65+.35*cos(skirtUV.x*1100.)*clamp(1.-fwidth(skirtUV.x)*240.,0.,1.);
+        diffuseColor.rgb*=1.-.49*belt+.64*thread*stitch-.78*step(1.01,v);
+        float buckle=max(abs(skirtUV.x-.25)-.019,abs(v-.048)*.42-.012);
+        float trim=1.-smoothstep(.001,.002+fwidth(buckle),abs(buckle));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.41,.37,.31),trim);`)
+        .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor-=.29*belt;')
+        .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\nmaterial.sheenColor*=1.-belt;')
+        .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=trim*.82;');
     };
-    material.customProgramCacheKey=()=> 'driver-graphite-skirt';
+    material.customProgramCacheKey=()=> 'driver-tailored-mini';
   }
   const geometry=skinGeometry(p,indices,j,w,{uv});
-  geometry.userData.skirt={panelEnd:start,liningStart,segments,liningRows};
+  geometry.userData.skirt={panelEnd:start,liningStart,segments,liningRows,mini};
   return [geometry,material,'百褶裙与腰带'];
 }
 
 // Colour the actual carrier between the shoe opening and skirt lining.
 // A change of hosiery must not move the ankle, knee or calf.
-function makeLegs(geometry,mesh,style,scan){
+function makeLegs(geometry,mesh,style,scan,hosiery){
   const pos=geometry.attributes._fitRest;
   const knee=joint(mesh,'LeftLowerLeg').point.y,top=knee-.051;
-  const hem=joint(mesh,'Hips').point.y+.055-(style==='jk'?.388:.291);
+  const {hem}=skirtCut(style,joint(mesh,'Hips').point.y,joint(mesh,'Neck').point.y);
   const sock=new T.Color(0x292b33),dye=new T.Color(0x292633),color=new T.Color();
   const attribute=new T.Float32BufferAttribute(new Float32Array(pos.count*3),3);
   geometry.setAttribute('color',attribute);
@@ -335,8 +194,10 @@ function makeLegs(geometry,mesh,style,scan){
     for(let i=0;i<pos.count;i++){
       const y=pos.getY(i);
       color.copy(skin);
-      if(style==='mini')color.lerp(dye,.27);
-      else if(y<top)color.copy(sock).multiplyScalar(y>top-.024?.74:1);
+      if(hosiery!=='black'){
+        if(style==='mini')color.lerp(dye,.12);
+        else if(y<top)color.copy(sock).multiplyScalar(y>top-.024?.74:1);
+      }
       // Soft occlusion under the hem and behind the knee. Work in bind
       // space so the shading remains attached when the driver bends a leg.
       const fold=Math.exp(-(((y-knee)/.038)**2))*(1-smooth(-.042,.003,pos.getZ(i)));
@@ -346,7 +207,8 @@ function makeLegs(geometry,mesh,style,scan){
     attribute.needsUpdate=true;
   };
   geometry.userData.setSkin('original');
-  return [geometry,fabric(0xffffff,{vertexColors:true}),'针织袜与腿部'];
+  const material=fabric(0xffffff,{vertexColors:true,sheen:0});
+  return [geometry,hosiery==='black'?hosieryMaterial(material):material,'针织袜与腿部'];
 }
 
 function makeRibbon(mesh,source){
@@ -412,35 +274,32 @@ export function createDriverWardrobe(mesh,source){
   }
   function set(value){
     const style=value.outfit;
-    const street=style==='street'&&source.scan==='cropped-trousers';
-    if(!street&&!styles.has(style)){dropWrapper();dropStyle();lastStamp='';return;}
+    const skirt=skirtKinds.has(style), hosiery=skirt?value.hosiery:'default';
+    const top=skirt&&value.skirtTop!=='default'?value.skirtTop:style;
+    const patternKey=style+'/'+hosiery+'/'+top;
     const base=mesh.geometry===wrapper?baseGeometry:mesh.geometry;
     const original=mesh.material===styledMaterial?originalMaterial:mesh.material;
     const stamp=JSON.stringify(value),version=base.attributes.position.version;
-    const skirt=skirtKinds.has(style), tailored=street||skirt||fittedStyles.has(style);
-    if(style===lastStyle && base===baseGeometry && version===lastVersion && stamp===lastStamp){
+    if(patternKey===lastStyle && base===baseGeometry && version===lastVersion && stamp===lastStamp){
       mesh.geometry=wrapper;mesh.material=styledMaterial;return;
     }
     const shoeFit=base.userData.replacedFootwear?(value.shoes==='highHeel'?'heel':value.shoes==='raceBoot'?'boot':'flat'):'original';
-    const changed=style!==lastStyle || original!==originalMaterial || (tailored && fittedShoes!==shoeFit);
+    const changed=patternKey!==lastStyle || original!==originalMaterial || fittedShoes!==shoeFit;
     if(changed || base!==baseGeometry)dropWrapper();
     if(changed){
       dropStyle();
-      if(tailored){
-        fittedShoes=shoeFit;
-        fitted=createFittedOutfit(source,style,shoeFit);
-        if(skirt){
-          attach(makeLegs(fitted.legs,bindMesh,style,source.scan),true);
-          attach(makeSkirt(bindMesh,style,source.scan));
-        }
-        attach([fitted.geometry,fitted.material,fitted.name],true);
-        styledMaterial=fittedScanMaterial(original,source,style);
-      } else styledMaterial=Array.isArray(original)?original.map(m=>makeCloth(m,style,source.scan)):makeCloth(original,style,source.scan);
-      if(style==='jk')attach(makeRibbon(bindMesh,source));
+      fittedShoes=shoeFit;
+      fitted=createFittedOutfit(source,style,shoeFit,top);
+      if(skirt){
+        attach(makeLegs(fitted.legs,bindMesh,style,source.scan,hosiery),true);
+        attach(makeSkirt(bindMesh,style,source.scan));
+      }
+      attach([fitted.geometry,fitted.material,fitted.name],true);
+      styledMaterial=fittedScanMaterial(original,source,style,hosiery);
+      if(top==='jk')attach(makeRibbon(bindMesh,source));
       if(style==='jacket'||style==='puffer')attach(makeCollar(bindMesh,style,source.scan));
     }
-    if(!wrapper)wrapper=tailored?fittedScanCut(base,source):tailor(base,source,bindMesh,style);
-    else if(version!==lastVersion)wrapper.userData.refit?.();
+    if(!wrapper)wrapper=fittedScanCut(base,source);
     mesh.geometry=wrapper;mesh.material=styledMaterial;
     if(fitted) {
       fitted.fit(value);
@@ -462,7 +321,7 @@ export function createDriverWardrobe(mesh,source){
         geometry.userData.setSkin?.(value.skinTone??'original');
       }
     }
-    baseGeometry=base;originalMaterial=original;lastStyle=style;lastVersion=version;lastStamp=stamp;
+    baseGeometry=base;originalMaterial=original;lastStyle=patternKey;lastVersion=version;lastStamp=stamp;
   }
-  return {group,set,dispose(){dropWrapper();dropStyle();group.removeFromParent();}};
+  return {group,set,get top(){return fitted?.geometry;},dispose(){dropWrapper();dropStyle();group.removeFromParent();}};
 }

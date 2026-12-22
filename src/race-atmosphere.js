@@ -91,7 +91,7 @@ function bakeDaySky(renderer) {
   return target;
 }
 
-function nightDome(panorama) {
+function nightDome(panorama, shanghai) {
   if (panorama) {
     const material = new T.ShaderMaterial({
       side: T.BackSide,
@@ -99,7 +99,30 @@ function nightDome(panorama) {
       uniforms: { skyMap: { value: panorama } },
       vertexShader:
         'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: `varying vec3 dir;uniform sampler2D skyMap;void main(){vec3 d=normalize(dir);float phi=atan(d.z,d.x);vec3 photo=texture2D(skyMap,vec2(.5+phi/6.2831853,.785+.205*max(0.,d.y))).rgb;float f=smoothstep(-.09,.65,d.y);vec3 c=mix(vec3(.054,.058,.091),vec3(.009,.015,.031),f)+min(photo,vec3(.16))*(.16+.38*f);gl_FragColor=vec4(c,1.);
+      defines:shanghai ? {HUANGPU_SKY:1} : {},
+      fragmentShader: `varying vec3 dir;
+      uniform sampler2D skyMap;
+      void main(){
+        vec3 d=normalize(dir);
+        float phi=atan(d.z,d.x);
+        vec3 photo=texture2D(skyMap,vec2(.5+phi/6.2831853,.785+.205*max(0.,d.y))).rgb;
+        float f=smoothstep(-.09,.65,d.y);
+        vec3 c=mix(vec3(.054,.058,.091),vec3(.009,.015,.031),f)+min(photo,vec3(.16))*(.16+.38*f);
+        #ifdef HUANGPU_SKY
+          // The light dome sits over the business district, not at the
+          // centre of the screen. Leave the existing inland sky intact.
+          vec2 toCity=vec2(164.,-1440.)-cameraPosition.xz;
+          float rangeM=length(toCity);
+          float localSky=1.-smoothstep(1850.,4750.,rangeM);
+          float haze=1.-smoothstep(.015,.54,d.y);
+          float bearing=dot(d.xz,toCity)/max(rangeM,250.);
+          float district=smoothstep(.68,1.,bearing)*haze;
+          vec3 river=mix(vec3(.0105,.011,.0128),vec3(.039,.037,.041),haze);
+          river+=min(photo,vec3(.135))*(.105+.10*haze);
+          river+=vec3(.014,.012,.026)*district;
+          c=mix(c,river,localSky);
+        #endif
+        gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`,
@@ -179,7 +202,7 @@ export function raceAtmosphere(scene, renderer, { night = false, panorama, envir
 
   function showNightSky() {
     if (!dome) {
-      dome = nightDome(photo);
+      dome = nightDome(photo,cityWide||bund);
       dome.layers.enable(reflectionLayer);
       dome.material.allowOverride = false;
       scene.add(dome);

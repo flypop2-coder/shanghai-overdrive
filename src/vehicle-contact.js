@@ -172,6 +172,23 @@ export function railImpulse(r,nx,nz,wall) {
     point={x:inc.x+u*inc.tx,z:inc.z+u*inc.tz};
   }
   const closing=solve(r,null,{...point,nx,nz});
+  if (closing>0 && !r.car.twoWheeler) {
+    r.railRecovery=.35;
+    // A bumper can straddle two short rail segments. A first impulse at
+    // one corner must not spin the car around before the other one touches.
+    const h=r.heading+(r.rearSlip??0);
+    const headOn=Math.abs(Math.sin(h)*nx-Math.cos(h)*nz);
+    const glancing=clamp((.98-headOn)/.28,0,1);
+    const limit=1.65*glancing;
+    const spin=clamp(r.spin,-limit,limit);
+    r.yawRate+=spin-r.spin;
+    r.spin=spin;
+    const lateral=4.5*glancing;
+    r.sideSpeed=clamp(r.sideSpeed,-lateral,lateral);
+    // Absorb the remaining forward motion on near-square impacts, where
+    // rotation of the first contact patch had taken most of the impulse.
+    if (glancing<1 && Math.abs(r.speed)>1) r.speed*=glancing;
+  }
   return closing*body(r).invMass/effective(r,point,nx,nz);
 }
 
@@ -179,6 +196,8 @@ export function railImpulse(r,nx,nz,wall) {
 // their moments arrest the spin. Each patch is limited by its share of μmg.
 export function advanceContactMotion(r,dt,drifting=false,roadFriction=1.02) {
   let side=r.sideSpeed??0,omega=r.spin??0;
+  const recovery=Math.min(dt,r.railRecovery??0);
+  if(recovery)r.railRecovery-=recovery;
   if(!side && !omega)return;
   const baseYaw=(r.yawRate??0)-omega;
   const rear=r.axles?.rearZ??(r.car.wheelbase??r.car.length*.61)/2;
@@ -190,6 +209,10 @@ export function advanceContactMotion(r,dt,drifting=false,roadFriction=1.02) {
     const share=(arm>0?rear:front)/(front+rear);
     const dv=clamp(-(side+omega*arm)/(1+arm*arm*ratio),-mu*9.81*share*dt,mu*9.81*share*dt);
     side+=dv;omega+=dv*arm*ratio;
+  }
+  if(recovery){
+    omega*=Math.exp(-12*recovery);
+    side*=Math.exp(-7*recovery);
   }
   if(Math.abs(side)<.002 && Math.abs(omega)<.002)side=omega=0;
   const h=r.heading+(r.rearSlip??0),travel=(oldSide+side)*dt*.5;

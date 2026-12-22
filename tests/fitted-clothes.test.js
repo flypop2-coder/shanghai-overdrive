@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { Box3, Vector3 } from 'three';
 import { createDriverAvatar } from '../src/driver-avatar.js';
-import { fitBuild, normalizeAppearance, selectedBuild } from '../src/driver-appearance.js';
+import { APPEARANCE_OPTIONS, applyDriverPreset, applyReferenceBuild, appearanceScan, driverHeight, fitBuild, normalizeAppearance, selectedBuild } from '../src/driver-appearance.js';
 import { skinColor } from '../src/driver-skin.js';
 
 // Exercise the production, skinned GLBs and the public wardrobe entry point in
@@ -322,5 +322,87 @@ test('the shirt, waistband and stockings refit in place during a continuous body
         assert.ok(maxDifference(small,shell.attributes.position.array)>.04);
       }
     } finally {actor.dispose();}
+  }
+});
+
+test('the six reference drivers save independent proportions and allow face-only edits',()=>{
+  const profiles=new Set();
+  for(const [id] of APPEARANCE_OPTIONS.faceProfile){
+    const initial=normalizeAppearance({outfit:'mini',hosiery:'black',skirtTop:'redLeather',shoes:'runner',waist:.32,legLength:-.5});
+    const face=applyDriverPreset(initial,id,true);
+    assert.equal(face.waist,initial.waist);
+    assert.equal(face.legLength,initial.legLength);
+    const look=applyDriverPreset(initial,id);
+    assert.equal(look.faceProfile,id);
+    assert.deepEqual(look,applyReferenceBuild(face));
+    for(const key of ['outfit','hosiery','skirtTop','shoes'])assert.equal(look[key],initial[key]);
+    profiles.add([look.legLength,look.shoulders,look.armLength,look.hips].join('/'));
+    const custom={...look,waist:0,legLength:.42,cheekDepth:-.31};
+    for(const [outfit] of APPEARANCE_OPTIONS.outfit){
+      const saved=normalizeAppearance(JSON.parse(JSON.stringify({...custom,outfit})));
+      assert.deepEqual(saved,{...custom,outfit});
+      assert.equal(appearanceScan(saved),appearanceScan(look));
+    }
+    assert.deepEqual(applyReferenceBuild(custom),{...look,cheekDepth:-.31});
+  }
+  assert.equal(profiles.size,6);
+  const w=applyDriverPreset({},'wonyoung'),i=applyDriverPreset({},'irene');
+  assert.ok(w.legLength>i.legLength&&driverHeight(w)>driverHeight(i));
+});
+
+test('all modern clothes share the edited rig and the skirt layers keep their leg and waist positions',async()=>{
+  for(const gender of ['female','male']){
+    const actor=await loadDriver(gender);
+    try{
+      const look={...applyDriverPreset({},gender==='female'?'wonyoung':'sehun'),hair:'scan'};
+      const group=actor.root.getObjectByName('驾驶员衣片');
+      const body=actor.root.getObjectByProperty('isSkinnedMesh',true);
+      actor.setAppearance(look);
+      const markers=()=>[actor.standingHip,actor.root.userData.height,...actor.getEyePoint(new Vector3()).toArray(),
+        ...body.skeleton.boneInverses.flatMap(matrix=>matrix.elements)];
+      const original=markers();
+      const cuts={};
+      for(const [outfit] of APPEARANCE_OPTIONS.outfit){
+        assert.ok(actor.setAppearance({...look,outfit}),gender+'/'+outfit);
+        assert.deepEqual(markers(),original);
+        const garment=group.children.find(m=>m.geometry.attributes._fitRegion);
+        assert.equal(garment.skeleton,body.skeleton);
+        const finish=garment.material;
+        assert.ok(finish.isMeshPhysicalMaterial);
+        const leather=['blackLeather','redLeather','leather','leatherPants'].includes(outfit);
+        assert.equal(finish.clearcoat>0,leather);
+        assert.equal(finish.sheen>0,!leather||outfit==='leatherPants');
+        const shader={uniforms:{},vertexShader:'',fragmentShader:'#include <color_fragment>\n#include <lights_physical_fragment>'};
+        finish.onBeforeCompile(shader);
+        assert.match(shader.fragmentShader,/material.sheenColor/);
+        if(outfit==='leatherPants'){
+          assert.notEqual(shader.uniforms.suitJersey,shader.uniforms.suitTextile);
+          assert.match(shader.fragmentShader,/float leatherArea=low;/);
+        }
+        const {position:p,_fitRegion:r,_fitPattern:uv}=garment.geometry.attributes;
+        assert.ok(p.array.every(Number.isFinite));
+        if(outfit==='tights'){
+          for(let i=0;i<p.count;i++)if(p.getY(i)>.18&&p.getY(i)<.72)assert.equal(r.getX(i),3);
+        }
+        if(outfit==='redLeather'||outfit==='blackLeather'){
+          const chest=[];
+          for(let i=0;i<p.count;i++)if(r.getX(i)===1&&uv.getY(i)<.12&&uv.getX(i)>.49&&uv.getX(i)<.73)chest.push(p.getZ(i));
+          cuts[outfit]=Math.max(...chest);
+        }
+      }
+      const ease=cuts.redLeather-cuts.blackLeather;
+      assert.ok(ease>.004&&ease<.024,'jacket allowance '+ease);
+      for(const outfit of ['mini','jk']){
+        actor.setAppearance({...look,outfit});
+        const positions=()=>group.children.slice(0,2).map(m=>m.geometry.attributes.position.array.slice());
+        const [legs,skirt]=positions();
+        for(const skirtTop of ['blackLeather','redLeather','default']){
+          actor.setAppearance({...look,outfit,skirtTop,hosiery:'black'});
+          assert.deepEqual(positions(),[legs,skirt]);
+          assert.deepEqual(markers(),original);
+          assert.equal(group.children[0].material.customProgramCacheKey(),'driver-black-hosiery');
+        }
+      }
+    }finally{actor.dispose();}
   }
 });

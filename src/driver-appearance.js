@@ -1,19 +1,23 @@
 import { SHAPE_GROUPS, WONYOUNG_SHAPE } from './driver-sculpt-controls.js';
+import { referenceDrivers } from './driver-profiles.js';
 import { maleDesigns } from './driver-male-studio.js';
 
 export const APPEARANCE_OPTIONS = {
   gender: [['male','男'],['female','女']],
   periodOutfit: [['formal','正装'],['day','日常'],['evening','晚装']],
-  outfit: [['sport','运动装'],['street','街头装'],['racing','赛车服'],['mini','超短裙'],['jk','JK 百褶制服'],['chrome','克罗心风格'],['tee','T 恤'],['puffer','绗缝棉袄'],['jacket','夹克外套'],['denim','牛仔裤'],['leather','紧身皮衣'],['yoga','瑜伽裤'],['crop','露腰半袖'],['stockings','半腿丝袜']],
+  outfit: [['sport','运动装'],['street','街头装'],['racing','赛车服'],['mini','超短裙'],['jk','JK 百褶制服'],['chrome','克罗心风格'],['tee','T 恤'],['puffer','绗缝棉袄'],['jacket','夹克外套'],['denim','牛仔裤'],['leather','紧身皮衣'],['yoga','瑜伽裤'],['crop','露腰半袖'],['stockings','半腿丝袜'],['tights','全腿黑丝'],['leatherPants','黑皮裤'],['blackLeather','黑皮衣'],['redLeather','红皮衣']],
+  skirtTop: [['default','原上衣'],['blackLeather','黑皮衣'],['redLeather','红皮衣']],
+  hosiery: [['default','原搭配'],['black','全腿黑丝']],
   shoes: [['original','原搭配'],['runner','黑色运动鞋'],['whiteRunner','白色跑步鞋'],['roseRunner','雾粉跑鞋'],['gyakusou','Gyakusou 竞速跑鞋'],['euphoria','Euphoria 厚底潮鞋'],['whisper','XT-Whisper 越野鞋'],['pearlSkate','Old Skool 珍珠板鞋'],['jordan41','AJ 41 篮球鞋'],['ballet','Speedcat 芭蕾鞋'],['raceBoot','高帮赛车鞋'],['loafer','皮革乐福鞋'],['highHeel','漆皮高跟短靴']],
   skinTone: [['original','原肤色'],['porcelain','冷白'],['ivory','暖白'],['honey','小麦'],['bronze','古铜'],['deep','深棕']],
   helmet: [['none','不戴'],['white','珍珠白'],['black','曜石黑'],['red','竞速红'],['carbon','碳纤维赛车盔'],['moto','摩托全盔'],['endurance','耐力赛涂装']],
   visor: [['smoke','烟色镜片'],['clear','透明镜片'],['raised','掀起镜片'],['gold','金色镀膜'],['cracked','通风微开']],
-  faceProfile: [['scan','原始脸型'],['wonyoung','张元英参考'],['irene','裴珠泫参考'],['sehun','吴世勋参考'],['yifei','刘亦菲参考'],['karina','柳智敏参考']],
-  hair: [['scan','原扫描发型'],['long','中分长发']],
+  faceProfile: Object.entries(referenceDrivers).map(([id,driver])=>[id,driver.name]),
+  hair: [['scan','低发髻'],['long','中分长发'],['straight','黑长直'],['bangs','空气刘海'],['bob','齐颌短发']],
 };
 const shapeEntries = SHAPE_GROUPS.flatMap(([, , controls]) => controls);
-const portraitGender={wonyoung:'female',irene:'female',sehun:'male',yifei:'female',karina:'female',studioLong:'female',studioSport:'female'};
+const portraitGender={studioLong:'female',studioSport:'female'};
+for(const [id,driver] of Object.entries(referenceDrivers))portraitGender[id]=driver.gender;
 export const studioProfiles={long:'studioLong',athletic:'studioSport'};
 for(const [id] of maleDesigns){
   studioProfiles[id]=id;
@@ -26,7 +30,7 @@ export const driverHeight=look=>1.8+.12*(look.stature||0);
 export const shoeElevation=(scan,style)=>style==='original'?0:
   (style==='highHeel'?.066:0)-(scan==='cropped-trousers'?.018:0);
 export const DEFAULT_APPEARANCE = Object.freeze({
-  gender:'male', outfit:'sport', periodOutfit:'formal', shoes:'original', skinTone:'original', helmet:'none', visor:'smoke', faceProfile:'scan', hair:'scan',
+  gender:'male', outfit:'sport', skirtTop:'default', hosiery:'default', periodOutfit:'formal', shoes:'original', skinTone:'original', helmet:'none', visor:'smoke', faceProfile:'scan', hair:'scan',
   ...Object.fromEntries(SHAPE_KEYS.map(key => [key,0])),
 });
 
@@ -42,15 +46,16 @@ export function normalizeAppearance(input) {
   if (value.gender === 'male') value.hair='scan';
   for (const key of SHAPE_KEYS) {
     const n = Number(input[key]);
-    if (Number.isFinite(n)) value[key] = Math.max(-1, Math.min(1, n));
+    if (Number.isFinite(n)) value[key] = Math.max(key==='stature'?-1.75:-1, Math.min(1, n));
   }
   return value;
 }
 
 export function applyFacePreset(current, id) {
+  const preset=id==='wonyoung'?WONYOUNG_SHAPE:referenceDrivers[id]?.face;
   const value = { ...current, faceProfile:id };
   for (const [area,,controls] of SHAPE_GROUPS) {
-    if (area === 'face') for (const [key] of controls) value[key] = id === 'wonyoung' ? WONYOUNG_SHAPE[key] ?? 0 : 0;
+    if (area === 'face') for (const [key] of controls) value[key] = preset?.[key] ?? 0;
   }
   if (portraitGender[id]) {
     value.gender=portraitGender[id];
@@ -104,8 +109,44 @@ export function fitBuild(current,id,whole=false){
   return normalizeAppearance(next);
 }
 
+// Apply the build only on an explicit character selection. Saved appearances
+// already contain all the editable weights, including intentional zeroes.
+export function applyDriverPreset(current,id,keepBuild=false){
+  if(!Object.hasOwn(referenceDrivers,id))return current;
+  const face=applyFacePreset(current,id);
+  if(face.gender==='female')face.hair=keepBuild&&current.gender==='female'
+    ? current.hair??face.hair : referenceDrivers[id].hair??face.hair;
+  return keepBuild?face:applyReferenceBuild(face);
+}
+
+export function applyReferenceBuild(current){
+  const driver=referenceDrivers[current.faceProfile];
+  if(!driver||current.gender!==driver.gender)return current;
+  const next={...current};
+  for(const key of bodyFields)next[key]=driver.body[key]??0;
+  next.stature=(driver.height-180)/12;
+  return normalizeAppearance(next);
+}
+
+// Only migrate complete, untouched builds saved before local muscle
+// controls existed. Never reapply a profile during a live edit or undo.
+const earlierLengths={
+  scan:[0,0,0],sehun:[.48,.14,.24],wonyoung:[.32,-.40,.16],
+  irene:[-.18,-.28,-.09],yifei:[.045,-.32,.09],karina:[.18,-.24,.19],
+};
+export function restoreDriverAppearance(saved){
+  const look=normalizeAppearance(saved);
+  const old=earlierLengths[look.faceProfile];
+  if(!old||!saved||saved.faceProfile!==look.faceProfile||look.gender!==referenceDrivers[look.faceProfile].gender)return look;
+  const added=['thighTone','gluteTone','abdomenTone'];
+  if(added.some(k=>Object.hasOwn(saved,k)))return look;
+  const [legLength,kneeHeight,armLength]=old;
+  const next=applyReferenceBuild(look);
+  const expected={...next,legLength,kneeHeight,armLength};
+  if(look.faceProfile==='scan')expected.calfHeight=0;
+  return bodyFields.every(k=>added.includes(k)||saved[k]===expected[k])?next:look;
+}
+
 export function appearanceScan(appearance) {
-  const alternate = !['sport','racing'].includes(appearance.outfit);
-  if (appearance.gender === 'female') return alternate ? 'cropped-trousers' : 'tied-knit';
-  return appearance.outfit === 'street' ? 'male-vest' : 'male-tee';
+  return appearance.gender==='female'?'cropped-trousers':'male-tee';
 }

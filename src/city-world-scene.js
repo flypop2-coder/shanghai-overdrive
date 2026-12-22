@@ -1,3 +1,4 @@
+import {approachHeight} from './street-seams.js';
 import {stationCuts} from './magnolia-cuts.js';
 import {boxRoute} from './box-route.js';
 import hailunTrees from '../tools/surveys/xinjian-crowns.json' with {type:'json'};
@@ -53,7 +54,7 @@ import {
   addBundRoadSurface, addNanpuCrossing,
   building,
   streetFacades,
-  drawRoad,
+  drawRoadSteps,
   sideStreet,
 } from './route-scene.js';
 import { loadAsphalt, asphaltMaterial, mappedMinorWay } from './road-surface.js';
@@ -64,7 +65,8 @@ import {
   createBundPedestrians,
 } from './bund-pedestrians.js';
 import { cityJSON, loadCityTile } from './city-network.js';
-import { nextRaceFrame } from './race-loop.js';
+import {blockStream,mapWork,finishWork} from './map-work.js';
+import { nextRaceFrame,scheduleRaceWork } from './race-loop.js';
 
 const worldRoot = 'assets/city-world/';
 const lambert = (options) =>
@@ -139,6 +141,7 @@ export function backgroundRoad(solid, asphalt, row, near, paint, protectedPoint)
         if (style===0 && (graded || layer===0)) {
           surfaceY??=atStreetGrade(x,z,graded ? deckHeight(way,elevatedWayStation(way,x,z)) : streetDatum);
         }
+        if(!style && layer===1 && !graded)surfaceY??=approachHeight(way,x,z);
         const offset = oz*axis.tx-ox*axis.tz;
         const matchesLevel=y=>surfaceY==null || Math.abs(surfaceY-y)<=1.35;
         if (c.road.worldWays.has(way) && matchesLevel(axis.y)) {
@@ -223,6 +226,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
   const bundLamps = attachBundStreetLights(scene,network,lighting,night,mats.road,maps);
   const bundRoad = addBundRoadSurface(scene,network,mats);
   const pavement=new MountedRoadAsphalt(network);
+  const work=mapWork(()=>performance.now(),scheduleRaceWork);
   const nanpuBridge = addNanpuCrossing(scene,network,mats,night);
   pavement.mount(bundRoad);
   pavement.mount(nanpuBridge.root);
@@ -284,17 +288,21 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
   const size = index.size,
     tileKeys = new Set(index.tiles.map((t) => keyOf(t[0], t[1])));
   const outer = outerNeighbourhoods(size,ground.extent,aircraft);
+  const prefetch=new Map();
   async function tile({ x, z, key }, wanted) {
     const near = [
       ...network.nearby((x + 0.5) * size, (z + 0.5) * size, size * 0.5 + 75),
     ];
+    const cached=prefetch.get(key);
+    prefetch.delete(key);
     const [original,paving,junctions,crowns,gardenModule] = await Promise.all([
-      tileKeys.has(key) ? loadCityTile(index,x,z) : outer.load(x,z),
+      tileKeys.has(key) ? cached ?? loadCityTile(index,x,z) : outer.load(x,z),
       nearWukang([x*size,z*size,(x+1)*size,(z+1)*size]) ? loadWukangPavements() : null,
       tileKeys.has(key) ? junctionTileAt((x+.5)*size,(z+.5)*size) : null,
       campusTrees(x,z,size),
       x===-1 && z===-1 ? import('./yuyuan.js') : null,
     ]);
+    if(!wanted())return null;
     const buildings = streetBuildingRows(await hengfu.tileRows(corridor.tileRows(original?.b ?? [],x,z),x,z),true);
     const data = original || buildings.length ? {...(original ?? {r:[],g:[],w:[]}), b:buildings} : null;
     await nextRaceFrame();
@@ -395,7 +403,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
       if (water) prepareWaterSurface(meshInto(g, water, mats.water));
       if(x===0&&z===-2)trimCourtGround([solid,grass]);
       const rampCuts=[...new Set(near.map(chunk=>chunk.road))].flatMap(rampClearances);
-      clearRampOverlays([roads,minorRoads],rampCuts);
+      clearRampOverlays([roads,minorRoads,districtPaint.paint],rampCuts);
       const cuts=trenches.filter(b=>b.x0<(x+1)*size&&b.x1>x*size&&b.z0<(z+1)*size&&b.z1>z*size);
       if(x===-1&&z===-3)cuts.push(...stationCuts);
       if(cuts.length)clearRampOverlays([solid,grass,districtPaint.paint,districtPaint.footways],cuts);
@@ -425,6 +433,9 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
         g.add(trees);
       }
     }
+    // Complete clipping before publishing the tile. Loading can occur while
+    // another scene is still active, so use the same scheduled city queue.
+    if(wanted())await work.prepare(pavement.mountSteps(staticScenery(g)),wanted);
     return {
       mount() {
         // Shared road and footprint batches also need the shadow settings used
@@ -435,7 +446,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
           if (mesh.userData.flightStructure || mesh.parent.userData.flightStructure ||
               mesh.isInstancedMesh) mesh.castShadow = true;
         });
-        scene.add(pavement.mount(staticScenery(g)));
+        scene.add(g);
         if(garden){
           liveGarden=garden;
           garden.setNight(!!scene.userData.night);
@@ -454,6 +465,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
           if(liveGarden===garden)liveGarden=null;
           garden.release();
         }
+        if(!g.parent)finishWork(pavement.unmountSteps(g));
         walkTiles.delete(key);
         farCity?.changed();
         for (const surface of acousticFootprints) acoustics.remove(surface);
@@ -464,8 +476,11 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
     };
   }
   const tiles = spatialStream(tile, 2);
-  const asphaltChunks = new Map(), installedPlans = new WeakMap(),
-    originalIds = new Set(network.catalog.map((c) => c.id));
+  const originalIds = new Set(network.catalog.map((c) => c.id));
+  const asphaltChunks=blockStream(scene,pavement,function* (chunk,plan){
+    const group=yield* drawRoadSteps(chunk.road,chunk.start,chunk.end,mats,plan,false,false,landmarks.replacements);
+    return staticScenery(group);
+  },releaseGeometry,chunk=>plans.get(chunk.road));
   const compact =
     matchMedia('(pointer: coarse)').matches ||
     Math.min(
@@ -495,24 +510,6 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
   scene.userData.refreshCityPedestrians=refreshCityPedestrians;
   const activeFixtures = new Map();
   let nearbyStreets = [];
-  let pendingPavement = [];
-  function buildPavement(p) {
-    const start = performance.now();
-    while (pendingPavement.length) {
-      const chunk = pendingPavement.at(-1);
-      const old = asphaltChunks.get(chunk);
-      // Always supply the immediate driving surface. Keep existing pavement
-      // in place while a newly loaded roadside plan updates distant markings.
-      if ((old || boxDistance(chunk.bounds,p.x,p.z) > 85) && performance.now()-start >= 3) break;
-      pendingPavement.pop();
-      const plan = plans.get(chunk.road);
-      const replacement = drawRoad(chunk.road,chunk.start,chunk.end,mats,plan,false,false,landmarks.replacements);
-      scene.add(pavement.mount(staticScenery(replacement)));
-      asphaltChunks.set(chunk,replacement);
-      installedPlans.set(replacement,plan);
-      if (old) releaseGeometry(old);
-    }
-  }
   const streetStream = spatialStream(async (entry) => {
     const { road } = entry,
       kit = await loadRoadside(road);
@@ -523,7 +520,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
         // Trees already have a single owner in the common spatial tile.
         fixtures = addRoadside(scene, { ...kit, plan: plans.get(road), pavement, crowns: [] }, mats.road, scene.userData.night);
         activeFixtures.set(road, fixtures);
-        fixtures.update(0, { x: lastX, z: lastZ });
+        fixtures.update(0, { x: lastX, z: lastZ },work);
         clock = -Infinity;
       },
       close() {
@@ -543,7 +540,7 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
     bundLamps.update(p);
     groundCover.update(p);
     mats.water.uniforms.clock.value = performance.now() * 0.001;
-    for (const fixtures of activeFixtures.values()) fixtures.update(s, p);
+    for (const fixtures of activeFixtures.values()) fixtures.update(s, p, work);
     atmosphere.lightAt(p);
     updateSun(p);
     if (
@@ -556,8 +553,9 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
         lastY = p.y ?? 0;
         landmarks.update(p);
       }
-      return buildPavement(p);
+      return;
     }
+    const dx=p.x-lastX, dz=p.z-lastZ;
     lastX = p.x;
     lastY = p.y ?? 0;
     lastZ = p.z;
@@ -586,17 +584,8 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
     nearCrowd=bund < 170 || nearNanjingWalks(p,145);
     refreshCityPedestrians();
     streetStream.set(nearbyStreets);
-    for (const [chunk, obj] of asphaltChunks)
-      if (!want.has(chunk)) {
-        releaseGeometry(obj);
-        asphaltChunks.delete(chunk);
-      }
-    pendingPavement = [...want].filter(chunk => {
-      const current = asphaltChunks.get(chunk);
-      return !current || installedPlans.get(current) !== plans.get(chunk.road);
-    }).sort((a,b) => Number(asphaltChunks.has(b))-Number(asphaltChunks.has(a)) ||
-      boxDistance(b.bounds,p.x,p.z)-boxDistance(a.bounds,p.x,p.z));
-    buildPavement(p);
+    const distance=chunk=>boxDistance(chunk.bounds,p.x,p.z);
+    asphaltChunks.set(new Set([...want].sort((a,b)=>distance(a)-distance(b))),work,chunk=>distance(chunk)<=85);
     const ix = Math.floor(p.x / size),
       iz = Math.floor(p.z / size),
       cells = [];
@@ -612,6 +601,21 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
         });
       }
     tiles.set(cells.sort((a, b) => a.d - b.d));
+    // Fetch and decode the next row before crossing a 1 km boundary.
+    // Keep its data off the GPU until it enters the ordinary 3x3 window.
+    const travel=Math.hypot(dx,dz);
+    if(!aircraft && travel>=20 && travel<300){
+      const ax=Math.floor((p.x+dx/travel*260)/size)-ix;
+      const az=Math.floor((p.z+dz/travel*260)/size)-iz;
+      if(ax || az)for(let i=-1;i<=1;i++){
+        const x=ix+(ax ? 2*ax : i),z=iz+(ax ? i : 2*az),key=keyOf(x,z);
+        if(!tileKeys.has(key) || prefetch.has(key) || walkTiles.has(key))continue;
+        const request=loadCityTile(index,x,z);
+        prefetch.set(key,request);
+        request.catch(()=>{if(prefetch.get(key)===request)prefetch.delete(key);});
+        if(prefetch.size>3)prefetch.delete(prefetch.keys().next().value);
+      }
+    }
     landmarks.update(p);
   }
   scene.userData.setNight = (value) => {
@@ -651,10 +655,11 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
     lighting.suspend();
     groundCover.suspend();
     nearCrowd=false;
-    crowdStream.set([]); streetStream.set([]); landmarks.suspend(); tiles.set([]);
-    for (const g of asphaltChunks.values()) releaseGeometry(g);
-    asphaltChunks.clear();
-    pendingPavement = [];
+    pavement.removeTogether(()=>{
+      crowdStream.set([]); streetStream.set([]); landmarks.suspend(); tiles.set([]);
+      asphaltChunks.clear();
+    });
+    prefetch.clear();
     lastX = lastZ = Infinity; clock = -Infinity;
   };
   scene.userData.close = () => {
@@ -678,7 +683,8 @@ export async function cityWorldScene(drive, environment, renderer, aircraft = fa
     tiles.close();
     atmosphere.sun.shadow.dispose();
     atmosphere.close();
-    for (const g of asphaltChunks.values()) releaseGeometry(g);
+    asphaltChunks.clear();
+    prefetch.clear();
     distant.geometry.dispose();
     distant.material.dispose();
     atlas.dispose();

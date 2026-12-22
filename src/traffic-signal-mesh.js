@@ -1,3 +1,4 @@
+import {gridStream,mapWork} from './map-work.js';
 import {nearCruiseJunction} from './changzhi-junctions.js';
 import {nearRingSignal} from './century-junctions.js';
 import {nearBankJunction} from './fucheng-junctions.js';
@@ -129,7 +130,7 @@ function block(batch,at,x,y,z,w,h,d,color){
 export function createSignalStream(parent,network){
   const root=new Group();root.name='街道信号 · 地图补测进口';parent.add(root);
   const material=new MeshLambertMaterial({vertexColors:true,side:DoubleSide}),lenses=createSignalMaterial(),paintMaterial=roadPaintMaterial();
-  const footprint=bundFootprint(network),loaded=new Map();
+  const footprint=bundFootprint(network),work=mapWork();
   const repeaters=routeSignalCells(network,footprint);
   const bars=new Map();
   for(const bar of prepareRouteStopPaint(network)){
@@ -137,10 +138,11 @@ export function createSignalStream(parent,network){
     if(!bars.has(k))bars.set(k,[]);
     bars.get(k).push(bar);
   }
-  let last='';
-  function make(rows,farHeads,stopBars){
+  function* make(id){
+    const rows=cells.get(id)??[],farHeads=repeaters.get(id)??[],stopBars=bars.get(id)??[];
     const group=new Group(),solid=new Batch(),led=new Batch(),paint=new Batch();
     for(const [x,z,dx,dz,width,phase,scramble] of rows){
+      yield;
       if(nearRingSignal(x,z))continue;
       if(footprint?.hasCrossing(x,z) || northBundStreetOwnsLight(x,z) || nearSouthJunction(x,z) || nearBankJunction(x,z,0) || nearCruiseJunction(x,z))continue;
       const hit=network.local?.nearest(x,z,{radius:4});
@@ -183,14 +185,25 @@ export function createSignalStream(parent,network){
     for(const bar of stopBars)drawRouteStop(paint,bar,stopPaint);
     meshInto(group,solid,material);meshInto(group,led,lenses);meshInto(group,paint,paintMaterial);return group;
   }
-  function remove(cell,g){g.removeFromParent();g.traverse(n=>n.geometry?.dispose());loaded.delete(cell);}
-  return {update(p){
-    const cx=Math.floor(p.x/cellSize),cz=Math.floor(p.z/cellSize),k=key(cx,cz);if(k===last)return;last=k;
-    const wanted=new Set();
-    for(let x=cx-2;x<=cx+2;x++)for(let z=cz-2;z<=cz+2;z++){
-      const c=key(x,z);if(!cells.has(c) && !repeaters.has(c) && !bars.has(c))continue;wanted.add(c);
-      if(!loaded.has(c)){const group=make(cells.get(c)??[],repeaters.get(c)??[],bars.get(c)??[]);loaded.set(c,group);root.add(group);}
+  const ids=new Set([...cells.keys(),...repeaters.keys(),...bars.keys()]);
+  const stream=gridStream(root,null,ids,cellSize,2,make,g=>{
+    g.removeFromParent();
+    g.traverse(n=>n.geometry?.dispose());
+  });
+  let lastX=Infinity,lastZ=Infinity;
+  return {
+    update(p){
+      const jump=Math.hypot(p.x-lastX,p.z-lastZ)>cellSize;
+      stream.update(p,jump ? null : work);
+      lastX=p.x;lastZ=p.z;
+      work.run(.65);
+    },
+    dispose(){
+      stream.clear();
+      root.removeFromParent();
+      material.dispose();
+      lenses.dispose();
+      paintMaterial.dispose();
     }
-    for(const [c,g] of loaded)if(!wanted.has(c))remove(c,g);
-  },dispose(){for(const [c,g] of loaded)remove(c,g);root.removeFromParent();material.dispose();lenses.dispose();paintMaterial.dispose();}};
+  };
 }

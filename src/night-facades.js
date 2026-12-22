@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { Batch } from './city-geometry.js';
 import { daylightGlazing } from './daylight-glazing.js';
+import { lampSpectrum } from './shanghai-night-use.js';
 
 const uses = {home:1,office:2,hotel:3,retail:4,industrial:5,civic:6};
 const storeyHeight = [3.35,3.05,3.85,3.35,3.65,4.6,3.6];
@@ -190,7 +191,7 @@ export function nightFacadeMaterial(dayMap, layout, apertures, night, lighting) 
     // adding the registered window lights. Omit IBL and GGX from this variant.
     shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_maps>','')
       .replace('totalDiffuse + totalSpecular + totalEmissiveRadiance','totalDiffuse + totalEmissiveRadiance');
-    shader.fragmentShader='uniform sampler2D facadeSchedules;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+    shader.fragmentShader=lampSpectrum+'uniform sampler2D facadeSchedules;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
         {
           vec2 span=fwidth(vFacadeRoom.xy);
           float detail=1.-smoothstep(.25,1.10,max(span.x,span.y));
@@ -199,10 +200,10 @@ export function nightFacadeMaterial(dayMap, layout, apertures, night, lighting) 
           float row=mod(room.y+floor(seed/256.),64.);
           float col=mod(room.x+mod(seed,256.)+37.*floor(room.y/64.),256.);
           vec4 tenant=texture2D(facadeSchedules,(vec2(col,kind*64.+row)+.5)/vec2(256.,512.));
-          float occupancy=.61+mod(seed,17.)*.009;
-          if(kind==2.)occupancy-=.055;
-          if(kind==3.)occupancy-=.07;
-          if(kind>=5.)occupancy+=.105;
+          float occupancy=.65+mod(seed,17.)*.009;
+          if(kind==2.)occupancy-=.012;
+          if(kind==3.)occupancy-=.059;
+          if(kind>=5.)occupancy+=.085;
           if(kind==4. && vFacadeRoom.y<1.)occupancy-=.23;
           float lit=smoothstep(occupancy-.032,occupancy+.032,tenant.r);
           ${windowMask(layout)}
@@ -239,13 +240,17 @@ export function nightFacadeMaterial(dayMap, layout, apertures, night, lighting) 
             }
             interior=mix(.20,interior,reveal);
           }
-          float intensity=lit*tenant.g*interior*(1.-.32*grazing*grazing);
-          // A pixel spanning multiple floors integrates their interior light.
-          // Its mean varies by building use; a moving distant view stays stable.
-          float distant=clamp((.98-occupancy)*.25,.020,.132);
-          intensity=mix(distant,intensity,detail);
-          vec3 white=mix(vec3(1.,.72,.49),vec3(.99,.99,.945),mix(.6,tenant.b,detail));
-          vec3 inside=white*intensity*.66;
+          // The schedule stores a separate lamp level and white point for
+          // each tenant. Keep daylight blinds and existing floor groups.
+          float level=clamp((tenant.g-.27)/.55,0.,1.);
+          float warmth=kind==3.?1.04-.79*tenant.b:kind==1.?.99-.78*tenant.b:
+                       kind==2.?1.23-1.09*tenant.b:kind==4.?.95-.68*tenant.b:1.-tenant.b;
+          vec3 white=roomWhite(warmth,fract(tenant.g*13.2+tenant.b*5.7));
+          vec3 inside=white*roomPower(level)*interior*lit*(kind==4.?.62:.44);
+          // Preserve a subdued building-specific average across the river.
+          float meanWarm=kind==3.?.77:kind==2.?.39:kind==1.?.62:.51;
+          vec3 distant=roomWhite(meanWarm,.5)*max(0.,1.-occupancy)*(kind==2.?.035:.049);
+          inside=mix(distant,inside,detail)*(1.-.48*grazing*grazing);
           outgoingLight=mix(wall,reflection+inside,aperture);
           diffuseColor.rgb=mix(paint*.60,vec3(.012),aperture);
         }

@@ -193,10 +193,23 @@ export function prepareLujiazuiLandmark(object, night) {
           vec2 roomUV = vEmissiveMapUv+roomOffset*(1.0-.97*resolveRoom);
           vec4 emissiveColor = texture2D(emissiveMap,roomUV);
         `;
+        // These landmarks have individual painted room atlases. Keep their
+        // existing tenancies and masks, including Shanghai Tower's atria.
+        // Restore the differences between warm hotel and cool office lamps
+        // before the filmic shoulder compresses the brightest pixels.
+        const nightRooms = !night ? '' : `
+          float roomY=dot(roomColor,vec3(.2126,.7152,.0722));
+          vec3 lampHue=max(roomColor*1.40-vec3(.40*roomY),vec3(0.));
+          roomColor=lampHue*${glazing.role==='inner-glass'
+            ? 'mix(.66,1.02,smoothstep(.32,.69,roomY))'
+            : glazing.role==='arcade-glass'||glazing.role==='retail-glass'
+              ? '.80' : '.61'};
+        `;
         const interiorChunk = ShaderChunk.emissivemap_fragment
           .replace('vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );', physicalUV)
           .replace('totalEmissiveRadiance *= emissiveColor.rgb;', `
             vec3 roomColor = emissiveColor.rgb;
+            ${nightRooms}
             totalEmissiveRadiance *= roomColor * mix(0.12,1.0,texelRoughness.r);`);
         shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', interiorChunk);
       };

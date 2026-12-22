@@ -58,11 +58,9 @@ export const x3Glass={
     diffuseColor.rgb*=mix(.67+ofc*.34,1.,glass)*(1.-.55*nearMix*glass);
     float blinds=step(.78,shutter)*(1.-smoothstep(.44,.46,cell.y));
     totalEmissiveRadiance+=horizon*(.29+.17*fresnel+.043*seed)*nearMix*mix(.3,1.,glass);
-    vec3 bulb=mix(vec3(.94,.68,.375),vec3(.58,.72,.91),step(.56,shutter));
-    float group=step(.64+.044*tp-.064*bea,seed);
-    float ceilLight=group*smoothstep(.684,.709+aa.y,cell.y);
-    float intensity=glass*(.51-.28*blinds)*group+.24*ceilLight*glass;
-    totalEmissiveRadiance+=evening*(bulb*intensity+vec3(.011,.022,.04)+silver*vec3(.13,.141,.146));
+    float mechanical=tp*step(33.,moduleUV.y)*(1.-step(34.,moduleUV.y));
+    vec3 suites=districtRoom(88.+31.*tp+74.*ofc,0.,.207+.036*bea,glass*(1.-.37*blinds));
+    totalEmissiveRadiance+=evening*(suites*(1.-mechanical)+vec3(.005,.010,.018)+silver*vec3(.055,.064,.073));
   `
 };
 export function glassWall(r,f,a,b,y,Y,n,floors,tint,u=0,v=0,d=0){

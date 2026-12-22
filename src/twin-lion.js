@@ -17,7 +17,6 @@ export const lionGlass={
     float glazing=panel*smoothstep(.076,.094+span.y*.45,m.y)*(1.-smoothstep(.741,.778+span.y*.5,m.y));
     float key=fract(sin(dot(floor(moduleUV*vec2(.5,1.)),vec2(43.7,9.27)))*13921.);
     float blind=1.-smoothstep(.08+key*.39,.14+key*.39,m.y);
-    float lit=smoothstep(.58,.77,key);
     float trim=step(.79,m.y)*step(m.y,.98);
     vec3 ray=inverseTransformDirection(normalize(vViewPosition),viewMatrix);
     vec3 n=inverseTransformDirection(normal,viewMatrix);
@@ -26,9 +25,7 @@ export const lionGlass={
     diffuseColor.rgb=mix(vec3(.057,.031,.025),diffuseColor.rgb*(.38+.49*key+.18*blind),glazing);
     diffuseColor.rgb+=vec3(.054,.026,.014)*trim*panel;
     totalEmissiveRadiance+=glazing*mix(vec3(.015,.023,.035),vec3(.042,.085,.13),sky)*(1.-evening);
-    vec3 bulb=mix(vec3(.94,.59,.29),vec3(.59,.77,.96),step(.86,key));
-    totalEmissiveRadiance+=evening*(vec3(.019,.016,.012)*trim+
-      bulb*glazing*lit*(.34+.24*blind+.22*step(.67,m.y)));
+    totalEmissiveRadiance+=evening*(vec3(.012,.010,.008)*trim+districtRoom(73.,0.,.21,glazing));
   `};
 
 function tower({k,r,walls},box,index){
